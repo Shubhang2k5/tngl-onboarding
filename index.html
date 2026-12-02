@@ -1,0 +1,3678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JSW Energy | Vijayanagar (TNGL) Onboarding &amp; Site Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --navy: #0B2239;
+      --navy-mid: #103254;
+      --blue: #0055A4;
+      --blue-dark: #003D78;
+      --soft-blue: #EBF3FA;
+      --crimson: #C8102E;
+      --crimson-soft: #FEF2F2;
+      --emerald: #0F766E;
+      --emerald-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --intern-navy: #0D3331;
+      --intern-mid: #134E4A;
+      --intern-accent: #0F766E;
+      --intern-soft: #ECFDF5;
+      --teams: #464EB8;
+      --teams-dark: #333991;
+      --teams-soft: #EEF0FC;
+      --backdrop: #DCE3EC;
+      --canvas: #F5F7FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-app: 0 14px 36px rgba(11, 34, 57, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      background-color: var(--backdrop);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; color: inherit; }
+
+    /* ==================== TOP PRESENTATION MODE BAR ==================== */
+    .demo-mode-bar {
+      flex-shrink: 0;
+      z-index: 50;
+      min-height: 40px;
+      background: #0F172A;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #E2E8F0;
+    }
+
+    .demo-mode-bar.standalone-hidden { display: none; }
+
+    .demo-mode-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #F8FAFC;
+      white-space: nowrap;
+    }
+
+    .demo-mode-pill-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .demo-mode-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .demo-mode-btn.active {
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ==================== WORKSPACE LAYOUT ==================== */
+    .workspace-wrap {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    .workspace-wrap.mode-mobile { padding: 12px; }
+    .workspace-wrap.mode-teams { padding: 12px; }
+    .workspace-wrap.mode-split { padding: 12px; max-width: 1440px; margin: 0 auto; }
+    .workspace-wrap.mode-mobile .teams-shell { display: none; }
+    .workspace-wrap.mode-teams .app-shell { display: none; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 390px;
+      height: 100%;
+      min-height: 0;
+      margin: 0 auto;
+      background-color: var(--canvas);
+      box-shadow: var(--shadow-app);
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .workspace-wrap.mode-split .app-shell {
+      margin: 0;
+      width: 375px;
+      max-width: 375px;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace-wrap.mode-split { padding: 8px; gap: 10px; }
+      .workspace-wrap.mode-split .app-shell { width: 340px; max-width: 340px; }
+      .demo-mode-label span { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .demo-pill-split { display: none; }
+      .workspace-wrap.mode-split { padding: 8px; }
+      .workspace-wrap.mode-split .teams-shell { display: none; }
+      .workspace-wrap.mode-split .app-shell { width: 100%; max-width: 390px; margin: 0 auto; }
+    }
+
+    @media (max-width: 520px) {
+      html, body { background-color: var(--canvas); }
+      .workspace-wrap.mode-mobile,
+      .workspace-wrap.mode-teams,
+      .workspace-wrap.mode-split { padding: 0; }
+      .app-shell {
+        max-width: 100vw;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .teams-shell {
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    /* ==================== MOBILE HEADER & SEARCH ==================== */
+    .top-header {
+      flex-shrink: 0;
+      z-index: 30;
+      height: 46px;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .app-shell.theme-intern .top-header {
+      background-color: var(--intern-navy);
+    }
+
+    .app-shell.theme-intern .hero-card {
+      background: linear-gradient(135deg, var(--intern-navy) 0%, var(--intern-mid) 55%, var(--intern-accent) 100%);
+    }
+
+    .app-shell.theme-intern .next-up-cta {
+      color: var(--intern-navy);
+    }
+
+    .app-shell.theme-intern .token-avatar {
+      background: var(--intern-soft);
+      color: var(--intern-accent);
+    }
+
+    .app-shell.theme-intern .nav-item.active {
+      color: var(--intern-accent);
+    }
+
+    .app-shell.theme-intern .nav-item.active .nav-icon-pill {
+      background-color: var(--intern-soft);
+    }
+
+    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; margin: 0; }
+    .brand-sub { font-size: 10px; font-weight: 500; color: #94A3B8; line-height: 1.2; margin: 1px 0 0; }
+    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .icon-btn-header {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .icon-btn-header:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .notif-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--navy);
+    }
+    .notif-badge.visible { display: inline-flex; animation: popIn 0.22s ease; }
+    @keyframes popIn { 0% { transform: scale(0.5); } 100% { transform: scale(1); } }
+
+    .sos-pill {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background-color: var(--crimson);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .search-strip {
+      flex-shrink: 0;
+      z-index: 25;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+    }
+
+    /* Live In-Phone HR Nudge Popup Banner */
+    .phone-notif-popup {
+      position: absolute;
+      top: 52px;
+      left: 10px;
+      right: 10px;
+      z-index: 40;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 11px;
+      padding: 10px 11px;
+      box-shadow: 0 10px 26px rgba(11, 34, 57, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      animation: slideDownPop 0.24s ease-out;
+      cursor: pointer;
+    }
+    .phone-notif-popup.visible { display: flex; }
+    @keyframes slideDownPop {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .search-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .search-icon { position: absolute; left: 10px; color: #64748B; pointer-events: none; display: flex; }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 28px 0 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      font-size: 12px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-input:focus {
+      background-color: #FFFFFF;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(0, 85, 164, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #475569;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+
+    /* ==================== MAIN SCROLLABLE MOBILE CONTENT ==================== */
+    .main-content {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 12px 18px;
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 8px; animation: fadeSlide 0.18s ease-out; }
+    .tab-panel.active { display: flex; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Segmented Role Switch */
+    .segmented-wrap { display: grid; grid-template-columns: 1fr 1fr; background-color: #E2E8F0; padding: 2.5px; border-radius: 9px; gap: 2px; }
+    .segment-btn { height: 28px; border-radius: 7px; font-size: 11.5px; font-weight: 600; color: #475569; transition: all 0.15s ease; }
+    .segment-btn.active { background-color: #FFFFFF; color: var(--text-primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+
+    /* Token-Verified Profile Strip */
+    .token-profile-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .token-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--soft-blue);
+      color: var(--blue);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .token-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 9.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .token-pill.offline {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .conn-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Notice Banner */
+    .notice-banner {
+      background-color: var(--soft-blue);
+      border: 1px solid #C8DDF2;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .notice-banner.hidden { display: none; }
+    .notice-text { font-size: 11px; color: var(--navy); line-height: 1.4; }
+    .notice-dismiss { color: #475569; padding: 2px; font-size: 12px; line-height: 1; }
+
+    /* Hero Progress Card */
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 55%, var(--blue) 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 12px 13px;
+      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.14);
+    }
+    .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .hero-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
+    .hero-sub { font-size: 10.5px; color: #CBD5E1; margin-top: 2px; }
+    .hero-count { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .progress-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); overflow: hidden; margin-bottom: 9px; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #38BDF8; transition: width 0.25s ease; }
+
+    .next-up-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .next-up-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #93C5FD; font-weight: 700; }
+    .next-up-val { font-size: 11px; font-weight: 600; color: #FFFFFF; margin-top: 1px; }
+    .next-up-cta { background: #FFFFFF; color: var(--navy); font-size: 10.5px; font-weight: 700; padding: 5px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+
+    /* Cards */
+    .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .card-pad { padding: 10px 12px; }
+
+    /* Pre-Arrival Documentation Card */
+    .pack-header { width: 100%; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+    .pack-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .pack-icon-box { width: 28px; height: 28px; border-radius: 8px; background-color: var(--soft-blue); color: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pack-title { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+    .pack-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+    .chevron { color: #64748B; transition: transform 0.2s ease; display: flex; flex-shrink: 0; }
+    .chevron.rotated { transform: rotate(180deg); }
+    .pack-body { display: none; border-top: 1px solid var(--border); padding: 4px 11px 9px; background-color: var(--surface-subtle); }
+    .pack-body.open { display: block; }
+    .pack-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid #EEF2F6; font-size: 11px; color: #334155; cursor: pointer; }
+    .pack-item:last-child { border-bottom: none; }
+    .pack-item.checked span { text-decoration: line-through; color: #94A3B8; }
+
+    /* Checklist Steps */
+    .step-row-top { padding: 9px 11px; display: flex; align-items: flex-start; gap: 9px; }
+
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.6px solid #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+    .check-circle.checked { background-color: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+
+    .step-main { flex: 1; min-width: 0; text-align: left; }
+    .step-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .step-title { font-size: 12px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+    .step-title.completed { text-decoration: line-through; color: #64748B; }
+    .step-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .step-sub { font-size: 10.5px; color: var(--text-muted); }
+
+    .badge { display: inline-flex; align-items: center; padding: 1.5px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 600; white-space: nowrap; }
+    .badge-crimson { background-color: var(--crimson-soft); color: var(--crimson); }
+    .badge-blue { background-color: var(--soft-blue); color: var(--blue); }
+    .badge-emerald { background-color: var(--emerald-soft); color: var(--emerald); }
+    .badge-amber { background-color: var(--amber-soft); color: var(--amber); }
+    .badge-teams { background-color: var(--teams-soft); color: var(--teams); }
+
+    .step-drawer { display: none; padding: 8px 11px 10px 40px; border-top: 1px solid #F1F5F9; background-color: #FAFBFD; font-size: 11px; color: #334155; }
+    .step-drawer.open { display: block; }
+    .detail-line { margin-bottom: 4px; line-height: 1.4; }
+    .detail-line strong { color: var(--text-primary); font-weight: 600; }
+    .drawer-footer { margin-top: 7px; padding-top: 6px; border-top: 1px dashed #E2E8F0; display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; }
+    .help-link { color: var(--blue); font-weight: 600; }
+
+    /* Section Headings & Buttons */
+    .section-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); margin: 0; }
+    .section-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+
+    .btn-primary { background-color: var(--blue); color: #FFFFFF; font-size: 11.5px; font-weight: 600; padding: 8px 11px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-soft { background-color: var(--soft-blue); color: var(--blue); font-size: 11px; font-weight: 600; padding: 7px 10px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-outline { background-color: #FFFFFF; color: var(--text-primary); border: 1px solid var(--border-strong); font-size: 11px; font-weight: 600; padding: 7px 10px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+    /* Site & Buses */
+    .map-header { padding: 10px 12px 7px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .map-canvas-wrap { padding: 0 10px 10px; }
+    .map-svg { width: 100%; height: auto; display: block; border-radius: 9px; border: 1px solid var(--border); background: #F8FAFC; }
+    .map-pin-group { cursor: pointer; }
+    .pin-label-text { font-size: 9px; font-weight: 600; fill: #1E293B; }
+    .pin-label-text.active { fill: var(--blue); font-weight: 700; }
+
+    .dir-toggle-wrap { display: grid; grid-template-columns: 1fr 1fr; background: #E2E8F0; padding: 2.5px; border-radius: 9px; gap: 2px; }
+    .dir-btn { padding: 6px 8px; border-radius: 7px; font-size: 11px; font-weight: 600; color: #475569; text-align: center; }
+    .dir-btn.active { background: #FFFFFF; color: var(--navy); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+
+    .bus-row { padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid #F1F5F9; }
+    .bus-row:last-child { border-bottom: none; }
+    .bus-time { font-size: 12.5px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .bus-route { font-size: 11px; font-weight: 600; color: #334155; }
+    .bus-stop { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+
+    /* Township & Helpdesk */
+    .filter-pills { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .filter-pill { padding: 5px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600; background: #FFFFFF; color: #475569; border: 1px solid var(--border); white-space: nowrap; }
+    .filter-pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    .info-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .info-card-title { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+    .info-card-desc { font-size: 11px; color: #475569; line-height: 1.4; }
+    .info-card-meta { font-size: 10.5px; color: var(--text-muted); margin-top: 5px; }
+    .card-actions { display: flex; gap: 7px; margin-top: 8px; }
+    .card-actions button { flex: 1; }
+
+    .report-card { background: var(--surface-subtle); border: 1px dashed var(--border-strong); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* FAQ Accordion Cards */
+    .support-sub-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #E2E8F0;
+      padding: 2.5px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .support-sub-btn {
+      height: 28px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .support-sub-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .faq-header {
+      width: 100%;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .faq-q { font-size: 11.5px; font-weight: 600; color: var(--text-primary); line-height: 1.35; }
+    .faq-a {
+      display: none;
+      padding: 8px 11px 10px;
+      border-top: 1px solid #F1F5F9;
+      background-color: var(--surface-subtle);
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .faq-a.open { display: block; }
+
+    /* Bottleneck Action Cards */
+    .bn-action-card {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .bn-action-card:hover { border-color: var(--teams); background: #F8FAFC; }
+    .bn-action-card.done { border-color: #A7F3D0; background: #F0FDF4; }
+    .bn-action-card.done:hover { border-color: var(--emerald); background: #ECFDF5; }
+
+    .btn-danger-soft {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid #FECACA;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-danger-soft:hover { background: #FEE2E2; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      flex-shrink: 0;
+      width: 100%;
+      min-height: 54px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+
+    .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 5px 4px; color: #64748B; font-size: 10px; font-weight: 500; }
+    .nav-icon-pill { width: 40px; height: 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+    .nav-item.active { color: var(--blue); font-weight: 600; }
+    .nav-item.active .nav-icon-pill { background-color: var(--soft-blue); }
+
+    /* ==================== HR MICROSOFT TEAMS COMMAND CENTER ==================== */
+    .teams-shell {
+      width: 100%;
+      max-width: 1040px;
+      height: 100%;
+      min-height: 0;
+      background: #F5F5F5;
+      border: 1px solid #D1D5DB;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .workspace-wrap.mode-split .teams-shell { flex: 1; max-width: none; min-width: 0; }
+
+    .teams-topbar {
+      height: 44px;
+      background: var(--teams);
+      color: #FFFFFF;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .teams-brand { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; min-width: 0; }
+    .teams-badge-pill { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .teams-body { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+
+    .teams-rail { width: 52px; background: #EBEBEB; border-right: 1px solid #DCDCDC; display: flex; flex-direction: column; align-items: center; padding-top: 10px; gap: 12px; flex-shrink: 0; }
+    .teams-rail-item { width: 38px; height: 38px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 9px; font-weight: 500; color: #616161; }
+    .teams-rail-item.active { color: var(--teams); background: #FFFFFF; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); font-weight: 600; }
+
+    .teams-main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: #F5F5F5; }
+    .teams-channel-header { background: #FFFFFF; border-bottom: 1px solid #E5E7EB; padding: 10px 16px 0; flex-shrink: 0; z-index: 10; }
+    .teams-channel-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .teams-channel-name { display: flex; align-items: center; gap: 8px; }
+    .teams-avatar { width: 28px; height: 28px; border-radius: 6px; background: var(--navy); color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .teams-tabs { display: flex; align-items: center; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+    .teams-tabs::-webkit-scrollbar { display: none; }
+    .teams-tab { padding: 7px 2px 9px; font-size: 12px; font-weight: 500; color: #616161; border-bottom: 2.5px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+    .teams-tab.active { color: var(--teams); font-weight: 600; border-bottom-color: var(--teams); }
+
+    .teams-content {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Auto-Calculated Executive KPI & Bottleneck Strip */
+    .teams-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.8fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1240px) {
+      .workspace-wrap.mode-split .teams-rail { display: none; }
+      .workspace-wrap.mode-split .teams-metrics-grid { grid-template-columns: 1fr 1fr; }
+      .workspace-wrap.mode-split .bottleneck-card { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 760px) {
+      .teams-rail { display: none; }
+      .teams-badge-pill { display: none; }
+      .teams-metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    .teams-stat-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; }
+    .teams-stat-label { font-size: 10px; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.03em; }
+    .teams-stat-val { font-size: 17px; font-weight: 700; color: #0F172A; margin-top: 2px; }
+    .teams-stat-sub { font-size: 10.5px; color: #64748B; margin-top: 2px; }
+
+    .bottleneck-card {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+      border: 1px solid #FCD34D;
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .teams-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+    .teams-btn-primary { background: var(--teams); color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 7px 11px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .teams-btn-primary:hover { background: var(--teams-dark); }
+    .teams-btn-secondary { background: #FFFFFF; color: #1E293B; border: 1px solid #CBD5E1; font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .teams-btn-secondary:hover { background: #F8FAFC; }
+
+    /* Microsoft List Table */
+    .ms-list-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; overflow-x: auto; flex-shrink: 0; }
+    .ms-list-table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
+    .ms-list-table th { background: #F8FAFC; color: #475569; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 8px 10px; border-bottom: 1px solid #E5E7EB; white-space: nowrap; }
+    .ms-list-table td { padding: 8px 10px; border-bottom: 1px solid #F1F5F9; font-size: 11px; color: #1E293B; vertical-align: middle; }
+    .ms-list-table tr:last-child td { border-bottom: none; }
+    .ms-list-table tr.active-sync-row { background: #EEF0FC; }
+
+    .mini-bar-wrap { display: flex; align-items: center; gap: 6px; min-width: 84px; }
+    .mini-bar-track { flex: 1; height: 5px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; background: var(--teams); border-radius: 999px; transition: width 0.2s ease; }
+
+    /* Teams Alert Cards */
+    .teams-post-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 12px 14px; flex-shrink: 0; }
+    .teams-post-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .teams-bot-badge { background: var(--teams-soft); color: var(--teams); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+
+    /* ==================== OVERLAYS & MODALS ==================== */
+    .overlay { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(8px); align-items: flex-end; justify-content: center; }
+    .overlay.open { display: flex; }
+    .overlay.centered { align-items: center; padding: 16px; }
+
+    .sheet-box { width: 100%; max-width: 430px; max-height: 86vh; overflow-y: auto; background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 14px 16px 22px; box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.25); animation: sheetUp 0.2s ease-out; }
+    .modal-box { width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; background: #FFFFFF; border-radius: 14px; padding: 16px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.28); animation: fadeSlide 0.18s ease-out; }
+
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .sheet-handle { width: 34px; height: 4px; border-radius: 999px; background: #CBD5E1; margin: 0 auto 10px; }
+    .overlay-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .close-btn { width: 26px; height: 26px; border-radius: 50%; background: #F1F5F9; color: #475569; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+    .sos-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F1F5F9; }
+    .sos-item:last-of-type { border-bottom: none; }
+    .sos-call-btn { background: var(--crimson); color: #FFFFFF; font-size: 10.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px; text-decoration: none; white-space: nowrap; }
+
+    .qr-box { background: var(--soft-blue); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .qr-inner { background: #FFFFFF; padding: 10px; border-radius: 10px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; min-width: 168px; min-height: 168px; }
+    .qr-inner img { width: 152px; height: 152px; display: block; border-radius: 4px; }
+
+    .notif-card {
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #FFFFFF;
+    }
+    .notif-card.unread { background: #F8FAFC; border-left-color: var(--crimson); }
+    .notif-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+
+    .field-group { margin-bottom: 9px; }
+    .field-label { display: block; font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 3px; }
+    .field-input, .field-select, .field-textarea { width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 9px; font-size: 11.5px; color: var(--text-primary); background: #FFFFFF; }
+    .field-textarea { min-height: 68px; resize: vertical; }
+
+    .nudge-preview-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; }
+    .nudge-email-snippet { background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 7px; padding: 7px 9px; font-size: 10.5px; color: #334155; margin-top: 6px; line-height: 1.4; }
+
+    .toast-banner { position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%) translateY(12px); background: var(--navy); color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 7px 13px; border-radius: 999px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25); opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+    .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state { text-align: center; padding: 22px 14px; color: var(--text-muted); font-size: 11.5px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <!-- ==================== TOP PRESENTATION MODE BAR ==================== -->
+  <div class="demo-mode-bar" role="region" aria-label="Presentation Mode Switcher">
+    <div class="demo-mode-label">
+      <span style="width:8px;height:8px;border-radius:50%;background:#38BDF8;display:inline-block;"></span>
+      <span>JSW TNGL · HR Automation Prototype</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button id="sheetSyncBtn" class="demo-mode-btn" style="background:rgba(16,185,129,0.2);color:#6EE7B7;border:1px solid rgba(16,185,129,0.4);" onclick="openSheetConnectModal()">Connect Google Sheet</button>
+      <button id="exitQrPreviewBtn" class="demo-mode-btn" style="display:none;background:#C8102E;color:#FFFFFF;" onclick="exitSimulatedQrMode()">Exit Locked QR View</button>
+      <div class="demo-mode-pill-group">
+        <button id="modeBtnMobile" class="demo-mode-btn" onclick="setViewMode('mobile')">Joinee App</button>
+        <button id="modeBtnTeams" class="demo-mode-btn" onclick="setViewMode('teams')">HR Teams View</button>
+        <button id="modeBtnSplit" class="demo-mode-btn demo-pill-split active" onclick="setViewMode('split')">Split Live Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="workspaceWrap" class="workspace-wrap mode-split">
+    <!-- ==================== 1. JOINEE MOBILE COMPANION ==================== -->
+    <div id="appShell" class="app-shell" role="application" aria-label="JSW Energy TNGL Onboarding Companion">
+      <header class="top-header">
+        <div>
+          <h1 class="brand-title">JSW Energy</h1>
+          <div id="brandSubText" class="brand-sub">TNGL · New Joinee Portal</div>
+        </div>
+        <div class="header-actions">
+          <button id="notifBellBtn" class="icon-btn-header" onclick="openNotifModal()" aria-label="HR Reminders">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="notifCountBadge" class="notif-badge">0</span>
+          </button>
+
+          <button id="headerQrBtn" class="icon-btn-header" onclick="openQrModal()" aria-label="Personal QR Link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3zM20 14v3M14 20h7"></path>
+            </svg>
+          </button>
+
+          <button class="sos-pill" onclick="openOverlay('sosOverlay')" aria-label="Emergency SOS">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>SOS</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="search-strip">
+        <div class="search-wrap">
+          <span class="search-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </span>
+          <input id="searchInput" class="search-input" type="text" placeholder="Search steps, FAQs, gates, shuttle timings..." oninput="onSearch(this.value)" />
+          <button id="searchClearBtn" class="search-clear" onclick="clearSearch()" aria-label="Clear search">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Slide-Down HR Reminder Popup on Phone -->
+      <div id="phoneNotifPopup" class="phone-notif-popup" onclick="openNotifModal()">
+        <div style="width:26px;height:26px;border-radius:8px;background:rgba(200,16,46,0.22);color:#FCA5A5;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div id="phoneNotifTitle" style="font-size:11.5px;font-weight:700;color:#FFFFFF;">New HR Reminder</div>
+          <div id="phoneNotifBody" style="font-size:10.5px;color:#CBD5E1;margin-top:2px;line-height:1.35;">Tap to view details</div>
+        </div>
+        <button onclick="event.stopPropagation();dismissPhonePopup();" style="color:#94A3B8;font-size:12px;padding:2px 4px;" aria-label="Dismiss notification">✕</button>
+      </div>
+
+      <main class="main-content">
+        <!-- TAB 1: MY ONBOARDING -->
+        <section id="tab-checklist" class="tab-panel active">
+          <div id="roleSwitcherWrap" class="segmented-wrap" role="tablist" aria-label="Switch Standalone Portal">
+            <button id="roleNewJoinee" class="segment-btn" onclick="switchRole('new_joinee')">New Joinee Portal</button>
+            <button id="roleIntern" class="segment-btn active" onclick="switchRole('intern')">Intern Portal</button>
+          </div>
+
+          <!-- Clean Profile & Live Connectivity Strip -->
+          <div class="token-profile-bar">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <div id="tokenAvatar" class="token-avatar">SJ</div>
+              <div style="min-width:0;">
+                <div id="tokenProfileName" style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Shubhang Jha · INT-2026</div>
+                <div id="tokenProfileMeta" style="font-size:10px;color:#64748B;">Intern · DOJ 01 Dec 2026</div>
+              </div>
+            </div>
+            <div id="connectivityPill" class="token-pill" title="Live device network status">
+              <span class="conn-dot"></span>
+              <span id="connectivityText">Online</span>
+            </div>
+          </div>
+
+          <div id="broadcastBanner" class="notice-banner">
+            <div class="notice-text" id="broadcastBannerText">
+              <strong>Safety Induction:</strong> Tomorrow 9:30 AM · Safety Center
+            </div>
+            <button class="notice-dismiss" onclick="dismissBroadcast()" aria-label="Dismiss notice">✕</button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-top">
+              <div>
+                <h2 id="heroTitle" class="hero-title">Site &amp; Onboarding Clearance</h2>
+                <div id="heroSubtitle" class="hero-sub">Syncs live with HR Microsoft Teams tracker</div>
+              </div>
+              <div id="heroCount" class="hero-count">0/4 done</div>
+            </div>
+            <div class="progress-track">
+              <div id="heroProgressBar" class="progress-fill"></div>
+            </div>
+            <div class="next-up-box">
+              <div style="min-width:0;">
+                <div class="next-up-label">Next Up</div>
+                <div id="nextUpTitle" class="next-up-val">Day 1 · Intern Gate Pass &amp; HR Slip</div>
+              </div>
+              <button id="nextUpJumpBtn" class="next-up-cta" onclick="jumpToNextStep()">View →</button>
+            </div>
+          </div>
+
+          <!-- Pre-Arrival Documentation Verification Card -->
+          <div class="card">
+            <button class="pack-header" onclick="toggleDocList()" aria-expanded="false" id="docToggleBtn">
+              <div class="pack-left">
+                <div class="pack-icon-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                </div>
+                <div>
+                  <div class="pack-title">Pre-Arrival Documentation</div>
+                  <div id="docSummaryText" class="pack-sub">0 of 4 documents verified</div>
+                </div>
+              </div>
+              <span id="docChevron" class="chevron">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div id="docBody" class="pack-body"></div>
+          </div>
+
+          <div id="checklistContainer" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </section>
+
+        <!-- TAB 2: SITE & BUSES -->
+        <section id="tab-site" class="tab-panel">
+          <div class="card">
+            <div class="map-header">
+              <div>
+                <h2 class="section-title">TNGL Plant &amp; Township Map</h2>
+                <div class="section-sub">Tap any pin for gate, desk &amp; access rules</div>
+              </div>
+              <span class="badge badge-blue">5 Key Zones</span>
+            </div>
+            <div class="map-canvas-wrap">
+              <svg class="map-svg" viewBox="0 0 360 198" role="img" aria-label="JSW Vijayanagar TNGL schematic map">
+                <rect x="10" y="10" width="222" height="178" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" />
+                <text x="20" y="24" font-size="8.5" font-weight="700" fill="#1E40AF" letter-spacing="0.04em">PLANT &amp; ADMIN ZONE</text>
+
+                <rect x="242" y="10" width="108" height="178" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2" />
+                <text x="252" y="24" font-size="8.5" font-weight="700" fill="#065F46" letter-spacing="0.04em">TOWNSHIP</text>
+
+                <path d="M 56 156 L 56 96 L 122 96 L 122 52" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 122 96 L 182 96 L 182 138" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 122 96 L 296 96 L 296 138" fill="none" stroke="#0055A4" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" />
+
+                <g class="map-pin-group" onclick="selectPin('gate1')">
+                  <circle id="pin-ring-gate1" cx="56" cy="156" r="14" fill="rgba(0,85,164,0.16)" opacity="0" />
+                  <circle cx="56" cy="156" r="9.5" fill="#0055A4" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="56" y="159" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">1</text>
+                  <text id="pin-label-gate1" x="56" y="176" text-anchor="middle" class="pin-label-text">Main Gate 1</text>
+                </g>
+
+                <g class="map-pin-group" onclick="selectPin('safety')">
+                  <circle id="pin-ring-safety" cx="56" cy="84" r="14" fill="rgba(0,85,164,0.16)" opacity="0" />
+                  <circle cx="56" cy="84" r="9.5" fill="#0055A4" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="56" y="87" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">2</text>
+                  <text id="pin-label-safety" x="56" y="68" text-anchor="middle" class="pin-label-text">Safety Ctr</text>
+                </g>
+
+                <g class="map-pin-group" onclick="selectPin('hr')">
+                  <circle id="pin-ring-hr" cx="122" cy="48" r="14" fill="rgba(0,85,164,0.16)" opacity="0" />
+                  <circle cx="122" cy="48" r="9.5" fill="#0055A4" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="122" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">3</text>
+                  <text id="pin-label-hr" x="166" y="51" text-anchor="start" class="pin-label-text">HR Rm 104</text>
+                </g>
+
+                <g class="map-pin-group" onclick="selectPin('ohc')">
+                  <circle id="pin-ring-ohc" cx="182" cy="138" r="14" fill="rgba(0,85,164,0.16)" opacity="0" />
+                  <circle cx="182" cy="138" r="9.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="182" y="141" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">4</text>
+                  <text id="pin-label-ohc" x="182" y="158" text-anchor="middle" class="pin-label-text">OHC &amp; PPE</text>
+                </g>
+
+                <g class="map-pin-group" onclick="selectPin('township')">
+                  <circle id="pin-ring-township" cx="296" cy="138" r="14" fill="rgba(0,85,164,0.16)" opacity="0" />
+                  <circle cx="296" cy="138" r="9.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="296" y="141" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">5</text>
+                  <text id="pin-label-township" x="296" y="158" text-anchor="middle" class="pin-label-text">Township</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div id="pinDetailCard" class="card card-pad"></div>
+
+          <div class="dir-toggle-wrap">
+            <button id="dirToPlant" class="dir-btn active" onclick="setBusDir('to_plant')">Township → Plant</button>
+            <button id="dirToTownship" class="dir-btn" onclick="setBusDir('to_township')">Plant → Township</button>
+          </div>
+
+          <div id="busListCard" class="card"></div>
+        </section>
+
+        <!-- TAB 3: TOWNSHIP -->
+        <section id="tab-township" class="tab-panel">
+          <div>
+            <h2 class="section-title">Vidyanagar Township Guide</h2>
+            <div class="section-sub">Housing, dining, medical &amp; recreation</div>
+          </div>
+
+          <div class="filter-pills" id="townshipFilters">
+            <button class="filter-pill active" data-cat="all" onclick="setTownshipFilter('all')">All</button>
+            <button class="filter-pill" data-cat="housing" onclick="setTownshipFilter('housing')">Housing</button>
+            <button class="filter-pill" data-cat="food" onclick="setTownshipFilter('food')">Dining</button>
+            <button class="filter-pill" data-cat="medical" onclick="setTownshipFilter('medical')">Medical</button>
+            <button class="filter-pill" data-cat="recreation" onclick="setTownshipFilter('recreation')">Recreation</button>
+          </div>
+
+          <div id="townshipList" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </section>
+
+        <!-- TAB 4: HELP & FAQS -->
+        <section id="tab-helpdesk" class="tab-panel">
+          <div class="support-sub-switch" role="tablist" aria-label="Help and FAQs Section">
+            <button id="subTabFaqBtn" class="support-sub-btn active" onclick="switchSupportSubTab('faqs')">
+              <span id="faqTabLabel">Policy FAQs</span>
+              <span id="faqTabCount" class="badge badge-blue" style="padding:1px 5px;font-size:9px;">6</span>
+            </button>
+            <button id="subTabDeskBtn" class="support-sub-btn" onclick="switchSupportSubTab('desks')">
+              <span>Site Desks &amp; SPOCs</span>
+              <span class="badge badge-blue" style="padding:1px 5px;font-size:9px;">5</span>
+            </button>
+          </div>
+
+          <!-- Sub-view A: Clean Role-Specific FAQs -->
+          <div id="supportFaqsPane" style="display:flex;flex-direction:column;gap:7px;">
+            <div>
+              <h2 id="faqSectionTitle" class="section-title">Onboarding &amp; Policy FAQs</h2>
+              <div id="faqSectionSub" class="section-sub">Tap any question to expand details</div>
+            </div>
+            <div id="faqList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <!-- Sub-view B: Clean Site Helpdesk Contacts -->
+          <div id="supportDesksPane" style="display:none;flex-direction:column;gap:7px;">
+            <div>
+              <h2 class="section-title">Site Helpdesk &amp; SPOCs</h2>
+              <div class="section-sub">Direct extensions &amp; email contacts for clearances</div>
+            </div>
+
+            <div class="filter-pills" id="helpdeskFilters">
+              <button class="filter-pill active" data-cat="all" onclick="setHelpdeskFilter('all')">All Desks</button>
+              <button class="filter-pill" data-cat="hr" onclick="setHelpdeskFilter('hr')">HR &amp; ID</button>
+              <button class="filter-pill" data-cat="safety" onclick="setHelpdeskFilter('safety')">Safety &amp; Gate</button>
+              <button class="filter-pill" data-cat="it" onclick="setHelpdeskFilter('it')">IT &amp; myJSW</button>
+              <button class="filter-pill" data-cat="township" onclick="setHelpdeskFilter('township')">Township</button>
+            </div>
+
+            <div id="helpdeskList" style="display:flex;flex-direction:column;gap:7px;"></div>
+          </div>
+
+          <div class="report-card">
+            <div>
+              <div class="pack-title">Spotted an outdated timing or room?</div>
+              <div class="pack-sub">Routes directly to HR Microsoft Teams channel</div>
+            </div>
+            <button class="btn-soft" onclick="openReportModal()">Report</button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary Navigation">
+        <button id="nav-checklist" class="nav-item active" onclick="switchTab('checklist')">
+          <span class="nav-icon-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </span>
+          <span>My Onboarding</span>
+        </button>
+
+        <button id="nav-site" class="nav-item" onclick="switchTab('site')">
+          <span class="nav-icon-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <span>Plant &amp; Shuttles</span>
+        </button>
+
+        <button id="nav-township" class="nav-item" onclick="switchTab('township')">
+          <span class="nav-icon-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <path d="M9 22v-4h6v4"></path>
+              <path d="M8 6h2M14 6h2M8 10h2M14 10h2M8 14h2M14 14h2"></path>
+            </svg>
+          </span>
+          <span>Township</span>
+        </button>
+
+        <button id="nav-helpdesk" class="nav-item" onclick="switchTab('helpdesk')">
+          <span class="nav-icon-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+            </svg>
+          </span>
+          <span>Help &amp; FAQs</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== 2. HR MICROSOFT TEAMS COMMAND CENTER ==================== -->
+    <div class="teams-shell" role="region" aria-label="HR Microsoft Teams Command Center">
+      <div class="teams-topbar">
+        <div class="teams-brand">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.5 6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM22 8h-5.5a1.5 1.5 0 0 0-1.5 1.5V15a4 4 0 0 0 7 2.65V8ZM13.5 7.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 9H5.5A1.5 1.5 0 0 0 4 10.5V16a6 6 0 0 0 12 0V9Z" />
+          </svg>
+          <span>Microsoft Teams · JSW TNGL Site HR</span>
+        </div>
+        <div class="teams-badge-pill">
+          <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;display:inline-block;"></span>
+          <span>Live Sync</span>
+        </div>
+      </div>
+
+      <div class="teams-body">
+        <aside class="teams-rail" aria-hidden="true">
+          <div class="teams-rail-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg>
+            <span>Activity</span>
+          </div>
+          <div class="teams-rail-item active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Teams</span>
+          </div>
+          <div class="teams-rail-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Flows</span>
+          </div>
+        </aside>
+
+        <div class="teams-main">
+          <div class="teams-channel-header">
+            <div class="teams-channel-top">
+              <div class="teams-channel-name">
+                <div class="teams-avatar">TN</div>
+                <div>
+                  <div style="font-size:13.5px;font-weight:700;color:#0F172A;"># Site-Onboarding-TNGL</div>
+                  <div style="font-size:10.5px;color:#64748B;">Vijayanagar Plant HR · Automated Clearance &amp; Nudge Hub</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="teams-btn-secondary" onclick="run8amGateRoster()">8:00 AM Gate Roster</button>
+                <button class="teams-btn-primary" onclick="openNudgeAuditModal()">Run 6:00 PM Auto-Nudge</button>
+              </div>
+            </div>
+
+            <div class="teams-tabs" role="tablist">
+              <button id="tTabTracker" class="teams-tab active" onclick="switchTeamsTab('tracker')">
+                <span>Live Clearance Tracker</span>
+                <span id="trackerCountPill" class="badge badge-teams">5</span>
+              </button>
+              <button id="tTabAlerts" class="teams-tab" onclick="switchTeamsTab('alerts')">
+                <span>Automated Alerts &amp; Nudges</span>
+                <span id="alertCountPill" class="badge badge-crimson">2</span>
+              </button>
+              <button id="tTabMaster" class="teams-tab" onclick="switchTeamsTab('master')">
+                <span>Site Info Master</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="teamsContentArea" class="teams-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: SOS EMERGENCY SHEET ==================== -->
+  <div id="sosOverlay" class="overlay" onclick="if(event.target===this) closeOverlay('sosOverlay')">
+    <div class="sheet-box">
+      <div class="sheet-handle"></div>
+      <div class="overlay-head">
+        <div>
+          <h3 class="section-title" style="color:var(--crimson);font-size:14px;">Vijayanagar Emergency &amp; Site SOS</h3>
+          <div class="section-sub">24×7 TNGL Plant &amp; Township response lines</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('sosOverlay')">✕</button>
+      </div>
+
+      <div class="sos-item">
+        <div>
+          <div class="pack-title">TNGL Emergency Control Room</div>
+          <div class="pack-sub">Fire, medical emergency &amp; plant hazard · Ext. 2222</div>
+        </div>
+        <a class="sos-call-btn" href="tel:+918395252222">Call 2222</a>
+      </div>
+
+      <div class="sos-item">
+        <div>
+          <div class="pack-title">Occupational Health Center (OHC)</div>
+          <div class="pack-sub">24×7 Ambulance &amp; plant medical bay · Ext. 2300</div>
+        </div>
+        <a class="sos-call-btn" href="tel:+918395252300">Call 2300</a>
+      </div>
+
+      <div class="sos-item">
+        <div>
+          <div class="pack-title">Main Gate 1 Security Control</div>
+          <div class="pack-sub">Gate pass &amp; escort support · Ext. 2101</div>
+        </div>
+        <a class="sos-call-btn" href="tel:+918395252101">Call 2101</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: PERSONAL QR LINK MODAL ==================== -->
+  <div id="qrOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('qrOverlay')">
+    <div class="modal-box" style="max-width:360px;text-align:center;">
+      <div class="overlay-head" style="text-align:left;">
+        <div>
+          <h3 class="section-title" style="font-size:14px;">Personal Companion QR &amp; Link</h3>
+          <div id="qrOwnerText" style="font-size:10.5px;color:#64748B;">Locked to active profile</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('qrOverlay')">✕</button>
+      </div>
+
+      <div class="qr-box">
+        <span id="qrTokenBadge" class="badge badge-teams">Token: TNGL-7K9P2A</span>
+        <div class="qr-inner">
+          <img id="qrCodeImg" src="" alt="Personal QR Code" />
+        </div>
+        <div id="qrUrlText" style="font-size:9.5px;color:#334155;word-break:break-all;font-family:monospace;background:#FFFFFF;padding:5px 7px;border-radius:6px;border:1px solid #CBD5E1;width:100%;"></div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:7px;">
+        <button class="btn-outline" onclick="copyActiveTokenUrl()">Copy Link</button>
+        <button class="btn-soft" onclick="downloadActiveQr()">Save QR PNG</button>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="simulateQrScan()">Simulate Phone QR Scan</button>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: PHONE HR REMINDERS INBOX ==================== -->
+  <div id="notifOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('notifOverlay')">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="overlay-head">
+        <div>
+          <h3 class="section-title" style="font-size:14px;">HR Reminders &amp; Alerts</h3>
+          <div id="notifModalSub" style="font-size:10.5px;color:#64748B;">Direct updates from Site HR</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('notifOverlay')">✕</button>
+      </div>
+      <div id="notifModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: REPORT OUTDATED INFO ==================== -->
+  <div id="reportOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('reportOverlay')">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="overlay-head">
+        <div>
+          <h3 class="section-title" style="font-size:14px;">Report Outdated Info to HR</h3>
+          <div style="font-size:10.5px;color:#64748B;">Posts an alert card directly into HR's Teams channel</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('reportOverlay')">✕</button>
+      </div>
+      <form onsubmit="submitReport(event)">
+        <div class="field-group">
+          <label class="field-label" for="reportCategory">Category</label>
+          <select id="reportCategory" class="field-select">
+            <option value="Shuttle Timing">Shuttle Timing / Route</option>
+            <option value="Desk / Room Number">Desk / Room Number</option>
+            <option value="Document / Clearance Rule">Document / Clearance Rule</option>
+            <option value="Township Facility">Township Facility</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="reportDetails">What needs updating?</label>
+          <textarea id="reportDetails" class="field-textarea" placeholder="e.g., Morning shuttle from Sector 2 now leaves at 7:40 AM..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Send Update to HR Teams</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: MANAGE / IMPORT JOINEES ==================== -->
+  <div id="addJoineeOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('addJoineeOverlay')">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="overlay-head">
+        <div>
+          <h3 class="section-title" style="font-size:14px;">Manage / Import Joinees &amp; Interns</h3>
+          <div style="font-size:10.5px;color:#64748B;">Edit existing records, remove dropped entries, or import a new batch</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('addJoineeOverlay')">✕</button>
+      </div>
+
+      <!-- Existing Records Manager (Edit / Show QR / Remove) -->
+      <div style="margin-bottom:12px;">
+        <div class="field-label" style="margin-bottom:5px;">Active Roster (Edit Details, View QR, or Remove)</div>
+        <div id="manageRosterList" style="display:flex;flex-direction:column;gap:6px;max-height:175px;overflow-y:auto;padding-right:2px;"></div>
+      </div>
+
+      <form onsubmit="addNewJoineeFromTeams(event)" style="padding:10px 0;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;margin-bottom:10px;">
+        <div class="field-label" style="color:var(--teams);margin-bottom:6px;">+ Add Single New Joinee / Intern</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field-group" style="margin-bottom:6px;">
+            <label class="field-label" for="newJoineeName">Full Name</label>
+            <input id="newJoineeName" class="field-input" type="text" placeholder="e.g., Ananya Sharma" required />
+          </div>
+          <div class="field-group" style="margin-bottom:6px;">
+            <label class="field-label" for="newJoineeEmail">Email Address</label>
+            <input id="newJoineeEmail" class="field-input" type="email" placeholder="ananya@gmail.com" required />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field-group">
+            <label class="field-label" for="newJoineeRole">Role</label>
+            <select id="newJoineeRole" class="field-select">
+              <option value="new_joinee">New Joinee</option>
+              <option value="intern">Intern</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newJoineeDoj">Date of Joining</label>
+            <input id="newJoineeDoj" class="field-input" type="text" value="03 Dec 2026" required />
+          </div>
+        </div>
+        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Add &amp; Auto-Send Welcome Kit</button>
+      </form>
+
+      <div>
+        <label class="field-label" for="bulkExcelInput">Import Batch from Excel (1 row per person: Name, Email, intern/new_joinee, DOJ)</label>
+        <textarea id="bulkExcelInput" class="field-textarea" style="min-height:54px;" placeholder="Vikram Rao, vikram.rao@jsw.in, new_joinee, 03 Dec 2026&#10;Meera Joshi, meera.j@college.edu, intern, 03 Dec 2026"></textarea>
+        <button type="button" class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="importBulkExcel()">Import Batch &amp; Dispatch Welcome Links</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: EDIT SINGLE CANDIDATE ==================== -->
+  <div id="editCandidateOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('editCandidateOverlay')">
+    <div class="modal-box" style="max-width:410px;">
+      <div class="overlay-head">
+        <div>
+          <h3 class="section-title" style="font-size:14px;">Edit Candidate Record</h3>
+          <div id="editCandidateSub" style="font-size:10.5px;color:#64748B;">Update details or pull up personal QR</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('editCandidateOverlay')">✕</button>
+      </div>
+      <form onsubmit="saveEditedCandidate(event)">
+        <input type="hidden" id="editCandId" />
+        <div class="field-group">
+          <label class="field-label" for="editCandName">Full Name</label>
+          <input id="editCandName" class="field-input" type="text" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="editCandEmail">Email</label>
+          <input id="editCandEmail" class="field-input" type="email" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field-group">
+            <label class="field-label" for="editCandRole">Portal Role</label>
+            <select id="editCandRole" class="field-select">
+              <option value="new_joinee">New Joinee</option>
+              <option value="intern">Intern</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="editCandDoj">Date of Joining</label>
+            <input id="editCandDoj" class="field-input" type="text" required />
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="btn-soft" onclick="openQrFromEdit()">View / Resend QR</button>
+          <button type="button" class="btn-danger-soft" onclick="deleteCandidateFromEdit()">Remove Record</button>
+        </div>
+        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: 6:00 PM AUTO-NUDGE AUDIT ==================== -->
+  <div id="nudgeAuditOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('nudgeAuditOverlay')">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="overlay-head">
+        <div>
+          <h3 class="section-title" style="font-size:14px;">6:00 PM Automated Missed-Deadline Audit</h3>
+          <div style="font-size:10.5px;color:#64748B;">Power Automate flow checks DOJ vs. completed steps &amp; pushes phone alerts</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('nudgeAuditOverlay')">✕</button>
+      </div>
+      <div id="nudgeAuditBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: TOP BOTTLENECK RESOLVER ==================== -->
+  <div id="bottleneckOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('bottleneckOverlay')">
+    <div class="modal-box" style="max-width:470px;">
+      <div class="overlay-head">
+        <div>
+          <h3 class="section-title" style="font-size:14px;">Resolve Top Clearance Bottleneck</h3>
+          <div style="font-size:10.5px;color:#64748B;">Proactive HR actions to unblock stuck joinees fast</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('bottleneckOverlay')">✕</button>
+      </div>
+      <div id="bottleneckModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: ADD / EDIT FAQ MODAL ==================== -->
+  <div id="faqEditorOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('faqEditorOverlay')">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="overlay-head">
+        <div>
+          <h3 id="faqModalTitle" class="section-title" style="font-size:14px;">Add New Policy FAQ</h3>
+          <div style="font-size:10.5px;color:#64748B;">Publishes directly to the selected mobile portal</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('faqEditorOverlay')">✕</button>
+      </div>
+      <form onsubmit="saveFaqFromModal(event)">
+        <input type="hidden" id="editFaqId" />
+        <input type="hidden" id="editFaqOriginalRole" />
+        <div class="field-group">
+          <label class="field-label" for="modalFaqTargetRole">Target Portal</label>
+          <select id="modalFaqTargetRole" class="field-select">
+            <option value="new_joinee">New Joinee Portal Only</option>
+            <option value="intern">Intern Portal Only</option>
+            <option value="both">Both Portals</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="modalFaqQuestion">Question</label>
+          <input id="modalFaqQuestion" class="field-input" type="text" placeholder="e.g., How do I apply for a Township bus pass?" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="modalFaqAnswer">Answer</label>
+          <textarea id="modalFaqAnswer" class="field-textarea" placeholder="Write a clear, concise answer for incoming candidates..." required></textarea>
+        </div>
+        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Save &amp; Sync to Phones</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY: CONNECT GOOGLE SHEETS BACKEND ==================== -->
+  <div id="sheetConnectOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('sheetConnectOverlay')">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="overlay-head">
+        <div>
+          <h3 class="section-title" style="font-size:14px;">Connect Live Google Sheet</h3>
+          <div style="font-size:10.5px;color:#64748B;">Paste your Google Apps Script Web App URL for real-time sync &amp; emails</div>
+        </div>
+        <button class="close-btn" onclick="closeOverlay('sheetConnectOverlay')">✕</button>
+      </div>
+      <form onsubmit="saveGoogleSheetUrl(event)">
+        <div class="field-group">
+          <label class="field-label" for="sheetWebAppInput">Google Apps Script Web App URL</label>
+          <input id="sheetWebAppInput" class="field-input" type="url" placeholder="https://script.google.com/macros/s/...../exec" required />
+        </div>
+        <div style="font-size:10.5px;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.45;">
+          Once connected, every checkbox tick on your phone updates your Google Sheet live, and adding a candidate sends a real welcome email via Gmail.
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-outline" onclick="disconnectGoogleSheet()">Disconnect</button>
+          <button type="submit" class="teams-btn-primary" style="justify-content:center;">Save &amp; Push Initial Roster</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    // ==================== GOOGLE SHEETS LIVE SYNC CONFIG ====================
+    // Optional: Paste your Apps Script URL inside quotes below so every phone automatically inherits it on Netlify!
+    const HARDCODED_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxJhzUbP6NltCj2upehUqD7dkME9p1yuY7VmXFkw3k3ap6fmOS63AxVX21utgx1BWRwGQ/exec';
+    let googleSheetUrl = HARDCODED_SHEET_URL || localStorage.getItem('tngl_sheet_url') || '';
+
+    // ==================== MASTER CONFIGURATION (EDITABLE SITE CONTENT) ====================
+    const SITE_DATA = {
+      defaultBroadcast: '<strong>Safety Induction:</strong> Tomorrow 9:30 AM · Safety Center',
+      hrChannelEmail: 'hr.tngl@jsw.in',
+      securityRosterEmail: 'security.tngl@jsw.in',
+
+      preArrivalDocs: {
+        new_joinee: [
+          { id: 'nj_d1', label: 'Signed Offer Letter + Appointment / Joining Report copy' },
+          { id: 'nj_d2', label: 'Original Aadhaar Card + PAN Card (for Gate & Payroll)' },
+          { id: 'nj_d3', label: 'Blood Group proof & recent medical/fitness records' },
+          { id: 'nj_d4', label: '4 passport-size photographs + education/experience copies' }
+        ],
+        intern: [
+          { id: 'in_d1', label: 'College Internship Bonafide / NOC Letter (signed)' },
+          { id: 'in_d2', label: 'Original College ID Card + Aadhaar Card' },
+          { id: 'in_d3', label: 'Blood Group proof & emergency contact details' },
+          { id: 'in_d4', label: '2 passport-size photographs + HR Onboarding Slip' }
+        ]
+      },
+
+      checklists: {
+        new_joinee: [
+          {
+            id: 'nj_1',
+            stepKey: 'Step1_GatePass',
+            title: 'Day 1 · Temporary Gate Pass',
+            subtitle: 'Main Gate 1 Security',
+            tag: 'Day 1',
+            tagStyle: 'badge-blue',
+            location: 'Main Gate 1 Security Desk',
+            timings: '8:00 AM – 6:00 PM',
+            docs: 'Offer Letter + Aadhaar Card',
+            deskExt: '2101',
+            helpdeskCat: 'safety'
+          },
+          {
+            id: 'nj_2',
+            stepKey: 'Step2_Safety',
+            title: 'Day 1 · Plant Safety Induction',
+            subtitle: 'Safety Training Center',
+            tag: 'Day 1',
+            tagStyle: 'badge-blue',
+            location: 'Safety Training Center (Near Gate 2)',
+            timings: '9:30 AM Morning Batch',
+            docs: 'Temporary Gate Pass + Govt ID',
+            deskExt: '2150',
+            helpdeskCat: 'safety'
+          },
+          {
+            id: 'nj_3',
+            stepKey: 'Step3_MedicalPPE',
+            title: 'Day 2 · Medical Checkup & PPE Issue',
+            subtitle: 'OHC & Safety Store',
+            tag: 'Day 2',
+            tagStyle: 'badge-blue',
+            location: 'OHC Block & Central PPE Store',
+            timings: '9:00 AM – 1:00 PM',
+            docs: 'Safety Induction Slip + Blood Group Proof',
+            deskExt: '2300',
+            helpdeskCat: 'safety'
+          },
+          {
+            id: 'nj_4',
+            stepKey: 'Step4_Biometric',
+            title: 'Day 3 · Biometric & ID Card Setup',
+            subtitle: 'HR Admin Block, Room 104',
+            tag: 'Day 3',
+            tagStyle: 'badge-blue',
+            location: 'HR Admin Block, Room 104',
+            timings: '10:00 AM – 4:30 PM',
+            docs: 'Joining Report + 2 Passport Photos',
+            deskExt: '2104',
+            helpdeskCat: 'hr'
+          },
+          {
+            id: 'nj_5',
+            stepKey: 'Step5_IT_myJSW',
+            title: 'Day 5 · IT Email & myJSW Portal Access',
+            subtitle: 'Corporate IT Helpdesk',
+            tag: 'Day 5',
+            tagStyle: 'badge-blue',
+            location: 'Admin IT Desk, Ground Floor',
+            timings: '10:30 AM – 5:00 PM',
+            docs: 'Employee ID + HR Onboarding Confirmation',
+            deskExt: '2400',
+            helpdeskCat: 'it'
+          }
+        ],
+        intern: [
+          {
+            id: 'in_1',
+            stepKey: 'Step1_GatePass',
+            title: 'Day 1 · Intern Gate Pass & HR Slip',
+            subtitle: 'Gate 1 & HR Room 104',
+            tag: 'Day 1',
+            tagStyle: 'badge-blue',
+            location: 'Main Gate 1 → HR Admin Room 104',
+            timings: '9:00 AM – 4:00 PM',
+            docs: 'College NOC + College ID + Aadhaar',
+            deskExt: '2104',
+            helpdeskCat: 'hr'
+          },
+          {
+            id: 'in_2',
+            stepKey: 'Step2_Safety',
+            title: 'Day 1 · Plant Safety Briefing',
+            subtitle: 'Safety Training Center',
+            tag: 'Day 1',
+            tagStyle: 'badge-blue',
+            location: 'Safety Training Center (Near Gate 2)',
+            timings: '9:30 AM Batch',
+            docs: 'Intern Gate Pass + HR Slip',
+            deskExt: '2150',
+            helpdeskCat: 'safety'
+          },
+          {
+            id: 'in_3',
+            stepKey: 'Step3_MedicalPPE',
+            title: 'Day 2 · Intern PPE Kit Issue',
+            subtitle: 'Central Safety Store',
+            tag: 'Day 2',
+            tagStyle: 'badge-blue',
+            location: 'Central PPE Store (Near Gate 2)',
+            timings: '10:00 AM – 2:00 PM',
+            docs: 'Safety Briefing Stamp',
+            deskExt: '2152',
+            helpdeskCat: 'safety'
+          },
+          {
+            id: 'in_4',
+            stepKey: 'Step4_Biometric',
+            title: 'Day 3 · Mentor & Project Department Reporting',
+            subtitle: 'Assigned Plant / Dept Office',
+            tag: 'Day 3',
+            tagStyle: 'badge-blue',
+            location: 'Assigned Department Head Office',
+            timings: '10:00 AM onwards',
+            docs: 'PPE Kit + Intern Pass',
+            deskExt: '2104',
+            helpdeskCat: 'hr'
+          }
+        ]
+      },
+
+      faqs: {
+        new_joinee: [
+          {
+            id: 'faq_nj_1',
+            q: 'What are the expectations during the probation period?',
+            a: 'Full-time new joinees undergo a 6-month probation period (12 months for GETs/MTs) focused on plant safety compliance, functional KRA delivery, and mandatory safety/technical module completion. Mid-point and final reviews with your Reporting Manager & HR confirm confirmation.'
+          },
+          {
+            id: 'faq_nj_2',
+            q: 'Which tools and system accesses will I get, and by when?',
+            a: 'Day 3–4: Biometric gate & attendance access (Room 104). Day 5–7: Official @jsw.in email, Microsoft Teams, and myJSW (Darwinbox) self-service login. Role-specific SAP/plant module access is raised by your Reporting Manager on the IT Portal in Week 2.'
+          },
+          {
+            id: 'faq_nj_3',
+            q: 'What nearby places and facilities are available for families?',
+            a: 'Vidyanagar Township offers JSW Sanjeevani Multi-Specialty Hospital, Jindal Vidya Mandir (CBSE school), shopping complex, banks/ATMs, sports club, and parks. Hampi (30 km) and Ballari (35 km) are easily accessible for weekend family outings.'
+          },
+          {
+            id: 'faq_nj_4',
+            q: 'Which bank account should I use for salary crediting?',
+            a: 'JSW Energy supports zero-balance Corporate Salary Accounts with partner banks (HDFC, ICICI, SBI, and Axis Bank). You can either link an existing account in one of these banks or open a new corporate salary account during Week 1 bank camp at HR Admin Block.'
+          },
+          {
+            id: 'faq_nj_5',
+            q: 'What are the local holidays and Work-From-Home (WFH) policies?',
+            a: 'TNGL follows the Karnataka Industrial & Plant Holiday Calendar (10–12 declared holidays annually, viewable on myJSW). Because TNGL is a continuous power generation facility, plant & site roles work on-site; WFH is not applicable for plant operations.'
+          },
+          {
+            id: 'faq_nj_6',
+            q: 'How do I get a laptop or desktop workstation?',
+            a: 'Your department raises a hardware indent via IT Asset Management upon joining. Laptops/desktops are issued at Admin IT Desk (Ground Floor, Ext. 2400) within 3–5 working days after Employee ID generation. Carry your ID card during collection.'
+          },
+          {
+            id: 'faq_nj_7',
+            q: 'What is the notice period and flexibility in joining date?',
+            a: 'Standard notice period is 30 days during probation and 60–90 days post-confirmation (as specified in your Appointment Letter). Any joining date extension must be approved in writing by your Talent Acquisition SPOC at least 5 days before your original DOJ.'
+          },
+          {
+            id: 'faq_nj_8',
+            q: 'What relocation assistance, reimbursements, and housing are provided?',
+            a: 'Eligible outstation joinees receive up to 15 days of initial transit accommodation in Vidyanagar Township, travel fare reimbursement, and household goods shifting reimbursement as per your Offer Letter grade caps. Submit original GST bills on myJSW within 30 days of joining.'
+          }
+        ],
+        intern: [
+          {
+            id: 'faq_in_1',
+            q: 'What are the expectations and evaluation criteria during my internship?',
+            a: 'Interns are expected to follow 100% plant PPE & safety protocols, maintain daily biometric/register attendance, and work closely with their assigned Department Mentor on a defined project problem statement. Final project presentation & mentor sign-off are required for certificate issue.'
+          },
+          {
+            id: 'faq_in_2',
+            q: 'Which tools and system accesses will I get as an Intern?',
+            a: 'Day 1–2: Intern Gate Pass and Safety clearance. Day 3: Departmental workstation access and guest/project Wi-Fi credentials via your Mentor & Admin IT Desk (Ext. 2400). External USB drives and unauthorized cloud uploads are restricted per plant IT policy.'
+          },
+          {
+            id: 'faq_in_3',
+            q: 'How are internship stipend, attendance, and bank details handled?',
+            a: 'If your internship carries a stipend, submit a cancelled cheque/passbook copy of any active personal savings bank account (with IFSC) to HR Room 104 in Week 1. Monthly stipend is processed based on verified attendance logs.'
+          },
+          {
+            id: 'faq_in_4',
+            q: 'Will I be provided a laptop or desktop for project work?',
+            a: 'Interns are allotted a shared or dedicated departmental desktop workstation arranged by their Project Mentor. Bringing personal laptops inside core plant zones requires prior Security & IT approval at Gate 1.'
+          },
+          {
+            id: 'faq_in_5',
+            q: 'What are the working hours, local holidays, and leave rules for Interns?',
+            a: 'General shift timings are 9:00 AM – 5:30 PM (Monday–Saturday, with 2nd/4th Saturdays or weekly offs as per assigned department). TNGL declared plant holidays apply. Any college exam leave must be pre-approved by your Mentor and Site HR.'
+          },
+          {
+            id: 'faq_in_6',
+            q: 'What hostel/transit accommodation and township facilities can Interns use?',
+            a: 'Outstation interns allotted hostel/transit rooms in Vidyanagar Township can use the Township Dining Halls, Medical Center (24×7), sports courts, and free JSW shuttle buses between Township and Main Gate 1.'
+          }
+        ]
+      },
+
+      mapPins: {
+        gate1: {
+          title: 'Main Gate 1 (Primary Entry)',
+          badge: 'Gate Access',
+          badgeClass: 'badge-blue',
+          desc: 'Primary entry for New Joinees & Interns. Carry Offer/Internship Letter + Aadhaar for temporary pass.',
+          meta: 'Timings: 24×7 · Security Desk Ext. 2101'
+        },
+        safety: {
+          title: 'Safety Training Center (Gate 2)',
+          badge: 'Day 1 Induction',
+          badgeClass: 'badge-blue',
+          desc: 'Conducts plant safety induction and issues PPE clearance sign-off before entering plant zones.',
+          meta: 'Induction Batch: 9:30 AM · Ext. 2150'
+        },
+        hr: {
+          title: 'HR Admin Block · Room 104',
+          badge: 'HR & Biometrics',
+          badgeClass: 'badge-blue',
+          desc: 'Onboarding verification, biometric enrollment, ID card issuance, and intern coordination.',
+          meta: 'Mon–Sat · 9:30 AM – 5:30 PM · Ext. 2104'
+        },
+        ohc: {
+          title: 'Occupational Health Center (OHC)',
+          badge: 'Medical & PPE',
+          badgeClass: 'badge-emerald',
+          desc: 'Pre-placement medical checkups, fitness certificates, and 24×7 emergency medical support.',
+          meta: '24×7 Emergency · Ext. 2300'
+        },
+        township: {
+          title: 'Vidyanagar Township',
+          badge: 'Housing & Transit',
+          badgeClass: 'badge-emerald',
+          desc: 'Residential quarters, guest transit, dining halls, health center, and shuttle boarding points.',
+          meta: 'Shuttle link to Plant · Estate Ext. 2500'
+        }
+      },
+
+      buses: {
+        to_plant: [
+          { time: '06:30 AM', route: 'Township → Main Gate 1 & HR Block', stop: 'Sector 1 & 2 Stops', tag: 'Shift A' },
+          { time: '07:45 AM', route: 'Township → Gate 1, Safety & Admin', stop: 'All Township Stops', tag: 'Onboarding' },
+          { time: '08:30 AM', route: 'Township → HR Admin & Plant Gates', stop: 'Township Main Gate', tag: 'Day Shift' },
+          { time: '01:15 PM', route: 'Township → Main Gate 1', stop: 'Sector 2 & 4 Stops', tag: 'Shift B' }
+        ],
+        to_township: [
+          { time: '05:15 PM', route: 'Admin & Gate 1 → Vidyanagar Township', stop: 'All Township Stops', tag: 'General' },
+          { time: '06:15 PM', route: 'Plant Gates → Vidyanagar Township', stop: 'Sector 1–4 Stops', tag: 'Evening' },
+          { time: '10:15 PM', route: 'Main Gate 1 → Vidyanagar Township', stop: 'Main Township Gate', tag: 'Night' }
+        ]
+      },
+
+      township: [
+        { id: 'tw1', cat: 'housing', title: 'Transit Accommodation & Quarters', badge: 'Estate Desk', badgeClass: 'badge-blue', desc: 'Temporary transit rooms for incoming joinees/interns and regular allotment via Estate.', meta: 'Estate Office · Ext. 2500' },
+        { id: 'tw2', cat: 'food', title: 'Township Dining & Mess Halls', badge: 'Daily Meals', badgeClass: 'badge-emerald', desc: 'Breakfast, lunch, and dinner service inside Township plus plant canteen access during shifts.', meta: 'Breakfast 7:30 AM · Lunch 12:30 PM · Dinner 8:00 PM' },
+        { id: 'tw3', cat: 'medical', title: 'Township Medical & Pharmacy', badge: '24×7 Care', badgeClass: 'badge-crimson', desc: 'Outpatient consultation, pharmacy support, and ambulance coordination for residents.', meta: '24×7 On-Call · Ext. 2310' },
+        { id: 'tw4', cat: 'recreation', title: 'Sports Complex, Gym & Parks', badge: 'Leisure', badgeClass: 'badge-blue', desc: 'Badminton/tennis courts, walking tracks, and recreation facilities in Vidyanagar.', meta: 'Open 6:00 AM – 9:00 PM' }
+      ],
+
+      helpdesk: [
+        { id: 'hd1', cat: 'hr', title: 'HR Onboarding & ID Desk (Room 104)', badge: 'Primary HR', badgeClass: 'badge-blue', desc: 'Biometric setup, employee/intern ID cards, joining formalities, and clearance queries.', meta: 'HR Admin Block, Room 104 · Ext. 2104', ext: '2104', email: 'hr.tngl@jsw.in' },
+        { id: 'hd2', cat: 'safety', title: 'Safety Induction & PPE Desk', badge: 'Safety & PPE', badgeClass: 'badge-blue', desc: 'Safety induction slots, safety shoe/helmet sizing, and plant PPE rules.', meta: 'Safety Training Center (Gate 2) · Ext. 2150', ext: '2150', email: 'safety.tngl@jsw.in' },
+        { id: 'hd3', cat: 'safety', title: 'Main Gate 1 Security Pass Desk', badge: 'Gate Access', badgeClass: 'badge-blue', desc: 'Temporary day passes, gate entry verification, and security escort rules.', meta: 'Main Gate 1 · Ext. 2101', ext: '2101', email: 'security.tngl@jsw.in' },
+        { id: 'hd4', cat: 'it', title: 'Corporate IT & myJSW Access Desk', badge: 'IT Support', badgeClass: 'badge-emerald', desc: 'Email activation, laptop/system setup, Wi-Fi, and myJSW portal login help.', meta: 'Admin IT Desk · Ext. 2400', ext: '2400', email: 'it.tngl@jsw.in' },
+        { id: 'hd5', cat: 'township', title: 'Township & Transport Desk', badge: 'Estate & Bus', badgeClass: 'badge-blue', desc: 'Shuttle routes, bus pass queries, and Vidyanagar housing assistance.', meta: 'Township Estate Office · Ext. 2500', ext: '2500', email: 'estate.tngl@jsw.in' }
+      ]
+    };
+
+    // ==================== UNIFIED MULTI-JOINEE STATE (SYNCED BETWEEN PHONE & TEAMS) ====================
+    let joinees = [
+      {
+        id: 'j_shubhang',
+        token: 'TNGL-7K9P2A',
+        name: 'Shubhang Jha',
+        empId: 'INT-2026',
+        email: 'shubhang.jha@jsw.in',
+        role: 'intern',
+        doj: '01 Dec 2026',
+        daysSinceDoj: 2,
+        docs: { in_d1: true, in_d2: true, in_d3: true, in_d4: false },
+        steps: { in_1: true, in_2: true, in_3: true, in_4: false },
+        notifications: [
+          {
+            id: 'n_init_1',
+            title: 'Welcome to JSW Energy TNGL',
+            body: 'Your personalized Intern companion link is active. Complete Pre-Arrival Docs & Day 1–3 clearances.',
+            time: '01 Dec · 9:00 AM',
+            unread: false,
+            urgent: false
+          }
+        ]
+      },
+      {
+        id: 'j_priya',
+        token: 'TNGL-4M2X8R',
+        name: 'Priya Nair',
+        empId: 'INT-2027',
+        email: 'priya.nair@college.edu',
+        role: 'intern',
+        doj: '30 Nov 2026',
+        daysSinceDoj: 3,
+        docs: { in_d1: true, in_d2: true, in_d3: false, in_d4: false },
+        steps: { in_1: true, in_2: true, in_3: false, in_4: false },
+        notifications: [
+          {
+            id: 'n_init_2',
+            title: 'Action Required: Safety Induction Overdue',
+            body: 'Report to Safety Training Center (Near Gate 2) at 9:30 AM tomorrow with Intern Gate Pass + HR Slip.',
+            time: 'Yesterday · 6:00 PM',
+            unread: true,
+            urgent: true
+          }
+        ]
+      },
+      {
+        id: 'j_rohan',
+        token: 'TNGL-9W5D1Q',
+        name: 'Rohan Verma',
+        empId: 'GET-4102',
+        email: 'rohan.verma@gmail.com',
+        role: 'new_joinee',
+        doj: '28 Nov 2026',
+        daysSinceDoj: 4,
+        docs: { nj_d1: true, nj_d2: true, nj_d3: true, nj_d4: true },
+        steps: { nj_1: true, nj_2: true, nj_3: true, nj_4: false, nj_5: false },
+        notifications: [
+          {
+            id: 'n_init_3',
+            title: 'Day 3 Biometric & ID Setup Overdue',
+            body: 'Please report to HR Admin Block, Room 104 (10:00 AM – 4:30 PM, Ext. 2104) with Joining Report + Blood Group Proof.',
+            time: 'Yesterday · 6:00 PM',
+            unread: true,
+            urgent: true
+          }
+        ]
+      },
+      {
+        id: 'j_arjun',
+        token: 'TNGL-3B8N6V',
+        name: 'Arjun Kulkarni',
+        empId: 'GET-4103',
+        email: 'arjun.k@gmail.com',
+        role: 'new_joinee',
+        doj: '28 Nov 2026',
+        daysSinceDoj: 4,
+        docs: { nj_d1: true, nj_d2: true, nj_d3: true, nj_d4: false },
+        steps: { nj_1: true, nj_2: true, nj_3: true, nj_4: false, nj_5: false },
+        notifications: [
+          {
+            id: 'n_init_4',
+            title: 'Day 3 Biometric & ID Setup Overdue',
+            body: 'Please report to HR Admin Block, Room 104 (10:00 AM – 4:30 PM, Ext. 2104) with Joining Report + Blood Group Proof.',
+            time: 'Yesterday · 6:00 PM',
+            unread: true,
+            urgent: true
+          }
+        ]
+      },
+      {
+        id: 'j_kavya',
+        token: 'TNGL-6H1C4T',
+        name: 'Kavya Reddy',
+        empId: 'GET-4104',
+        email: 'kavya.reddy@gmail.com',
+        role: 'new_joinee',
+        doj: '26 Nov 2026',
+        daysSinceDoj: 6,
+        docs: { nj_d1: true, nj_d2: true, nj_d3: true, nj_d4: true },
+        steps: { nj_1: true, nj_2: true, nj_3: true, nj_4: true, nj_5: true },
+        notifications: []
+      }
+    ];
+
+    let activeJoineeId = 'j_shubhang';
+    let activeQrJoineeId = null;
+    let phonePopupTimer = null;
+
+    let teamsAlerts = [
+      {
+        id: 'al_1',
+        type: '6:00 PM Nudge',
+        urgent: true,
+        resolved: false,
+        time: 'Yesterday · 6:00 PM',
+        title: 'Automated Deadline Nudge Sent to 3 Joinees',
+        body: 'Power Automate emailed Priya Nair (Safety Briefing) and Rohan Verma & Arjun Kulkarni (Room 104 Biometric & ID) with exact desk timings and required documents.'
+      },
+      {
+        id: 'al_2',
+        type: '8:00 AM Gate Roster',
+        urgent: false,
+        resolved: false,
+        time: 'Today · 8:00 AM',
+        title: 'Main Gate 1 Security Pass Roster Dispatched',
+        body: 'Consolidated daily arrival list sent automatically to security.tngl@jsw.in for active New Joinees & Interns.'
+      }
+    ];
+
+    let currentViewMode = 'split';
+    let activeTab = 'checklist';
+    let activeTeamsTab = 'tracker';
+    let teamsFilter = 'all';
+    let teamsSearch = '';
+    let searchQuery = '';
+    let activePin = 'gate1';
+    let activeBusDir = 'to_plant';
+    let townshipCat = 'all';
+    let helpdeskCat = 'all';
+    let activeSupportSubTab = 'faqs';
+    let docListOpen = false;
+    let broadcastDismissed = false;
+    let activeBroadcastHtml = SITE_DATA.defaultBroadcast;
+    let isLockedByTokenUrl = false;
+    let bottleneckActionHistory = {};
+    const expandedSteps = {};
+    const expandedFaqs = {};
+
+    // ==================== CORE JOINEE & EVALUATION HELPERS ====================
+    function getActiveJoinee() {
+      return joinees.find(j => j.id === activeJoineeId) || joinees[0];
+    }
+
+    function switchSupportSubTab(sub) {
+      activeSupportSubTab = sub;
+      const isFaq = sub === 'faqs';
+      document.getElementById('subTabFaqBtn').classList.toggle('active', isFaq);
+      document.getElementById('subTabDeskBtn').classList.toggle('active', !isFaq);
+      document.getElementById('supportFaqsPane').style.display = isFaq ? 'flex' : 'none';
+      document.getElementById('supportDesksPane').style.display = isFaq ? 'none' : 'flex';
+      const mc = document.querySelector('.main-content');
+      if (mc) mc.scrollTop = 0;
+    }
+
+    function generateToken() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'TNGL-';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    function getInitials(name) {
+      return (name || 'JS').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    }
+
+    function evaluateJoinee(j) {
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const docs = SITE_DATA.preArrivalDocs[j.role] || SITE_DATA.preArrivalDocs.new_joinee;
+
+      const doneCount = steps.filter(s => !!j.steps[s.id]).length;
+      const totalCount = steps.length;
+      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+      const isCleared = doneCount === totalCount;
+
+      const docDone = docs.filter(d => !!j.docs[d.id]).length;
+      const docTotal = docs.length;
+
+      const nextStep = steps.find(s => !j.steps[s.id]) || null;
+      const isOverdue = !isCleared && j.daysSinceDoj >= 2;
+
+      let statusLabel = 'On Track';
+      let statusBadge = 'badge-blue';
+      if (isCleared) {
+        statusLabel = 'Cleared';
+        statusBadge = 'badge-emerald';
+      } else if (isOverdue) {
+        statusLabel = 'Overdue';
+        statusBadge = 'badge-crimson';
+      }
+
+      return { doneCount, totalCount, pct, isCleared, docDone, docTotal, nextStep, isOverdue, statusLabel, statusBadge };
+    }
+
+    function computeTopBottleneck() {
+      const deskMap = {};
+      joinees.forEach(j => {
+        const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+        const firstPending = steps.find(s => !j.steps[s.id]);
+        if (!firstPending) return;
+        const key = firstPending.stepKey;
+        if (!deskMap[key]) {
+          deskMap[key] = {
+            key,
+            shortName: firstPending.title.replace(/^Day \d+\s*·\s*/, ''),
+            location: firstPending.location,
+            timings: firstPending.timings,
+            docs: firstPending.docs,
+            deskExt: firstPending.deskExt,
+            stuckJoinees: []
+          };
+        }
+        deskMap[key].stuckJoinees.push({ joinee: j, step: firstPending });
+      });
+
+      const ranked = Object.values(deskMap).sort((a, b) => b.stuckJoinees.length - a.stuckJoinees.length);
+      return ranked[0] || null;
+    }
+
+    // ==================== VIEW MODE & TAB SWITCHING ====================
+    function setViewMode(mode) {
+      if (mode === 'split' && window.innerWidth < 760) mode = 'mobile';
+      currentViewMode = mode;
+      const wrap = document.getElementById('workspaceWrap');
+      wrap.className = `workspace-wrap mode-${mode}`;
+
+      document.getElementById('modeBtnMobile').classList.toggle('active', mode === 'mobile');
+      document.getElementById('modeBtnTeams').classList.toggle('active', mode === 'teams');
+      document.getElementById('modeBtnSplit').classList.toggle('active', mode === 'split');
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ['checklist', 'site', 'township', 'helpdesk'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tabName);
+      });
+      document.querySelector('.main-content').scrollTop = 0;
+    }
+
+    function switchTeamsTab(tab) {
+      activeTeamsTab = tab;
+      document.getElementById('tTabTracker').classList.toggle('active', tab === 'tracker');
+      document.getElementById('tTabAlerts').classList.toggle('active', tab === 'alerts');
+      document.getElementById('tTabMaster').classList.toggle('active', tab === 'master');
+      renderTeamsContent();
+    }
+
+    function switchRole(role) {
+      const target = joinees.find(x => x.role === role);
+      if (target) {
+        activeJoineeId = target.id;
+      } else {
+        const j = getActiveJoinee();
+        j.role = role;
+      }
+      renderAll();
+      showToast(`Switched to ${role === 'intern' ? 'Intern' : 'New Joinee'} Portal`);
+    }
+
+    function launchJoineePhone(id) {
+      activeJoineeId = id;
+      switchTab('checklist');
+      renderAll();
+      if (window.innerWidth < 760 && currentViewMode !== 'mobile') {
+        setViewMode('mobile');
+      }
+      const j = getActiveJoinee();
+      showToast(`Loaded ${j.name}'s phone portal (${j.token})`);
+    }
+
+    // ==================== RENDER MOBILE APP ====================
+    function renderMobileApp() {
+      const j = getActiveJoinee();
+      const ev = evaluateJoinee(j);
+      const isIntern = j.role === 'intern';
+      const roleLabel = isIntern ? 'Intern' : 'New Joinee';
+
+      const appShell = document.getElementById('appShell');
+      if (appShell) appShell.classList.toggle('theme-intern', isIntern);
+      const brandSub = document.getElementById('brandSubText');
+      if (brandSub) brandSub.textContent = `TNGL · ${roleLabel} Portal`;
+
+      const unreadCount = (j.notifications || []).filter(n => n.unread).length;
+      const bellBadge = document.getElementById('notifCountBadge');
+      if (bellBadge) {
+        bellBadge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+        bellBadge.classList.toggle('visible', unreadCount > 0);
+      }
+
+      document.getElementById('tokenAvatar').textContent = getInitials(j.name);
+      document.getElementById('tokenProfileName').textContent = `${j.name} · ${j.empId}`;
+      document.getElementById('tokenProfileMeta').textContent = `${roleLabel} · DOJ ${j.doj}`;
+      updateConnectivityBadge();
+
+      const roleWrap = document.getElementById('roleSwitcherWrap');
+      if (roleWrap) roleWrap.style.display = isLockedByTokenUrl ? 'none' : 'grid';
+
+      document.getElementById('roleNewJoinee').classList.toggle('active', !isIntern);
+      document.getElementById('roleIntern').classList.toggle('active', isIntern);
+
+      const headerQrBtn = document.getElementById('headerQrBtn');
+      if (headerQrBtn) headerQrBtn.style.display = ev.isCleared ? 'none' : 'inline-flex';
+
+      const banner = document.getElementById('broadcastBanner');
+      document.getElementById('broadcastBannerText').innerHTML = activeBroadcastHtml;
+      banner.classList.toggle('hidden', broadcastDismissed);
+
+      document.getElementById('heroTitle').textContent = `${roleLabel} Site Clearance`;
+      document.getElementById('heroSubtitle').textContent = `${j.name} · Syncs live with HR Teams`;
+      document.getElementById('heroCount').textContent = `${ev.doneCount}/${ev.totalCount} done`;
+      document.getElementById('heroProgressBar').style.width = `${ev.pct}%`;
+
+      const nextTitle = document.getElementById('nextUpTitle');
+      const nextBtn = document.getElementById('nextUpJumpBtn');
+      if (ev.nextStep) {
+        nextTitle.textContent = ev.nextStep.title;
+        nextBtn.textContent = 'View →';
+        nextBtn.onclick = jumpToNextStep;
+      } else {
+        nextTitle.textContent = 'All Formalities & Clearances Completed';
+        nextBtn.textContent = 'FAQs →';
+        nextBtn.onclick = () => switchTab('helpdesk');
+      }
+
+      renderDocList();
+      renderChecklist();
+      renderTownship();
+      renderFaqs();
+      renderHelpdesk();
+    }
+
+    function updateConnectivityBadge() {
+      const pill = document.getElementById('connectivityPill');
+      const txt = document.getElementById('connectivityText');
+      if (!pill || !txt) return;
+      const online = typeof navigator !== 'undefined' ? navigator.onLine : true;
+      pill.classList.toggle('offline', !online);
+      txt.textContent = online ? 'Online · Synced' : 'Offline · Saved';
+    }
+
+    function renderDocList() {
+      const j = getActiveJoinee();
+      const ev = evaluateJoinee(j);
+      const docs = SITE_DATA.preArrivalDocs[j.role] || SITE_DATA.preArrivalDocs.new_joinee;
+
+      document.getElementById('docSummaryText').textContent = `${ev.docDone} of ${ev.docTotal} documents verified`;
+      document.getElementById('docChevron').classList.toggle('rotated', docListOpen);
+      document.getElementById('docBody').classList.toggle('open', docListOpen);
+
+      document.getElementById('docBody').innerHTML = docs.map(d => {
+        const checked = !!j.docs[d.id];
+        return `
+          <div class="pack-item ${checked ? 'checked' : ''}" onclick="toggleDocItem('${d.id}')">
+            <span class="check-circle ${checked ? 'checked' : ''}" style="width:17px;height:17px;">
+              ${checked ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+            </span>
+            <span>${d.label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleDocList() {
+      docListOpen = !docListOpen;
+      renderDocList();
+    }
+
+    function toggleDocItem(docId) {
+      const j = getActiveJoinee();
+      j.docs[docId] = !j.docs[docId];
+      syncJoineeToSheet(j, false);
+      renderAll();
+    }
+
+    function renderChecklist() {
+      const j = getActiveJoinee();
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = steps.filter(s => {
+        if (!q) return true;
+        return [s.title, s.subtitle, s.location, s.docs, s.tag].some(v => v.toLowerCase().includes(q));
+      });
+
+      const container = document.getElementById('checklistContainer');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">No onboarding steps match "<strong>${escapeHtml(searchQuery)}</strong>".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(step => {
+        const isDone = !!j.steps[step.id];
+        const isOpen = !!expandedSteps[step.id];
+
+        return `
+          <div id="step-card-${step.id}" class="card">
+            <div class="step-row-top">
+              <button class="check-circle ${isDone ? 'checked' : ''}" onclick="toggleStepDone('${step.id}')" aria-label="Mark ${step.title} complete">
+                ${isDone ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </button>
+              <button class="step-main" onclick="toggleStepDrawer('${step.id}')">
+                <div class="step-title-row">
+                  <span class="step-title ${isDone ? 'completed' : ''}">${step.title}</span>
+                  <span class="badge ${step.tagStyle}">${step.tag}</span>
+                </div>
+                <div class="step-meta-row">
+                  <span class="step-sub">${step.subtitle}</span>
+                </div>
+              </button>
+              <button class="chevron ${isOpen ? 'rotated' : ''}" onclick="toggleStepDrawer('${step.id}')" aria-label="Expand step details">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+            <div class="step-drawer ${isOpen ? 'open' : ''}">
+              <div class="detail-line"><strong>Location:</strong> ${step.location}</div>
+              <div class="detail-line"><strong>Timings:</strong> ${step.timings}</div>
+              <div class="detail-line"><strong>Docs:</strong> ${step.docs}</div>
+              <div class="drawer-footer">
+                <span style="color:#64748B;">Desk Ext. ${step.deskExt}</span>
+                <button class="help-link" onclick="jumpToHelpdesk('${step.helpdeskCat}')">Need Help? →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStepDone(stepId) {
+      const j = getActiveJoinee();
+      const nextVal = !j.steps[stepId];
+      j.steps[stepId] = nextVal;
+      if (nextVal) expandedSteps[stepId] = false;
+      syncJoineeToSheet(j, false);
+      renderAll();
+      showToast(nextVal ? `Synced to HR Tracker (${j.name})` : `Marked pending (${j.name})`);
+    }
+
+    function toggleStepDrawer(stepId) {
+      expandedSteps[stepId] = !expandedSteps[stepId];
+      renderChecklist();
+    }
+
+    function jumpToNextStep() {
+      const j = getActiveJoinee();
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const next = steps.find(s => !j.steps[s.id]);
+      if (!next) return;
+      expandedSteps[next.id] = true;
+      renderChecklist();
+      const el = document.getElementById('step-card-' + next.id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function jumpToHelpdesk(cat) {
+      setHelpdeskFilter(cat || 'all');
+      switchTab('helpdesk');
+    }
+
+    // ==================== SITE MAP & BUSES ====================
+    function selectPin(pinKey) {
+      activePin = pinKey;
+      Object.keys(SITE_DATA.mapPins).forEach(k => {
+        const ring = document.getElementById('pin-ring-' + k);
+        const lbl = document.getElementById('pin-label-' + k);
+        if (ring) ring.setAttribute('opacity', k === pinKey ? '1' : '0');
+        if (lbl) lbl.classList.toggle('active', k === pinKey);
+      });
+
+      const info = SITE_DATA.mapPins[pinKey];
+      document.getElementById('pinDetailCard').innerHTML = `
+        <div class="info-card-head">
+          <div class="info-card-title">${info.title}</div>
+          <span class="badge ${info.badgeClass}">${info.badge}</span>
+        </div>
+        <div class="info-card-desc">${info.desc}</div>
+        <div class="info-card-meta">${info.meta}</div>
+      `;
+    }
+
+    function setBusDir(dir) {
+      activeBusDir = dir;
+      document.getElementById('dirToPlant').classList.toggle('active', dir === 'to_plant');
+      document.getElementById('dirToTownship').classList.toggle('active', dir === 'to_township');
+      renderBuses();
+    }
+
+    function renderBuses() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = (SITE_DATA.buses[activeBusDir] || []).filter(b => {
+        if (!q) return true;
+        return [b.time, b.route, b.stop, b.tag].some(v => v.toLowerCase().includes(q));
+      });
+
+      const card = document.getElementById('busListCard');
+      if (!list.length) {
+        card.innerHTML = `<div class="empty-state" style="border:none;">No shuttle timings match your search.</div>`;
+        return;
+      }
+
+      card.innerHTML = list.map(b => `
+        <div class="bus-row">
+          <div>
+            <div class="bus-time">${b.time}</div>
+            <div class="bus-route">${b.route}</div>
+            <div class="bus-stop">${b.stop}</div>
+          </div>
+          <span class="badge badge-blue">${b.tag}</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== TOWNSHIP & HELPDESK ====================
+    function setTownshipFilter(cat) {
+      townshipCat = cat;
+      document.querySelectorAll('#townshipFilters .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderTownship();
+    }
+
+    function renderTownship() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = SITE_DATA.township.filter(item => {
+        const catMatch = townshipCat === 'all' || item.cat === townshipCat;
+        const qMatch = !q || [item.title, item.desc, item.meta, item.badge].some(v => v.toLowerCase().includes(q));
+        return catMatch && qMatch;
+      });
+
+      const wrap = document.getElementById('townshipList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state">No township facilities match your filter.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(item => `
+        <div class="card card-pad">
+          <div class="info-card-head">
+            <div class="info-card-title">${item.title}</div>
+            <span class="badge ${item.badgeClass}">${item.badge}</span>
+          </div>
+          <div class="info-card-desc">${item.desc}</div>
+          <div class="info-card-meta">${item.meta}</div>
+        </div>
+      `).join('');
+    }
+
+    function setHelpdeskFilter(cat) {
+      helpdeskCat = cat;
+      document.querySelectorAll('#helpdeskFilters .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderHelpdesk();
+    }
+
+    function renderHelpdesk() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = SITE_DATA.helpdesk.filter(item => {
+        const catMatch = helpdeskCat === 'all' || item.cat === helpdeskCat;
+        const qMatch = !q || [item.title, item.desc, item.meta, item.ext].some(v => v.toLowerCase().includes(q));
+        return catMatch && qMatch;
+      });
+
+      const wrap = document.getElementById('helpdeskList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state">No helpdesk contacts match your filter.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(item => `
+        <div class="card card-pad">
+          <div class="info-card-head">
+            <div class="info-card-title">${item.title}</div>
+            <span class="badge ${item.badgeClass}">${item.badge}</span>
+          </div>
+          <div class="info-card-desc">${item.desc}</div>
+          <div class="info-card-meta">${item.meta}</div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="dialExt('${escapeJs(item.title)}', '${item.ext}')">Call Ext. ${item.ext}</button>
+            <button class="btn-soft" onclick="copyText('${item.email}', 'Copied ${item.email}')">Copy Email</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      const j = getActiveJoinee();
+      const roleFaqs = SITE_DATA.faqs[j.role] || SITE_DATA.faqs.new_joinee;
+      const q = searchQuery.trim().toLowerCase();
+
+      const tabLabel = document.getElementById('faqTabLabel');
+      const tabCount = document.getElementById('faqTabCount');
+      if (tabLabel) tabLabel.textContent = j.role === 'intern' ? 'Intern FAQs' : 'New Joinee FAQs';
+      if (tabCount) tabCount.textContent = roleFaqs.length;
+
+      const titleEl = document.getElementById('faqSectionTitle');
+      const subEl = document.getElementById('faqSectionSub');
+      if (titleEl && subEl) {
+        if (j.role === 'intern') {
+          titleEl.textContent = 'Intern FAQs & Guidelines';
+          subEl.textContent = 'Stipend, mentor reporting, workstation, timings & township stay';
+        } else {
+          titleEl.textContent = 'New Joinee Onboarding & Policy FAQs';
+          subEl.textContent = 'Probation, tools & access, salary account, holidays, laptop & relocation';
+        }
+      }
+
+      const filtered = roleFaqs.filter(f => {
+        if (!q) return true;
+        return f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q);
+      });
+
+      const wrap = document.getElementById('faqList');
+      if (!wrap) return;
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state">No FAQs match "<strong>${escapeHtml(searchQuery)}</strong>".</div>`;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(f => {
+        const isOpen = !!expandedFaqs[f.id] || (q.length > 1);
+        return `
+          <div class="card">
+            <button class="faq-header" onclick="toggleFaq('${f.id}')" aria-expanded="${isOpen}">
+              <span class="faq-q">${escapeHtml(f.q)}</span>
+              <span class="chevron ${isOpen ? 'rotated' : ''}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-a ${isOpen ? 'open' : ''}">${escapeHtml(f.a)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFaq(faqId) {
+      expandedFaqs[faqId] = !expandedFaqs[faqId];
+      renderFaqs();
+    }
+
+    // ==================== SEARCH & BROADCAST ====================
+    function onSearch(val) {
+      searchQuery = val;
+      document.getElementById('searchClearBtn').classList.toggle('visible', val.length > 0);
+      renderChecklist();
+      renderBuses();
+      renderTownship();
+      renderFaqs();
+      renderHelpdesk();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('searchInput');
+      inp.value = '';
+      onSearch('');
+      inp.focus();
+    }
+
+    function dismissBroadcast() {
+      broadcastDismissed = true;
+      document.getElementById('broadcastBanner').classList.add('hidden');
+    }
+
+    // ==================== RENDER HR MICROSOFT TEAMS COMMAND CENTER ====================
+    function renderTeamsContent() {
+      const area = document.getElementById('teamsContentArea');
+      const openAlerts = teamsAlerts.filter(a => !a.resolved).length;
+      document.getElementById('trackerCountPill').textContent = joinees.length;
+      document.getElementById('alertCountPill').textContent = openAlerts;
+
+      if (activeTeamsTab === 'tracker') {
+        renderTeamsTracker(area);
+      } else if (activeTeamsTab === 'alerts') {
+        renderTeamsAlerts(area);
+      } else {
+        renderTeamsMaster(area);
+      }
+    }
+
+    function renderTeamsTracker(area) {
+      const total = joinees.length;
+      const evals = joinees.map(j => ({ j, ev: evaluateJoinee(j) }));
+      const clearedCount = evals.filter(x => x.ev.isCleared).length;
+      const overdueCount = evals.filter(x => x.ev.isOverdue).length;
+      const avgPct = total ? Math.round(evals.reduce((acc, x) => acc + x.ev.pct, 0) / total) : 0;
+      const topBottleneck = computeTopBottleneck();
+
+      const filtered = evals.filter(({ j, ev }) => {
+        if (teamsFilter === 'new_joinee' && j.role !== 'new_joinee') return false;
+        if (teamsFilter === 'intern' && j.role !== 'intern') return false;
+        if (teamsFilter === 'overdue' && !ev.isOverdue) return false;
+        if (teamsFilter === 'cleared' && !ev.isCleared) return false;
+        if (!teamsSearch.trim()) return true;
+        const q = teamsSearch.trim().toLowerCase();
+        return [j.name, j.empId, j.token, j.email, j.doj].some(v => v.toLowerCase().includes(q));
+      });
+
+      const bottleneckHtml = topBottleneck ? `
+        <div class="bottleneck-card">
+          <div style="min-width:0;">
+            <div class="teams-stat-label" style="color:var(--amber);">Top Bottleneck · ${topBottleneck.stuckJoinees.length} Stuck</div>
+            <div style="font-size:13px;font-weight:700;color:#0F172A;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${topBottleneck.shortName}</div>
+            <div style="font-size:10.5px;color:#475569;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${topBottleneck.location} · Ext. ${topBottleneck.deskExt}</div>
+          </div>
+          <button class="teams-btn-primary" style="background:var(--amber);flex-shrink:0;" onclick="openBottleneckModal()">Resolve →</button>
+        </div>
+      ` : `
+        <div class="teams-stat-card" style="border-color:#A7F3D0;background:#ECFDF5;">
+          <div class="teams-stat-label" style="color:var(--emerald);">Top Bottleneck</div>
+          <div class="teams-stat-val" style="color:var(--emerald);font-size:14px;">Zero Stuck Desks</div>
+          <div class="teams-stat-sub">All active joinees progressing cleanly</div>
+        </div>
+      `;
+
+      area.innerHTML = `
+        <div class="teams-metrics-grid">
+          <div class="teams-stat-card">
+            <div class="teams-stat-label">Batch Clearance</div>
+            <div class="teams-stat-val">${avgPct}%</div>
+            <div class="teams-stat-sub">${clearedCount} of ${total} fully cleared</div>
+          </div>
+          <div class="teams-stat-card" style="cursor:pointer;" onclick="setTeamsFilter('${teamsFilter === 'overdue' ? 'all' : 'overdue'}')">
+            <div class="teams-stat-label">Overdue Clearances</div>
+            <div class="teams-stat-val" style="color:${overdueCount ? 'var(--crimson)' : 'var(--emerald)'};">${overdueCount}</div>
+            <div class="teams-stat-sub">${overdueCount ? 'Click to filter overdue' : 'No missed deadlines'}</div>
+          </div>
+          ${bottleneckHtml}
+        </div>
+
+        <div class="teams-toolbar">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="filter-pill ${teamsFilter === 'all' ? 'active' : ''}" onclick="setTeamsFilter('all')">All (${total})</button>
+            <button class="filter-pill ${teamsFilter === 'new_joinee' ? 'active' : ''}" onclick="setTeamsFilter('new_joinee')">New Joinees</button>
+            <button class="filter-pill ${teamsFilter === 'intern' ? 'active' : ''}" onclick="setTeamsFilter('intern')">Interns</button>
+            <button class="filter-pill ${teamsFilter === 'overdue' ? 'active' : ''}" onclick="setTeamsFilter('overdue')">Overdue (${overdueCount})</button>
+            <button class="filter-pill ${teamsFilter === 'cleared' ? 'active' : ''}" onclick="setTeamsFilter('cleared')">Cleared</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input class="field-input" style="width:170px;height:29px;padding:4px 8px;font-size:11px;" type="text" placeholder="Search name, ID, token..." value="${escapeHtml(teamsSearch)}" oninput="onTeamsSearch(this.value)" />
+            <button class="teams-btn-primary" onclick="openManageImportModal()">Edit / Import</button>
+          </div>
+        </div>
+
+        <div class="ms-list-card">
+          <table class="ms-list-table">
+            <thead>
+              <tr>
+                <th>Joinee &amp; Token</th>
+                <th>Role</th>
+                <th>DOJ</th>
+                <th>Pre-Arrival Docs</th>
+                <th>Clearance</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.length ? filtered.map(({ j, ev }) => {
+                const isPhone = j.id === activeJoineeId;
+                return `
+                  <tr class="${isPhone ? 'active-sync-row' : ''}">
+                    <td>
+                      <div style="font-weight:700;color:#0F172A;">${escapeHtml(j.name)} ${isPhone ? '<span class="badge badge-teams" style="margin-left:4px;">Active Phone</span>' : ''}</div>
+                      <div style="font-size:10px;color:#64748B;">${escapeHtml(j.empId)} · <span style="font-family:monospace;">${escapeHtml(j.token)}</span></div>
+                    </td>
+                    <td><span class="badge ${j.role === 'intern' ? 'badge-blue' : 'badge-teams'}">${j.role === 'intern' ? 'Intern' : 'New Joinee'}</span></td>
+                    <td style="white-space:nowrap;">${escapeHtml(j.doj)}</td>
+                    <td style="white-space:nowrap;"><span class="badge ${ev.docDone === ev.docTotal ? 'badge-emerald' : 'badge-amber'}">${ev.docDone}/${ev.docTotal} Ready</span></td>
+                    <td>
+                      <div class="mini-bar-wrap">
+                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${ev.pct}%;"></div></div>
+                        <span style="font-size:10.5px;font-weight:600;">${ev.doneCount}/${ev.totalCount}</span>
+                      </div>
+                    </td>
+                    <td><span class="badge ${ev.statusBadge}">${ev.statusLabel}</span></td>
+                    <td>
+                      <div style="display:flex;gap:4px;">
+                        <button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="launchJoineePhone('${j.id}')">${isPhone ? 'Viewing' : 'View'}</button>
+                        <button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="openEditCandidateModal('${j.id}')">Edit</button>
+                        ${!ev.isCleared ? `<button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="sendSingleNudge('${j.id}')">Nudge</button>` : ''}
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('') : `<tr><td colspan="7" style="text-align:center;padding:20px;color:#64748B;">No joinees match the active filter.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderTeamsAlerts(area) {
+      area.innerHTML = `
+        <div class="teams-toolbar">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;">Automated Power Automate &amp; Joinee Reports</div>
+            <div style="font-size:10.5px;color:#64748B;">6:00 PM deadline nudges, 8:00 AM gate rosters &amp; joinee-reported updates</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="teams-btn-secondary" onclick="markAllAlertsResolved()">Mark All Resolved</button>
+            <button class="teams-btn-secondary" onclick="clearResolvedAlerts()">Clear Resolved</button>
+          </div>
+        </div>
+        ${teamsAlerts.length ? teamsAlerts.map(al => `
+          <div class="teams-post-card" style="border-left:4px solid ${al.resolved ? '#94A3B8' : (al.urgent ? 'var(--crimson)' : 'var(--teams)')};opacity:${al.resolved ? '0.82' : '1'};">
+            <div class="teams-post-head">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="teams-bot-badge">TNGL Flow Bot</span>
+                <span class="badge ${al.urgent && !al.resolved ? 'badge-crimson' : 'badge-blue'}">${escapeHtml(al.type)}</span>
+                ${al.resolved ? '<span class="badge badge-emerald">Cleared</span>' : ''}
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:10px;color:#64748B;">${escapeHtml(al.time)}</span>
+                ${!al.resolved ? `<button class="teams-btn-secondary" style="height:22px;font-size:10px;padding:0 7px;" onclick="resolveSingleAlert('${al.id}')">Clear</button>` : ''}
+                <button class="teams-btn-secondary" style="height:22px;font-size:10px;padding:0 7px;color:var(--crimson);" onclick="deleteSingleAlert('${al.id}')" title="Delete alert">Delete</button>
+              </div>
+            </div>
+            <div style="font-size:12px;font-weight:700;color:#0F172A;margin-bottom:3px;">${escapeHtml(al.title)}</div>
+            <div style="font-size:11px;color:#334155;line-height:1.45;">${escapeHtml(al.body)}</div>
+          </div>
+        `).join('') : `<div class="empty-state">No alerts or nudges in the channel right now.</div>`}
+      `;
+    }
+
+    function renderTeamsMaster(area) {
+      const plainNotice = activeBroadcastHtml.replace(/<[^>]+>/g, '');
+      const masterSub = window._masterSubTab || 'broadcast';
+      const roleFilter = window._masterFaqRole || 'new_joinee';
+      const activeFaqs = SITE_DATA.faqs[roleFilter] || [];
+
+      area.innerHTML = `
+        <div class="teams-toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="filter-pill ${masterSub === 'broadcast' ? 'active' : ''}" onclick="setMasterSubTab('broadcast')">Top Broadcast Banner</button>
+            <button class="filter-pill ${masterSub === 'faqs' ? 'active' : ''}" onclick="setMasterSubTab('faqs')">Policy FAQs (${SITE_DATA.faqs.new_joinee.length + SITE_DATA.faqs.intern.length})</button>
+          </div>
+          ${masterSub === 'faqs' ? `<button class="teams-btn-primary" onclick="openFaqModal()">+ Add New FAQ</button>` : ''}
+        </div>
+
+        ${masterSub === 'broadcast' ? `
+          <div class="teams-post-card">
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:2px;">Live Joinee Top Notice</div>
+            <div style="font-size:10.5px;color:#64748B;margin-bottom:10px;">Displayed at the top of every New Joinee &amp; Intern mobile screen.</div>
+            <div class="field-group">
+              <label class="field-label" for="masterBroadcastInput">Banner Message</label>
+              <input id="masterBroadcastInput" class="field-input" type="text" value="${escapeHtml(plainNotice)}" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="teams-btn-primary" onclick="publishBroadcastFromTeams()">Publish to Phones</button>
+              <button class="teams-btn-secondary" onclick="resetBroadcastDefault()">Reset Default</button>
+            </div>
+          </div>
+        ` : `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:5px;">
+              <button class="filter-pill ${roleFilter === 'new_joinee' ? 'active' : ''}" onclick="setMasterFaqRole('new_joinee')">New Joinees (${SITE_DATA.faqs.new_joinee.length})</button>
+              <button class="filter-pill ${roleFilter === 'intern' ? 'active' : ''}" onclick="setMasterFaqRole('intern')">Interns (${SITE_DATA.faqs.intern.length})</button>
+            </div>
+            <span style="font-size:10.5px;color:#64748B;">Synced live to mobile Help &amp; FAQs</span>
+          </div>
+
+          <div class="ms-list-card">
+            <table class="ms-list-table" style="min-width:520px;">
+              <thead>
+                <tr>
+                  <th style="width:38%;">Question</th>
+                  <th>Answer Summary</th>
+                  <th style="width:110px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${activeFaqs.length ? activeFaqs.map((f, idx) => `
+                  <tr>
+                    <td style="font-weight:600;color:#0F172A;vertical-align:top;">${idx + 1}. ${escapeHtml(f.q)}</td>
+                    <td style="color:#475569;font-size:10.5px;line-height:1.4;vertical-align:top;">${escapeHtml(f.a)}</td>
+                    <td style="vertical-align:top;white-space:nowrap;">
+                      <div style="display:flex;gap:4px;">
+                        <button type="button" class="teams-btn-secondary" style="height:24px;font-size:10px;padding:0 7px;" onclick="openFaqModal('${roleFilter}', '${f.id}')">Edit</button>
+                        <button type="button" class="btn-danger-soft" style="height:24px;font-size:10px;padding:0 7px;" onclick="deleteFaqFromTeams('${roleFilter}', '${f.id}')">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="3" style="text-align:center;padding:18px;color:#64748B;">No FAQs configured for this portal yet.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+    }
+
+    function setMasterSubTab(sub) {
+      window._masterSubTab = sub;
+      renderTeamsContent();
+    }
+
+    function setMasterFaqRole(role) {
+      window._masterFaqRole = role;
+      renderTeamsContent();
+    }
+
+    function openFaqModal(role, faqId) {
+      const roleFilter = role || window._masterFaqRole || 'new_joinee';
+      const titleEl = document.getElementById('faqModalTitle');
+      const idInput = document.getElementById('editFaqId');
+      const origRoleInput = document.getElementById('editFaqOriginalRole');
+      const targetSelect = document.getElementById('modalFaqTargetRole');
+      const qInput = document.getElementById('modalFaqQuestion');
+      const aInput = document.getElementById('modalFaqAnswer');
+
+      if (faqId) {
+        const existing = (SITE_DATA.faqs[roleFilter] || []).find(f => f.id === faqId);
+        if (!existing) return;
+        titleEl.textContent = 'Edit Policy FAQ';
+        idInput.value = faqId;
+        origRoleInput.value = roleFilter;
+        targetSelect.value = roleFilter;
+        targetSelect.disabled = true;
+        qInput.value = existing.q;
+        aInput.value = existing.a;
+      } else {
+        titleEl.textContent = 'Add New Policy FAQ';
+        idInput.value = '';
+        origRoleInput.value = '';
+        targetSelect.disabled = false;
+        targetSelect.value = roleFilter;
+        qInput.value = '';
+        aInput.value = '';
+      }
+      openOverlay('faqEditorOverlay');
+    }
+
+    function saveFaqFromModal(e) {
+      e.preventDefault();
+      const faqId = document.getElementById('editFaqId').value;
+      const origRole = document.getElementById('editFaqOriginalRole').value;
+      const target = document.getElementById('modalFaqTargetRole').value;
+      const q = document.getElementById('modalFaqQuestion').value.trim();
+      const a = document.getElementById('modalFaqAnswer').value.trim();
+      if (!q || !a) return;
+
+      if (faqId && origRole) {
+        const item = (SITE_DATA.faqs[origRole] || []).find(f => f.id === faqId);
+        if (item) {
+          item.q = q;
+          item.a = a;
+        }
+        showToast('Updated FAQ & synced to mobile portal');
+      } else {
+        const stamp = Date.now();
+        if (target === 'new_joinee' || target === 'both') {
+          SITE_DATA.faqs.new_joinee.unshift({ id: 'faq_nj_' + stamp, q, a });
+        }
+        if (target === 'intern' || target === 'both') {
+          SITE_DATA.faqs.intern.unshift({ id: 'faq_in_' + stamp, q, a });
+        }
+        if (target !== 'both') window._masterFaqRole = target;
+        showToast(`Published new FAQ to ${target === 'both' ? 'both portals' : (target === 'intern' ? 'Intern Portal' : 'New Joinee Portal')}`);
+      }
+
+      closeOverlay('faqEditorOverlay');
+      renderAll();
+    }
+
+    function deleteFaqFromTeams(role, faqId) {
+      SITE_DATA.faqs[role] = (SITE_DATA.faqs[role] || []).filter(f => f.id !== faqId);
+      renderAll();
+      showToast('FAQ removed from mobile portal');
+    }
+
+    function setTeamsFilter(f) { teamsFilter = f; renderTeamsContent(); }
+    function onTeamsSearch(v) { teamsSearch = v; renderTeamsContent(); }
+
+    function publishBroadcastFromTeams() {
+      const val = document.getElementById('masterBroadcastInput').value.trim();
+      if (!val) return;
+      const parts = val.split(':');
+      activeBroadcastHtml = parts.length > 1
+        ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
+        : `<strong>Site Update:</strong> ${escapeHtml(val)}`;
+      broadcastDismissed = false;
+      renderMobileApp();
+      showToast('Broadcast banner updated on Joinee App');
+    }
+
+    function resetBroadcastDefault() {
+      activeBroadcastHtml = SITE_DATA.defaultBroadcast;
+      broadcastDismissed = false;
+      renderMobileApp();
+      renderTeamsContent();
+      showToast('Restored default Safety Induction notice');
+    }
+
+    // ==================== 6:00 PM AUTO-NUDGE & BOTTLENECK RESOLVER ====================
+    function openNudgeAuditModal() {
+      const overdueItems = joinees
+        .map(j => ({ j, ev: evaluateJoinee(j) }))
+        .filter(x => x.ev.isOverdue && x.ev.nextStep);
+
+      const body = document.getElementById('nudgeAuditBody');
+      if (!overdueItems.length) {
+        body.innerHTML = `
+          <div class="empty-state">No overdue joinees found right now. Every active joinee is on track or cleared.</div>
+          <button class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:10px;" onclick="closeOverlay('nudgeAuditOverlay')">Close</button>
+        `;
+      } else {
+        body.innerHTML = `
+          <div style="font-size:11px;color:#475569;margin-bottom:8px;">Detected <strong>${overdueItems.length} overdue joinees</strong> past their Day 2 milestone. Dispatching pushes an instant alert to each joinee's phone + logs an email:</div>
+          ${overdueItems.map(({ j, ev }) => `
+            <div class="nudge-preview-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(j.name)} (${escapeHtml(j.empId)})</strong>
+                <span class="badge badge-crimson">${j.daysSinceDoj}d since DOJ</span>
+              </div>
+              <div class="nudge-email-snippet">
+                <div><strong>To:</strong> ${escapeHtml(j.email)} · <strong>CC:</strong> ${SITE_DATA.hrChannelEmail}</div>
+                <div style="margin-top:3px;"><strong>Pending:</strong> ${escapeHtml(ev.nextStep.title)} → <strong>${escapeHtml(ev.nextStep.location)}</strong> (${escapeHtml(ev.nextStep.timings)})</div>
+                <div style="margin-top:2px;"><strong>Carry:</strong> ${escapeHtml(ev.nextStep.docs)} · Ext. ${ev.nextStep.deskExt}</div>
+              </div>
+            </div>
+          `).join('')}
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn-outline" onclick="closeOverlay('nudgeAuditOverlay')">Cancel</button>
+            <button class="teams-btn-primary" style="justify-content:center;" onclick="dispatch6pmNudges(${overdueItems.length})">Send ${overdueItems.length} Nudges &amp; Push Alerts</button>
+          </div>
+        `;
+      }
+      openOverlay('nudgeAuditOverlay');
+    }
+
+    function dispatch6pmNudges(count) {
+      const overdueItems = joinees.map(j => ({ j, ev: evaluateJoinee(j) })).filter(x => x.ev.isOverdue);
+      const names = overdueItems.map(x => x.j.name).join(', ');
+
+      overdueItems.forEach(({ j, ev }) => {
+        pushJoineeNotification(
+          j.id,
+          `6:00 PM Reminder: ${ev.nextStep.title}`,
+          `Overdue step. Report to ${ev.nextStep.location} (${ev.nextStep.timings}) with ${ev.nextStep.docs}. Ext. ${ev.nextStep.deskExt}.`,
+          true
+        );
+      });
+
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: '6:00 PM Audit',
+        urgent: true,
+        resolved: false,
+        time: 'Just now · Scheduled Flow',
+        title: `6:00 PM Auto-Nudge Sent to ${count} Overdue Joinees`,
+        body: `Automated deadline reminders dispatched to ${names} with exact room numbers, timings, and required docs. Summary CC'd to HR SPOC.`
+      });
+      closeOverlay('nudgeAuditOverlay');
+      renderAll();
+      showToast(`6:00 PM Auto-Nudges sent to ${count} joinees (Phone alerts pushed)`);
+    }
+
+    function openBottleneckModal() {
+      const b = computeTopBottleneck();
+      if (!b) return;
+      const namesList = b.stuckJoinees.map(x => `${x.joinee.name} (${x.joinee.empId})`).join(', ');
+      const stateKey = b.key;
+      const historyMap = bottleneckActionHistory[stateKey] || {};
+
+      const renderActionBadge = (key, defaultLabel, defaultBadgeClass) => {
+        const entry = historyMap[key];
+        if (!entry) return `<span class="badge ${defaultBadgeClass}">${defaultLabel}</span>`;
+        return `<span class="badge badge-emerald">Sent ${entry.count}x · Re-Send</span>`;
+      };
+
+      const renderActionMeta = (key, baseDesc) => {
+        const entry = historyMap[key];
+        if (!entry) return baseDesc;
+        return `${baseDesc}<div style="margin-top:4px;font-size:10px;font-weight:600;color:var(--emerald);">Last dispatched at ${entry.lastTime} (${entry.stuckCount} pending) · Click again to send follow-up escalation</div>`;
+      };
+
+      const hasAnyHistory = Object.keys(historyMap).length > 0;
+
+      document.getElementById('bottleneckModalBody').innerHTML = `
+        <div class="nudge-preview-box" style="background:#FFFBEB;border-color:#FCD34D;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;">${escapeHtml(b.shortName)} — ${b.stuckJoinees.length} Joinees Still Stuck</div>
+            <span class="badge badge-amber">Ext. ${b.deskExt}</span>
+          </div>
+          <div style="font-size:11px;color:#475569;margin-top:3px;"><strong>Desk Location:</strong> ${escapeHtml(b.location)} · <strong>Hours:</strong> ${escapeHtml(b.timings)}</div>
+          <div style="font-size:10.5px;color:#334155;margin-top:4px;"><strong>Pending Candidates:</strong> ${escapeHtml(namesList)}</div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <span style="font-size:10.5px;font-weight:600;color:#64748B;">Actions stay active for follow-up escalations if candidates still miss:</span>
+          ${hasAnyHistory ? `<button type="button" onclick="resetBottleneckHistory('${stateKey}')" style="font-size:10px;font-weight:600;color:var(--crimson);text-decoration:underline;">Reset Log</button>` : ''}
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="bn-action-card ${historyMap.slot ? 'done' : ''}" onclick="executeBottleneckAction('slot')">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">Step 1 · Broadcast Fast-Track Slot to Pending Phones</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('slot', `Updates the top banner on joinee phones &amp; sends a priority slot alert to all ${b.stuckJoinees.length} stuck candidates.`)}</div>
+            </div>
+            ${renderActionBadge('slot', 'Run Step 1', 'badge-teams')}
+          </button>
+
+          <button class="bn-action-card ${historyMap.desk_email ? 'done' : ''}" onclick="executeBottleneckAction('desk_email')">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">Step 2 · Email / Escalate Roster to Desk Owner (${b.stuckJoinees.length} Names)</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('desk_email', `Dispatches an updated pending list to <strong>${escapeHtml(b.location)}</strong> requesting priority batch clearance.`)}</div>
+            </div>
+            ${renderActionBadge('desk_email', 'Run Step 2', 'badge-blue')}
+          </button>
+
+          <button class="bn-action-card ${historyMap.doc_nudge ? 'done' : ''}" onclick="executeBottleneckAction('doc_nudge')">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">Step 3 · Push Required Document Reminder to Stuck Joinees</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('doc_nudge', `Sends a targeted phone alert listing exact required documents (<em>${escapeHtml(b.docs)}</em>) to prevent turn-aways.`)}</div>
+            </div>
+            ${renderActionBadge('doc_nudge', 'Run Step 3', 'badge-blue')}
+          </button>
+        </div>
+
+        <button class="btn-outline" style="width:100%;margin-top:10px;" onclick="closeOverlay('bottleneckOverlay')">Close</button>
+      `;
+      openOverlay('bottleneckOverlay');
+    }
+
+    function resetBottleneckHistory(stateKey) {
+      delete bottleneckActionHistory[stateKey];
+      openBottleneckModal();
+      showToast('Bottleneck dispatch log reset');
+    }
+
+    function executeBottleneckAction(actionType) {
+      const b = computeTopBottleneck();
+      if (!b) return;
+      const names = b.stuckJoinees.map(x => x.joinee.name).join(', ');
+      if (!bottleneckActionHistory[b.key]) bottleneckActionHistory[b.key] = {};
+      const prevCount = bottleneckActionHistory[b.key][actionType] ? bottleneckActionHistory[b.key][actionType].count : 0;
+      const nextCount = prevCount + 1;
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      bottleneckActionHistory[b.key][actionType] = {
+        count: nextCount,
+        lastTime: nowTime,
+        stuckCount: b.stuckJoinees.length
+      };
+
+      const isFollowUp = nextCount > 1;
+      const prefixTag = isFollowUp ? `Follow-Up #${nextCount}` : 'Action #1';
+
+      if (actionType === 'slot') {
+        activeBroadcastHtml = `<strong>Fast-Track Slot:</strong> ${escapeHtml(b.shortName)} at ${escapeHtml(b.location)} today 2:30 PM`;
+        broadcastDismissed = false;
+        b.stuckJoinees.forEach(({ joinee }) => {
+          pushJoineeNotification(
+            joinee.id,
+            `${isFollowUp ? 'URGENT Follow-Up: ' : ''}Fast-Track Slot · ${b.shortName}`,
+            `HR arranged a priority batch slot at ${b.location} (Ext. ${b.deskExt}). Carry: ${b.docs}.`,
+            true
+          );
+        });
+        teamsAlerts.unshift({
+          id: 'al_' + Date.now(),
+          type: `Step 1 · ${prefixTag}`,
+          urgent: isFollowUp,
+          resolved: false,
+          time: `${nowTime} · HR Action`,
+          title: `${isFollowUp ? 'Re-Sent ' : ''}Fast-Track Slot Broadcast for ${b.shortName}`,
+          body: `Updated live banner on joinee phones & pushed slot alert to ${names} (${b.stuckJoinees.length} pending) for ${b.location}.`
+        });
+        showToast(`Step 1 (${prefixTag}): Fast-track slot sent to ${b.stuckJoinees.length} phones`);
+      } else if (actionType === 'desk_email') {
+        teamsAlerts.unshift({
+          id: 'al_' + Date.now(),
+          type: `Step 2 · ${prefixTag}`,
+          urgent: isFollowUp,
+          resolved: false,
+          time: `${nowTime} · HR Action`,
+          title: `${isFollowUp ? 'Follow-Up Escalation ' : 'Batch Roster '}Emailed to ${b.location} (Ext. ${b.deskExt})`,
+          body: `Sent updated list of ${b.stuckJoinees.length} pending joinees (${names}) to ${b.location} for priority clearance.`
+        });
+        showToast(`Step 2 (${prefixTag}): Updated roster emailed to ${b.location}`);
+      } else {
+        b.stuckJoinees.forEach(({ joinee }) => {
+          pushJoineeNotification(
+            joinee.id,
+            `${isFollowUp ? 'Reminder #' + nextCount + ': ' : ''}Required Docs · ${b.shortName}`,
+            `Still pending: Report to ${b.location} (${b.timings}) with ${b.docs}.`,
+            true
+          );
+        });
+        teamsAlerts.unshift({
+          id: 'al_' + Date.now(),
+          type: `Step 3 · ${prefixTag}`,
+          urgent: isFollowUp,
+          resolved: false,
+          time: `${nowTime} · HR Action`,
+          title: `${isFollowUp ? 'Re-Sent ' : ''}Doc Checklist Reminder (${b.stuckJoinees.length} Joinees)`,
+          body: `Pushed required document checklist (${b.docs}) to ${names} for ${b.shortName}.`
+        });
+        showToast(`Step 3 (${prefixTag}): Document reminder pushed to ${b.stuckJoinees.length} joinees`);
+      }
+
+      renderAll();
+      openBottleneckModal();
+    }
+
+    // ==================== MANAGE / EDIT / REMOVE / IMPORT JOINEES & ALERTS ====================
+    function openManageImportModal() {
+      renderManageRosterList();
+      openOverlay('addJoineeOverlay');
+    }
+
+    function renderManageRosterList() {
+      const box = document.getElementById('manageRosterList');
+      if (!box) return;
+      if (!joinees.length) {
+        box.innerHTML = `<div class="empty-state" style="padding:12px;">No active records in tracker. Add or import below.</div>`;
+        return;
+      }
+      box.innerHTML = joinees.map(j => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;">
+          <div style="min-width:0;">
+            <div style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(j.name)} <span style="font-weight:500;color:#64748B;">(${escapeHtml(j.empId)})</span></div>
+            <div style="font-size:10px;color:#64748B;">${j.role === 'intern' ? 'Intern' : 'New Joinee'} · DOJ ${escapeHtml(j.doj)}</div>
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="teams-btn-secondary" style="height:24px;font-size:10px;padding:0 7px;" onclick="closeOverlay('addJoineeOverlay');openEditCandidateModal('${j.id}')">Edit</button>
+            <button type="button" class="btn-danger-soft" style="height:24px;font-size:10px;padding:0 7px;" onclick="removeCandidateById('${j.id}')">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openEditCandidateModal(id) {
+      const j = joinees.find(x => x.id === id);
+      if (!j) return;
+      document.getElementById('editCandId').value = j.id;
+      document.getElementById('editCandName').value = j.name;
+      document.getElementById('editCandEmail').value = j.email;
+      document.getElementById('editCandRole').value = j.role;
+      document.getElementById('editCandDoj').value = j.doj;
+      document.getElementById('editCandidateSub').textContent = `${j.empId} · Token ${j.token}`;
+      openOverlay('editCandidateOverlay');
+    }
+
+    function saveEditedCandidate(e) {
+      e.preventDefault();
+      const id = document.getElementById('editCandId').value;
+      const j = joinees.find(x => x.id === id);
+      if (!j) return;
+      j.name = document.getElementById('editCandName').value.trim();
+      j.email = document.getElementById('editCandEmail').value.trim();
+      j.role = document.getElementById('editCandRole').value;
+      j.doj = document.getElementById('editCandDoj').value.trim();
+      syncJoineeToSheet(j, false);
+      closeOverlay('editCandidateOverlay');
+      renderAll();
+      showToast(`Updated record for ${j.name}`);
+    }
+
+    function openQrFromEdit() {
+      const id = document.getElementById('editCandId').value;
+      closeOverlay('editCandidateOverlay');
+      openQrModal(id);
+    }
+
+    function deleteCandidateFromEdit() {
+      const id = document.getElementById('editCandId').value;
+      closeOverlay('editCandidateOverlay');
+      removeCandidateById(id);
+    }
+
+    function removeCandidateById(id) {
+      if (joinees.length <= 1) {
+        showToast('At least one active record must remain in preview');
+        return;
+      }
+      const idx = joinees.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const removed = joinees[idx];
+      joinees.splice(idx, 1);
+      deleteJoineeFromSheet(removed.token);
+      if (activeJoineeId === id) {
+        activeJoineeId = joinees[0].id;
+      }
+      renderManageRosterList();
+      renderAll();
+      showToast(`Removed ${removed.name} from HR tracker`);
+    }
+
+    function addNewJoineeFromTeams(e) {
+      e.preventDefault();
+      const name = document.getElementById('newJoineeName').value.trim();
+      const email = document.getElementById('newJoineeEmail').value.trim();
+      const role = document.getElementById('newJoineeRole').value;
+      const doj = document.getElementById('newJoineeDoj').value.trim();
+      const token = generateToken();
+      const empId = (role === 'intern' ? 'INT-' : 'GET-') + Math.floor(4200 + Math.random() * 700);
+
+      const newJ = {
+        id: 'j_' + Date.now(),
+        token,
+        name,
+        empId,
+        email,
+        role,
+        doj,
+        daysSinceDoj: 0,
+        docs: {},
+        steps: {},
+        notifications: [
+          { id: 'n_' + Date.now(), title: 'Welcome to JSW Energy TNGL', body: 'Complete your Pre-Arrival Documentation before reporting to Gate 1.', time: 'Just now', unread: true, urgent: false }
+        ]
+      };
+      joinees.unshift(newJ);
+      activeJoineeId = newJ.id;
+      syncJoineeToSheet(newJ, true);
+
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: 'Welcome Kit Sent',
+        urgent: false,
+        resolved: false,
+        time: 'Just now · Power Automate',
+        title: `Personalized Companion Link Emailed to ${name}`,
+        body: `Generated token ${token} (${empId}) and sent welcome kit + document checklist to ${email}.`
+      });
+
+      closeOverlay('addJoineeOverlay');
+      e.target.reset();
+      document.getElementById('newJoineeDoj').value = '03 Dec 2026';
+      renderAll();
+      showToast(`Added ${name} & loaded their phone portal`);
+    }
+
+    function importBulkExcel() {
+      const raw = document.getElementById('bulkExcelInput').value.trim();
+      if (!raw) {
+        showToast('Paste at least one row first');
+        return;
+      }
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let count = 0;
+
+      lines.forEach(line => {
+        const parts = line.split(/[,\t]/).map(p => p.trim());
+        if (parts.length >= 2 && parts[0]) {
+          const name = parts[0];
+          const email = parts[1] || 'joinee@jsw.in';
+          const roleRaw = (parts[2] || '').toLowerCase();
+          const role = roleRaw.includes('intern') ? 'intern' : 'new_joinee';
+          const doj = parts[3] || '03 Dec 2026';
+          const token = generateToken();
+          const empId = (role === 'intern' ? 'INT-' : 'GET-') + Math.floor(4200 + Math.random() * 700);
+          const created = {
+            id: 'j_' + Date.now() + '_' + count,
+            token,
+            name,
+            empId,
+            email,
+            role,
+            doj,
+            daysSinceDoj: 0,
+            docs: {},
+            steps: {},
+            notifications: [
+              { id: 'n_' + Date.now() + '_' + count, title: 'Welcome to JSW Energy TNGL', body: 'Your personalized site companion link is ready.', time: 'Just now', unread: true, urgent: false }
+            ]
+          };
+          joinees.unshift(created);
+          syncJoineeToSheet(created, true);
+          count++;
+        }
+      });
+
+      if (!count) {
+        showToast('Could not parse rows. Use: Name, Email, intern/new_joinee, DOJ');
+        return;
+      }
+
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: 'Batch Import',
+        urgent: false,
+        resolved: false,
+        time: 'Just now · Excel Import',
+        title: `Bulk Imported ${count} Joinees & Dispatched Welcome Kits`,
+        body: `Power Automate generated unique companion links and pre-arrival checklists for ${count} new records.`
+      });
+
+      document.getElementById('bulkExcelInput').value = '';
+      closeOverlay('addJoineeOverlay');
+      renderAll();
+      showToast(`Imported ${count} joinees into HR Teams tracker`);
+    }
+
+    function run8amGateRoster() {
+      const names = joinees.map(j => `${j.name} (${j.empId})`).join(', ');
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: '8:00 AM Gate Roster',
+        urgent: false,
+        resolved: false,
+        time: 'Just now · Security Flow',
+        title: `Main Gate 1 Roster Sent (${joinees.length} Active Records)`,
+        body: `Dispatched arrival & clearance roster to ${SITE_DATA.securityRosterEmail}: ${names}.`
+      });
+      switchTeamsTab('alerts');
+      renderAll();
+      showToast(`8:00 AM Gate Roster sent to ${SITE_DATA.securityRosterEmail}`);
+    }
+
+    function sendSingleNudge(id) {
+      const j = joinees.find(x => x.id === id);
+      if (!j) return;
+      const ev = evaluateJoinee(j);
+      const stepTitle = ev.nextStep ? ev.nextStep.title : 'Site Clearance';
+      const stepLoc = ev.nextStep ? `${ev.nextStep.location} (${ev.nextStep.timings})` : 'Site HR Desk';
+      const stepDocs = ev.nextStep ? ev.nextStep.docs : 'Required ID & Offer Letter';
+
+      pushJoineeNotification(
+        j.id,
+        `HR Reminder: ${stepTitle}`,
+        `Please complete this step at ${stepLoc}. Carry: ${stepDocs}.`,
+        true
+      );
+      sendNudgeEmailViaSheet(
+        j.email,
+        `Action Required: ${stepTitle} — JSW Energy TNGL`,
+        `Dear ${j.name},\n\nThis is a reminder from Site HR to complete your pending onboarding step:\n\nStep: ${stepTitle}\nLocation & Timings: ${stepLoc}\nDocuments to Carry: ${stepDocs}\n\nOpen your personalized guide: ${getPersonalQrUrl(j)}\n\nRegards,\nSite HR · JSW Energy TNGL`
+      );
+
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: 'Nudge Sent',
+        urgent: false,
+        resolved: false,
+        time: 'Just now · HR Triggered',
+        title: `Reminder Sent to ${j.name}`,
+        body: `Emailed ${j.email} & pushed live phone notification regarding pending step: "${stepTitle}".`
+      });
+      renderAll();
+      showToast(`Reminder emailed & pushed to ${j.name}'s phone`);
+    }
+
+    function markAllAlertsResolved() {
+      teamsAlerts.forEach(a => { a.resolved = true; });
+      renderTeamsContent();
+      showToast('All channel alerts marked cleared');
+    }
+
+    function resolveSingleAlert(id) {
+      const al = teamsAlerts.find(a => a.id === id);
+      if (!al) return;
+      al.resolved = true;
+      renderTeamsContent();
+      showToast('Alert marked cleared');
+    }
+
+    function deleteSingleAlert(id) {
+      teamsAlerts = teamsAlerts.filter(a => a.id !== id);
+      renderTeamsContent();
+      showToast('Past nudge/alert deleted');
+    }
+
+    function clearResolvedAlerts() {
+      const before = teamsAlerts.length;
+      teamsAlerts = teamsAlerts.filter(a => !a.resolved);
+      renderTeamsContent();
+      showToast(before === teamsAlerts.length ? 'No cleared alerts to remove' : 'Removed cleared alerts');
+    }
+
+    function openReportModal() {
+      document.getElementById('reportDetails').value = '';
+      openOverlay('reportOverlay');
+    }
+
+    function submitReport(e) {
+      e.preventDefault();
+      const j = getActiveJoinee();
+      const cat = document.getElementById('reportCategory').value;
+      const details = document.getElementById('reportDetails').value.trim();
+
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: 'Joinee Update',
+        urgent: true,
+        resolved: false,
+        time: 'Just now · From Joinee App',
+        title: `Update Reported (${cat}) by ${j.name}`,
+        body: `"${details}" — Submitted via token ${j.token}.`
+      });
+
+      closeOverlay('reportOverlay');
+      renderTeamsContent();
+      showToast('Update sent to HR Microsoft Teams channel');
+    }
+
+    // ==================== PHONE NOTIFICATIONS & REAL SCANNABLE QR ====================
+    function pushJoineeNotification(joineeId, title, body, urgent) {
+      const j = joinees.find(x => x.id === joineeId);
+      if (!j) return;
+      if (!j.notifications) j.notifications = [];
+      j.notifications.unshift({
+        id: 'n_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        title,
+        body,
+        time: 'Just now · Site HR',
+        unread: true,
+        urgent: !!urgent
+      });
+
+      if (joineeId === activeJoineeId) {
+        document.getElementById('phoneNotifTitle').textContent = title;
+        document.getElementById('phoneNotifBody').textContent = body;
+        const pop = document.getElementById('phoneNotifPopup');
+        pop.classList.add('visible');
+        clearTimeout(phonePopupTimer);
+        phonePopupTimer = setTimeout(() => pop.classList.remove('visible'), 6500);
+      }
+    }
+
+    function dismissPhonePopup() {
+      document.getElementById('phoneNotifPopup').classList.remove('visible');
+    }
+
+    function openNotifModal() {
+      dismissPhonePopup();
+      const j = getActiveJoinee();
+      const list = j.notifications || [];
+      document.getElementById('notifModalSub').textContent = `Inbox for ${j.name} (${j.token})`;
+
+      const body = document.getElementById('notifModalBody');
+      if (!list.length) {
+        body.innerHTML = `<div class="empty-state">No HR reminders yet. You're all caught up!</div>`;
+      } else {
+        body.innerHTML = list.map(n => `
+          <div class="notif-card ${n.unread ? 'unread' : ''}">
+            <div class="notif-card-head">
+              <strong style="font-size:12px;color:#0F172A;">${escapeHtml(n.title)}</strong>
+              <span class="badge ${n.urgent ? 'badge-crimson' : 'badge-blue'}">${n.unread ? 'New' : 'Read'}</span>
+            </div>
+            <div style="font-size:11.5px;color:#475569;line-height:1.45;">${escapeHtml(n.body)}</div>
+            <div style="font-size:10px;color:#94A3B8;margin-top:5px;">${escapeHtml(n.time)}</div>
+          </div>
+        `).join('') + `
+          <button class="btn-outline" style="width:100%;margin-top:4px;" onclick="markAllNotifsRead()">Mark All as Read ✓</button>
+        `;
+      }
+      openOverlay('notifOverlay');
+    }
+
+    function markAllNotifsRead() {
+      const j = getActiveJoinee();
+      (j.notifications || []).forEach(n => { n.unread = false; });
+      renderMobileApp();
+      closeOverlay('notifOverlay');
+      showToast('All reminders marked as read');
+    }
+
+    function getPersonalQrUrl(j) {
+      const isWebHosted = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const base = isWebHosted
+        ? (window.location.origin + window.location.pathname)
+        : 'https://tngl-hub.jsw.in/';
+      return `${base}?token=${encodeURIComponent(j.token)}&name=${encodeURIComponent(j.name)}&role=${encodeURIComponent(j.role)}`;
+    }
+
+    function openQrModal(optionalJoineeId) {
+      const j = optionalJoineeId ? (joinees.find(x => x.id === optionalJoineeId) || getActiveJoinee()) : getActiveJoinee();
+      activeQrJoineeId = j.id;
+      const url = getPersonalQrUrl(j);
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=0B2239&data=${encodeURIComponent(url)}`;
+
+      document.getElementById('qrTokenBadge').textContent = `Token: ${j.token}`;
+      document.getElementById('qrOwnerText').textContent = `Locked to ${j.name} (${j.role === 'intern' ? 'Intern' : 'New Joinee'})`;
+      document.getElementById('qrUrlText').textContent = url;
+      document.getElementById('qrCodeImg').src = qrApiUrl;
+      openOverlay('qrOverlay');
+    }
+
+    function copyActiveTokenUrl() {
+      copyText(document.getElementById('qrUrlText').textContent, 'Personalized QR link copied');
+    }
+
+    function downloadActiveQr() {
+      const img = document.getElementById('qrCodeImg');
+      if (!img || !img.src) return;
+      const j = joinees.find(x => x.id === activeQrJoineeId) || getActiveJoinee();
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.target = '_blank';
+      a.download = `TNGL_QR_${j.token}.png`;
+      a.click();
+      showToast(`QR code opened for ${j.name}`);
+    }
+
+    function simulateQrScan() {
+      const targetId = activeQrJoineeId || activeJoineeId;
+      closeOverlay('qrOverlay');
+      isLockedByTokenUrl = true;
+      const exitBtn = document.getElementById('exitQrPreviewBtn');
+      if (exitBtn) exitBtn.style.display = 'inline-block';
+      launchJoineePhone(targetId);
+      const j = getActiveJoinee();
+      showToast(`QR Scanned! Locked strictly to ${j.name}'s ${j.role === 'intern' ? 'Intern' : 'New Joinee'} Portal`);
+    }
+
+    function exitSimulatedQrMode() {
+      isLockedByTokenUrl = false;
+      const exitBtn = document.getElementById('exitQrPreviewBtn');
+      if (exitBtn) exitBtn.style.display = 'none';
+      renderAll();
+      showToast('Returned to full presentation mode');
+    }
+
+    // ==================== OVERLAYS, CLIPBOARD & URL ROUTING ====================
+    function openOverlay(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeOverlay(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function dialExt(title, ext) {
+      copyText(ext, `${title} · Dial Ext. ${ext}`);
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied to clipboard');
+      } catch (e) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function renderAll() {
+      renderMobileApp();
+      renderTeamsContent();
+    }
+
+    function parseUrlTokenOnBoot() {
+      const params = new URLSearchParams(window.location.search);
+      const tokenParam = params.get('token');
+      const nameParam = params.get('name');
+      const roleParam = params.get('role');
+      const viewParam = params.get('view');
+
+      if (viewParam === 'teams') {
+        currentViewMode = 'teams';
+        return;
+      }
+
+      if (tokenParam || roleParam) {
+        isLockedByTokenUrl = true;
+        currentViewMode = 'mobile';
+        const demoBar = document.querySelector('.demo-mode-bar');
+        if (demoBar) demoBar.classList.add('standalone-hidden');
+
+        if (tokenParam) {
+          let match = joinees.find(j => j.token.toLowerCase() === tokenParam.toLowerCase());
+          if (!match && nameParam) {
+            match = {
+              id: 'j_url_' + Date.now(),
+              token: tokenParam,
+              name: nameParam,
+              empId: roleParam === 'intern' ? 'INT-URL' : 'GET-URL',
+              email: '',
+              role: roleParam === 'intern' ? 'intern' : 'new_joinee',
+              doj: 'Today',
+              daysSinceDoj: 0,
+              docs: {},
+              steps: {},
+              notifications: []
+            };
+            joinees.unshift(match);
+          }
+          if (match) activeJoineeId = match.id;
+        } else if (roleParam) {
+          const matchRole = joinees.find(j => j.role === roleParam);
+          if (matchRole) activeJoineeId = matchRole.id;
+        }
+      }
+    }
+
+    // ==================== GOOGLE SHEETS LIVE SYNC HELPERS ====================
+    function updateSheetButtonUi() {
+      const btn = document.getElementById('sheetSyncBtn');
+      if (!btn) return;
+      if (googleSheetUrl) {
+        btn.textContent = '● Google Sheet Live';
+        btn.style.background = '#0F766E';
+        btn.style.color = '#FFFFFF';
+      } else {
+        btn.textContent = 'Connect Google Sheet';
+        btn.style.background = 'rgba(16,185,129,0.2)';
+        btn.style.color = '#6EE7B7';
+      }
+    }
+
+    function openSheetConnectModal() {
+      document.getElementById('sheetWebAppInput').value = googleSheetUrl || '';
+      openOverlay('sheetConnectOverlay');
+    }
+
+    function saveGoogleSheetUrl(e) {
+      e.preventDefault();
+      const val = document.getElementById('sheetWebAppInput').value.trim();
+      if (!val) return;
+      googleSheetUrl = val;
+      localStorage.setItem('tngl_sheet_url', val);
+      updateSheetButtonUi();
+      closeOverlay('sheetConnectOverlay');
+      postToGoogleSheet({ action: 'syncAll', joinees });
+      showToast('Connected! Syncing all records to your Google Sheet...');
+    }
+
+    function disconnectGoogleSheet() {
+      googleSheetUrl = '';
+      localStorage.removeItem('tngl_sheet_url');
+      updateSheetButtonUi();
+      closeOverlay('sheetConnectOverlay');
+      showToast('Disconnected Google Sheet (running in local mode)');
+    }
+
+    function postToGoogleSheet(payload) {
+      if (!googleSheetUrl) return;
+      fetch(googleSheetUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function syncJoineeToSheet(j, sendWelcomeEmail) {
+      if (!googleSheetUrl || !j) return;
+      postToGoogleSheet({
+        action: 'upsert',
+        joinee: j,
+        sendWelcomeEmail: !!sendWelcomeEmail,
+        portalUrl: getPersonalQrUrl(j)
+      });
+    }
+
+    function deleteJoineeFromSheet(token) {
+      if (!googleSheetUrl || !token) return;
+      postToGoogleSheet({ action: 'delete', token });
+    }
+
+    function sendNudgeEmailViaSheet(email, subject, body) {
+      if (!googleSheetUrl || !email) return;
+      postToGoogleSheet({ action: 'nudge', email, subject, body });
+    }
+
+    async function loadFromGoogleSheetOnBoot() {
+      if (!googleSheetUrl) return;
+      try {
+        const res = await fetch(googleSheetUrl);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.joinees) && data.joinees.length > 0) {
+          joinees = data.joinees.map((row, idx) => ({
+            id: 'j_gs_' + idx + '_' + row.token,
+            token: row.token,
+            name: row.name,
+            empId: row.empId || 'TNGL',
+            email: row.email || '',
+            role: row.role === 'intern' ? 'intern' : 'new_joinee',
+            doj: row.doj || 'Today',
+            daysSinceDoj: Number(row.daysSinceDoj) || 0,
+            docs: row.docs || {},
+            steps: row.steps || {},
+            notifications: []
+          }));
+          if (!joinees.find(x => x.id === activeJoineeId)) {
+            activeJoineeId = joinees[0].id;
+          }
+          renderAll();
+        }
+      } catch (err) {
+        // Keep local cache safely if offline
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      updateSheetButtonUi();
+      await loadFromGoogleSheetOnBoot();
+      parseUrlTokenOnBoot();
+      setViewMode(currentViewMode);
+      selectPin(activePin);
+      setBusDir(activeBusDir);
+      renderAll();
+    });
+
+    window.addEventListener('online', () => {
+      updateConnectivityBadge();
+      showToast('Back online — progress synced with HR Teams');
+    });
+
+    window.addEventListener('offline', () => {
+      updateConnectivityBadge();
+      showToast('Offline mode — ticks saved safely on device');
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth < 760 && currentViewMode === 'split') {
+        setViewMode('mobile');
+      }
+    });
+  </script>
+</body>
+</html>
