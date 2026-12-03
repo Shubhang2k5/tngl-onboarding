@@ -2629,7 +2629,7 @@
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
             <input id="teamsSearchInput" class="field-input" style="width:170px;height:29px;padding:4px 8px;font-size:11px;" type="text" placeholder="Search name, ID, token..." value="${escapeHtml(teamsSearch)}" oninput="onTeamsSearch(this.value)" />
-            <button class="teams-btn-primary" onclick="openManageImportModal()">Roster / Import</button>
+            <button class="teams-btn-primary" onclick="openManageImportModal()">Edit / Import</button>
           </div>
         </div>
 
@@ -3290,8 +3290,7 @@
     function downloadImportTemplateCsv() {
       const rows = [
         ['Name', 'Email', 'Role', 'DOJ'],
-        ['Vikram Rao', 'vikram.rao@jsw.in', 'new_joinee', '03 Dec 2026'],
-        ['Meera Joshi', 'meera.j@college.edu', 'intern', '03 Dec 2026']
+        ['Vikram Rao', 'vikram.rao@jsw.in', 'new_joinee', '03 Dec 2026']
       ];
 
       const csv = rows
