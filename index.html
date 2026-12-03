@@ -2047,14 +2047,14 @@
       const elapsedDays = computeDaysSinceDoj(j.doj, j.daysSinceDoj);
       const currentOnboardingDay = elapsedDays + 1;
 
-      const hasMissedStep = steps.some(s => {
+      const missedSteps = steps.filter(s => {
         if (j.steps[s.id]) return false;
         const match = (s.tag || '').match(/Day\s*(\d+)/i);
         const dueDay = match ? parseInt(match[1], 10) : 1;
         return currentOnboardingDay > dueDay;
       });
 
-      const isOverdue = !isCleared && hasMissedStep;
+      const isOverdue = !isCleared && missedSteps.length > 0;
 
       let statusLabel = 'On Track';
       let statusBadge = 'badge-blue';
@@ -2066,7 +2066,21 @@
         statusBadge = 'badge-crimson';
       }
 
-      return { doneCount, totalCount, pct, isCleared, docDone, docTotal, nextStep, isOverdue, statusLabel, statusBadge, elapsedDays };
+      return {
+        doneCount,
+        totalCount,
+        pct,
+        isCleared,
+        docDone,
+        docTotal,
+        nextStep,
+        missedSteps,
+        isOverdue,
+        statusLabel,
+        statusBadge,
+        elapsedDays,
+        currentOnboardingDay
+      };
     }
 
     function computeTopBottleneck() {
@@ -2873,7 +2887,7 @@
     function openNudgeAuditModal() {
       const overdueItems = joinees
         .map(j => ({ j, ev: evaluateJoinee(j) }))
-        .filter(x => x.ev.isOverdue && x.ev.nextStep);
+        .filter(x => x.ev.isOverdue && x.ev.missedSteps.length > 0);
 
       const body = document.getElementById('nudgeAuditBody');
       if (!overdueItems.length) {
@@ -2883,17 +2897,21 @@
         `;
       } else {
         body.innerHTML = `
-          <div style="font-size:11px;color:#475569;margin-bottom:8px;">Detected <strong>${overdueItems.length} overdue joinees</strong> past their Day 2 milestone. Dispatching pushes an instant alert to each joinee's phone + logs an email:</div>
+          <div style="font-size:11px;color:#475569;margin-bottom:8px;">Detected <strong>${overdueItems.length} overdue joinees</strong> with missed prior-day steps. Dispatching pushes an instant alert to each joinee's phone + sends an email covering all pending days:</div>
           ${overdueItems.map(({ j, ev }) => `
             <div class="nudge-preview-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(j.name)} (${escapeHtml(j.empId)})</strong>
-                <span class="badge badge-crimson">${ev.elapsedDays}d since DOJ</span>
+                <span class="badge badge-crimson">Day ${ev.currentOnboardingDay} · ${ev.missedSteps.length} Overdue</span>
               </div>
               <div class="nudge-email-snippet">
                 <div><strong>To:</strong> ${escapeHtml(j.email)} · <strong>CC:</strong> ${SITE_DATA.hrChannelEmail}</div>
-                <div style="margin-top:3px;"><strong>Pending:</strong> ${escapeHtml(ev.nextStep.title)} → <strong>${escapeHtml(ev.nextStep.location)}</strong> (${escapeHtml(ev.nextStep.timings)})</div>
-                <div style="margin-top:2px;"><strong>Carry:</strong> ${escapeHtml(ev.nextStep.docs)} · Ext. ${ev.nextStep.deskExt}</div>
+                ${ev.missedSteps.map(ms => `
+                  <div style="margin-top:4px;padding-top:4px;border-top:1px dashed #E2E8F0;">
+                    <div><strong>Pending:</strong> ${escapeHtml(ms.title)} → <strong>${escapeHtml(ms.location)}</strong> (${escapeHtml(ms.timings)})</div>
+                    <div><strong>Carry:</strong> ${escapeHtml(ms.docs)} · Ext. ${ms.deskExt}</div>
+                  </div>
+                `).join('')}
               </div>
             </div>
           `).join('')}
@@ -2907,20 +2925,32 @@
     }
 
     function dispatch6pmNudges(count) {
-      const overdueItems = joinees.map(j => ({ j, ev: evaluateJoinee(j) })).filter(x => x.ev.isOverdue && x.ev.nextStep);
+      const overdueItems = joinees
+        .map(j => ({ j, ev: evaluateJoinee(j) }))
+        .filter(x => x.ev.isOverdue && x.ev.missedSteps.length > 0);
       const names = overdueItems.map(x => x.j.name).join(', ');
 
       overdueItems.forEach(({ j, ev }) => {
-        const title = `6:00 PM Reminder: ${ev.nextStep.title}`;
-        const msg = `Overdue step. Report to ${ev.nextStep.location} (${ev.nextStep.timings}) with ${ev.nextStep.docs}. Ext. ${ev.nextStep.deskExt}.`;
+        const missedSummary = ev.missedSteps.map(ms => ms.title).join(' & ');
+        const title = ev.missedSteps.length > 1
+          ? `6:00 PM Reminder (${ev.missedSteps.length} Overdue Steps)`
+          : `6:00 PM Reminder: ${ev.missedSteps[0].title}`;
+
+        const msg = ev.missedSteps
+          .map(ms => `${ms.title} → ${ms.location} (${ms.timings}) · Carry: ${ms.docs}`)
+          .join(' | ');
 
         pushJoineeNotification(j.id, title, msg, true);
 
         if (j.email) {
+          const emailStepsBlock = ev.missedSteps
+            .map((ms, idx) => `${idx + 1}. ${ms.title}\n   Location & Timings: ${ms.location} (${ms.timings})\n   Documents to Carry: ${ms.docs}\n   Desk Ext.: ${ms.deskExt}`)
+            .join('\n\n');
+
           sendNudgeEmailViaSheet(
             j.email,
-            `Action Required: ${ev.nextStep.title} — JSW Energy TNGL`,
-            `Dear ${j.name},\n\nThis is an automated 6:00 PM reminder from Site HR to complete your overdue onboarding step:\n\nStep: ${ev.nextStep.title}\nLocation & Timings: ${ev.nextStep.location} (${ev.nextStep.timings})\nDocuments to Carry: ${ev.nextStep.docs}\nDesk Ext.: ${ev.nextStep.deskExt}\n\nOpen your personal companion link: ${getPersonalQrUrl(j)}\n\nRegards,\nSite HR · JSW Energy TNGL`
+            `Action Required (${ev.missedSteps.length} Overdue): ${missedSummary} — JSW Energy TNGL`,
+            `Dear ${j.name},\n\nYou are currently on Day ${ev.currentOnboardingDay} of onboarding and have ${ev.missedSteps.length} pending clearance step(s) from previous days:\n\n${emailStepsBlock}\n\nOpen your personal companion link: ${getPersonalQrUrl(j)}\n\nRegards,\nSite HR · JSW Energy TNGL`
           );
         }
 
@@ -2934,7 +2964,7 @@
         resolved: false,
         time: 'Just now · Scheduled Flow',
         title: `6:00 PM Auto-Nudge Sent to ${count} Overdue Joinees`,
-        body: `Automated deadline reminders & emails dispatched to ${names} with exact room numbers, timings, and required docs.`
+        body: `Automated multi-day deadline reminders & emails dispatched to ${names} with exact room numbers, timings, and required docs.`
       });
       closeOverlay('nudgeAuditOverlay');
       renderAll();
