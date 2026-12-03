@@ -1999,33 +1999,74 @@
       return (name || 'JS').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
     }
 
-    function evaluateJoinee(j) {
-      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
-      const docs = SITE_DATA.preArrivalDocs[j.role] || SITE_DATA.preArrivalDocs.new_joinee;
+    function parseDojDate(dojStr) {
+  if (!dojStr) return null;
+  const s = String(dojStr).trim();
+  if (s.toLowerCase() === 'today') {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  const parsed = new Date(s);
+  if (!isNaN(parsed.getTime())) {
+    parsed.setHours(0, 0, 0, 0);
+    return parsed;
+  }
+  return null;
+}
 
-      const doneCount = steps.filter(s => !!j.steps[s.id]).length;
-      const totalCount = steps.length;
-      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-      const isCleared = doneCount === totalCount;
+function formatCleanDoj(dojStr) {
+  const d = parseDojDate(dojStr);
+  if (!d) return String(dojStr || 'Today');
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
 
-      const docDone = docs.filter(d => !!j.docs[d.id]).length;
-      const docTotal = docs.length;
+function computeDaysSinceDoj(dojStr, fallbackDays) {
+  const d = parseDojDate(dojStr);
+  if (!d) return Number(fallbackDays) || 0;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diffDays = Math.floor((today - d) / (1000 * 60 * 60 * 24));
+  return Math.max(0, diffDays);
+}
 
-      const nextStep = steps.find(s => !j.steps[s.id]) || null;
-      const isOverdue = !isCleared && j.daysSinceDoj >= 2;
+function evaluateJoinee(j) {
+  const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+  const docs = SITE_DATA.preArrivalDocs[j.role] || SITE_DATA.preArrivalDocs.new_joinee;
 
-      let statusLabel = 'On Track';
-      let statusBadge = 'badge-blue';
-      if (isCleared) {
-        statusLabel = 'Cleared';
-        statusBadge = 'badge-emerald';
-      } else if (isOverdue) {
-        statusLabel = 'Overdue';
-        statusBadge = 'badge-crimson';
-      }
+  const doneCount = steps.filter(s => !!j.steps[s.id]).length;
+  const totalCount = steps.length;
+  const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+  const isCleared = doneCount === totalCount;
 
-      return { doneCount, totalCount, pct, isCleared, docDone, docTotal, nextStep, isOverdue, statusLabel, statusBadge };
-    }
+  const docDone = docs.filter(d => !!j.docs[d.id]).length;
+  const docTotal = docs.length;
+
+  const nextStep = steps.find(s => !j.steps[s.id]) || null;
+  const elapsedDays = computeDaysSinceDoj(j.doj, j.daysSinceDoj);
+  const currentOnboardingDay = elapsedDays + 1;
+
+  const hasMissedStep = steps.some(s => {
+    if (j.steps[s.id]) return false;
+    const match = (s.tag || '').match(/Day\s*(\d+)/i);
+    const dueDay = match ? parseInt(match[1], 10) : 1;
+    return currentOnboardingDay > dueDay;
+  });
+
+  const isOverdue = !isCleared && hasMissedStep;
+
+  let statusLabel = 'On Track';
+  let statusBadge = 'badge-blue';
+  if (isCleared) {
+    statusLabel = 'Cleared';
+    statusBadge = 'badge-emerald';
+  } else if (isOverdue) {
+    statusLabel = 'Overdue';
+    statusBadge = 'badge-crimson';
+  }
+
+  return { doneCount, totalCount, pct, isCleared, docDone, docTotal, nextStep, isOverdue, statusLabel, statusBadge, elapsedDays };
+}
 
     function computeTopBottleneck() {
       const deskMap = {};
@@ -2844,7 +2885,7 @@
             <div class="nudge-preview-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(j.name)} (${escapeHtml(j.empId)})</strong>
-                <span class="badge badge-crimson">${j.daysSinceDoj}d since DOJ</span>
+                <span class="badge badge-crimson">${ev.elapsedDays}d since DOJ</span>
               </div>
               <div class="nudge-email-snippet">
                 <div><strong>To:</strong> ${escapeHtml(j.email)} · <strong>CC:</strong> ${SITE_DATA.hrChannelEmail}</div>
@@ -3642,8 +3683,8 @@
               empId: row.empId || 'TNGL',
               email: row.email || '',
               role: row.role === 'intern' ? 'intern' : 'new_joinee',
-              doj: row.doj || 'Today',
-              daysSinceDoj: Number(row.daysSinceDoj) || 0,
+              doj: formatCleanDoj(row.doj),
+              daysSinceDoj: computeDaysSinceDoj(row.doj, row.daysSinceDoj),
               docs: row.docs || {},
               steps: row.steps || {},
               notifications: existing ? (existing.notifications || []) : []
