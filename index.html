@@ -1391,7 +1391,7 @@
           <label class="field-label" for="bulkExcelInput" style="margin-bottom:0;">Batch Import (Name, Email, Role, DOJ)</label>
           <button type="button" class="teams-btn-secondary" style="height:22px;font-size:10px;padding:0 8px;" onclick="downloadImportTemplateCsv()">↓ Download Template</button>
         </div>
-        <textarea id="bulkExcelInput" class="field-textarea" style="min-height:58px;" placeholder="Vikram Rao, vikram.rao@jsw.in, new_joinee, 03 Dec 2026&#10;Neha Joshi, neha.joshi@college.edu, intern, 03 Dec 2026"></textarea>
+        <textarea id="bulkExcelInput" class="field-textarea" style="min-height:58px;" placeholder="Vikram Rao, vikram.rao@jsw.in, new_joinee, 03 Dec 2026"></textarea>
         <button type="button" class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="importBulkExcel()">Import Batch</button>
       </div>
     </div>
@@ -2654,7 +2654,7 @@
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
             <input id="teamsSearchInput" class="field-input" style="width:170px;height:29px;padding:4px 8px;font-size:11px;" type="text" placeholder="Search name, ID, token..." value="${escapeHtml(teamsSearch)}" oninput="onTeamsSearch(this.value)" />
-            <button class="teams-btn-primary" onclick="openManageImportModal()">Roster / Import</button>
+            <button class="teams-btn-primary" onclick="openManageImportModal()">Edit / Import</button>
           </div>
         </div>
 
@@ -2996,7 +2996,7 @@
       }
       openOverlay('nudgeAuditOverlay');
     }
-    
+
     function dispatch6pmNudges(expectedCount) {
       const overdueItems = joinees
         .map(j => ({ j, ev: evaluateJoinee(j) }))
