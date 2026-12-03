@@ -832,15 +832,15 @@
   <div class="demo-mode-bar" role="region" aria-label="Presentation Mode Switcher">
     <div class="demo-mode-label">
       <span style="width:8px;height:8px;border-radius:50%;background:#38BDF8;display:inline-block;"></span>
-      <span>JSW TNGL · HR Automation Prototype</span>
+      <span>JSW TNGL · Onboarding Hub</span>
     </div>
     <div style="display:flex;align-items:center;gap:6px;">
-      <button id="sheetSyncBtn" class="demo-mode-btn" style="background:rgba(16,185,129,0.2);color:#6EE7B7;border:1px solid rgba(16,185,129,0.4);" onclick="openSheetConnectModal()">Connect Google Sheet</button>
-      <button id="exitQrPreviewBtn" class="demo-mode-btn" style="display:none;background:#C8102E;color:#FFFFFF;" onclick="exitSimulatedQrMode()">Exit Locked QR View</button>
+      <button id="sheetSyncBtn" class="demo-mode-btn" style="background:rgba(16,185,129,0.2);color:#6EE7B7;border:1px solid rgba(16,185,129,0.4);" onclick="openSheetConnectModal()">Connect Sheet</button>
+      <button id="exitQrPreviewBtn" class="demo-mode-btn" style="display:none;background:#C8102E;color:#FFFFFF;" onclick="exitSimulatedQrMode()">Exit QR View</button>
       <div class="demo-mode-pill-group">
         <button id="modeBtnMobile" class="demo-mode-btn" onclick="setViewMode('mobile')">Joinee App</button>
-        <button id="modeBtnTeams" class="demo-mode-btn" onclick="setViewMode('teams')">HR Teams View</button>
-        <button id="modeBtnSplit" class="demo-mode-btn demo-pill-split active" onclick="setViewMode('split')">Split Live Sync</button>
+        <button id="modeBtnTeams" class="demo-mode-btn" onclick="setViewMode('teams')">HR View</button>
+        <button id="modeBtnSplit" class="demo-mode-btn demo-pill-split active" onclick="setViewMode('split')">Split Sync</button>
       </div>
     </div>
   </div>
@@ -851,7 +851,7 @@
       <header class="top-header">
         <div>
           <h1 class="brand-title">JSW Energy</h1>
-          <div id="brandSubText" class="brand-sub">TNGL · New Joinee Portal</div>
+          <div id="brandSubText" class="brand-sub">TNGL · New Joinees</div>
         </div>
         <div class="header-actions">
           <button id="notifBellBtn" class="icon-btn-header" onclick="openNotifModal()" aria-label="HR Reminders">
@@ -888,7 +888,7 @@
               <path d="m21 21-4.3-4.3"></path>
             </svg>
           </span>
-          <input id="searchInput" class="search-input" type="text" placeholder="Search steps, FAQs, gates, shuttle timings..." oninput="onSearch(this.value)" />
+          <input id="searchInput" class="search-input" type="text" placeholder="Search steps, gates, buses, FAQs..." oninput="onSearch(this.value)" />
           <button id="searchClearBtn" class="search-clear" onclick="clearSearch()" aria-label="Clear search">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
           </button>
@@ -901,8 +901,8 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
         </div>
         <div style="flex:1;min-width:0;">
-          <div id="phoneNotifTitle" style="font-size:11.5px;font-weight:700;color:#FFFFFF;">New HR Reminder</div>
-          <div id="phoneNotifBody" style="font-size:10.5px;color:#CBD5E1;margin-top:2px;line-height:1.35;">Tap to view details</div>
+          <div id="phoneNotifTitle" style="font-size:11.5px;font-weight:700;color:#FFFFFF;">HR Reminder</div>
+          <div id="phoneNotifBody" style="font-size:10.5px;color:#CBD5E1;margin-top:2px;line-height:1.35;">Tap to view</div>
         </div>
         <button onclick="event.stopPropagation();dismissPhonePopup();" style="color:#94A3B8;font-size:12px;padding:2px 4px;" aria-label="Dismiss notification">✕</button>
       </div>
@@ -910,9 +910,9 @@
       <main class="main-content">
         <!-- TAB 1: MY ONBOARDING -->
         <section id="tab-checklist" class="tab-panel active">
-          <div id="roleSwitcherWrap" class="segmented-wrap" role="tablist" aria-label="Switch Standalone Portal">
-            <button id="roleNewJoinee" class="segment-btn" onclick="switchRole('new_joinee')">New Joinee Portal</button>
-            <button id="roleIntern" class="segment-btn active" onclick="switchRole('intern')">Intern Portal</button>
+          <div id="roleSwitcherWrap" class="segmented-wrap" role="tablist" aria-label="Switch Portal">
+            <button id="roleNewJoinee" class="segment-btn" onclick="switchRole('new_joinee')">New Joinees</button>
+            <button id="roleIntern" class="segment-btn active" onclick="switchRole('intern')">Interns</button>
           </div>
 
           <!-- Clean Profile & Live Connectivity Strip -->
@@ -921,12 +921,12 @@
               <div id="tokenAvatar" class="token-avatar">SJ</div>
               <div style="min-width:0;">
                 <div id="tokenProfileName" style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Shubhang Jha · INT-2026</div>
-                <div id="tokenProfileMeta" style="font-size:10px;color:#64748B;">Intern · DOJ 01 Dec 2026</div>
+                <div id="tokenProfileMeta" style="font-size:10px;color:#64748B;">Intern · Joined 01 Dec 2026</div>
               </div>
             </div>
-            <div id="connectivityPill" class="token-pill" title="Live device network status">
+            <div id="connectivityPill" class="token-pill" title="Device connection status">
               <span class="conn-dot"></span>
-              <span id="connectivityText">Online</span>
+              <span id="connectivityText">Live</span>
             </div>
           </div>
 
@@ -940,8 +940,8 @@
           <div class="hero-card">
             <div class="hero-top">
               <div>
-                <h2 id="heroTitle" class="hero-title">Site &amp; Onboarding Clearance</h2>
-                <div id="heroSubtitle" class="hero-sub">Syncs live with HR Microsoft Teams tracker</div>
+                <h2 id="heroTitle" class="hero-title">Intern Checklist</h2>
+                <div id="heroSubtitle" class="hero-sub">Live HR sync</div>
               </div>
               <div id="heroCount" class="hero-count">0/4 done</div>
             </div>
@@ -950,10 +950,10 @@
             </div>
             <div class="next-up-box">
               <div style="min-width:0;">
-                <div class="next-up-label">Next Up</div>
+                <div class="next-up-label">Up next</div>
                 <div id="nextUpTitle" class="next-up-val">Day 1 · Intern Gate Pass &amp; HR Slip</div>
               </div>
-              <button id="nextUpJumpBtn" class="next-up-cta" onclick="jumpToNextStep()">View →</button>
+              <button id="nextUpJumpBtn" class="next-up-cta" onclick="jumpToNextStep()">Open →</button>
             </div>
           </div>
 
@@ -970,8 +970,8 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="pack-title">Pre-Arrival Documentation</div>
-                  <div id="docSummaryText" class="pack-sub">0 of 4 documents verified</div>
+                  <div class="pack-title">Documents</div>
+                  <div id="docSummaryText" class="pack-sub">0/4 ready</div>
                 </div>
               </div>
               <span id="docChevron" class="chevron">
@@ -989,10 +989,10 @@
           <div class="card">
             <div class="map-header">
               <div>
-                <h2 class="section-title">TNGL Plant &amp; Township Map</h2>
-                <div class="section-sub">Tap any pin for gate, desk &amp; access rules</div>
+                <h2 class="section-title">TNGL Site Map</h2>
+                <div class="section-sub">Tap a pin for location &amp; access rules</div>
               </div>
-              <span class="badge badge-blue">5 Key Zones</span>
+              <span class="badge badge-blue">5 Zones</span>
             </div>
             <div class="map-canvas-wrap">
               <svg class="map-svg" viewBox="0 0 360 198" role="img" aria-label="JSW Vijayanagar TNGL schematic map">
@@ -1057,8 +1057,8 @@
         <!-- TAB 3: TOWNSHIP -->
         <section id="tab-township" class="tab-panel">
           <div>
-            <h2 class="section-title">Vidyanagar Township Guide</h2>
-            <div class="section-sub">Housing, dining, medical &amp; recreation</div>
+            <h2 class="section-title">Vidyanagar Township</h2>
+            <div class="section-sub">Stay, meals, medical &amp; sports</div>
           </div>
 
           <div class="filter-pills" id="townshipFilters">
@@ -1076,11 +1076,11 @@
         <section id="tab-helpdesk" class="tab-panel">
           <div class="support-sub-switch" role="tablist" aria-label="Help and FAQs Section">
             <button id="subTabFaqBtn" class="support-sub-btn active" onclick="switchSupportSubTab('faqs')">
-              <span id="faqTabLabel">Policy FAQs</span>
+              <span id="faqTabLabel">FAQs</span>
               <span id="faqTabCount" class="badge badge-blue" style="padding:1px 5px;font-size:9px;">6</span>
             </button>
             <button id="subTabDeskBtn" class="support-sub-btn" onclick="switchSupportSubTab('desks')">
-              <span>Site Desks &amp; SPOCs</span>
+              <span>Helpdesks</span>
               <span class="badge badge-blue" style="padding:1px 5px;font-size:9px;">5</span>
             </button>
           </div>
@@ -1088,8 +1088,8 @@
           <!-- Sub-view A: Clean Role-Specific FAQs -->
           <div id="supportFaqsPane" style="display:flex;flex-direction:column;gap:7px;">
             <div>
-              <h2 id="faqSectionTitle" class="section-title">Onboarding &amp; Policy FAQs</h2>
-              <div id="faqSectionSub" class="section-sub">Tap any question to expand details</div>
+              <h2 id="faqSectionTitle" class="section-title">FAQs</h2>
+              <div id="faqSectionSub" class="section-sub">Tap a question to expand</div>
             </div>
             <div id="faqList" style="display:flex;flex-direction:column;gap:6px;"></div>
           </div>
@@ -1097,12 +1097,12 @@
           <!-- Sub-view B: Clean Site Helpdesk Contacts -->
           <div id="supportDesksPane" style="display:none;flex-direction:column;gap:7px;">
             <div>
-              <h2 class="section-title">Site Helpdesk &amp; SPOCs</h2>
-              <div class="section-sub">Direct extensions &amp; email contacts for clearances</div>
+              <h2 class="section-title">Site Helpdesks</h2>
+              <div class="section-sub">Extensions &amp; emails for clearances</div>
             </div>
 
             <div class="filter-pills" id="helpdeskFilters">
-              <button class="filter-pill active" data-cat="all" onclick="setHelpdeskFilter('all')">All Desks</button>
+              <button class="filter-pill active" data-cat="all" onclick="setHelpdeskFilter('all')">All</button>
               <button class="filter-pill" data-cat="hr" onclick="setHelpdeskFilter('hr')">HR &amp; ID</button>
               <button class="filter-pill" data-cat="safety" onclick="setHelpdeskFilter('safety')">Safety &amp; Gate</button>
               <button class="filter-pill" data-cat="it" onclick="setHelpdeskFilter('it')">IT &amp; myJSW</button>
@@ -1114,8 +1114,8 @@
 
           <div class="report-card">
             <div>
-              <div class="pack-title">Spotted an outdated timing or room?</div>
-              <div class="pack-sub">Routes directly to HR Microsoft Teams channel</div>
+              <div class="pack-title">Wrong timing or room?</div>
+              <div class="pack-sub">Sends straight to HR</div>
             </div>
             <button class="btn-soft" onclick="openReportModal()">Report</button>
           </div>
@@ -1130,7 +1130,7 @@
               <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
             </svg>
           </span>
-          <span>My Onboarding</span>
+          <span>Checklist</span>
         </button>
 
         <button id="nav-site" class="nav-item" onclick="switchTab('site')">
@@ -1140,7 +1140,7 @@
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
           </span>
-          <span>Plant &amp; Shuttles</span>
+          <span>Map &amp; Buses</span>
         </button>
 
         <button id="nav-township" class="nav-item" onclick="switchTab('township')">
@@ -1173,11 +1173,11 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19.5 6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM22 8h-5.5a1.5 1.5 0 0 0-1.5 1.5V15a4 4 0 0 0 7 2.65V8ZM13.5 7.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 9H5.5A1.5 1.5 0 0 0 4 10.5V16a6 6 0 0 0 12 0V9Z" />
           </svg>
-          <span>Microsoft Teams · JSW TNGL Site HR</span>
+          <span>Teams · JSW TNGL HR</span>
         </div>
         <div class="teams-badge-pill">
           <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;display:inline-block;"></span>
-          <span>Live Sync</span>
+          <span>Live</span>
         </div>
       </div>
 
@@ -1185,7 +1185,7 @@
         <aside class="teams-rail" aria-hidden="true">
           <div class="teams-rail-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg>
-            <span>Activity</span>
+            <span>Alerts</span>
           </div>
           <div class="teams-rail-item active">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -1204,26 +1204,26 @@
                 <div class="teams-avatar">TN</div>
                 <div>
                   <div style="font-size:13.5px;font-weight:700;color:#0F172A;"># Site-Onboarding-TNGL</div>
-                  <div style="font-size:10.5px;color:#64748B;">Vijayanagar Plant HR · Automated Clearance &amp; Nudge Hub</div>
+                  <div style="font-size:10.5px;color:#64748B;">Vijayanagar Site HR · Clearance Tracker</div>
                 </div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="teams-btn-secondary" onclick="run8amGateRoster()">8:00 AM Gate Roster</button>
-                <button class="teams-btn-primary" onclick="openNudgeAuditModal()">Run 6:00 PM Auto-Nudge</button>
+                <button class="teams-btn-secondary" onclick="run8amGateRoster()">8:00 AM Roster</button>
+                <button class="teams-btn-primary" onclick="openNudgeAuditModal()">6:00 PM Nudge</button>
               </div>
             </div>
 
             <div class="teams-tabs" role="tablist">
               <button id="tTabTracker" class="teams-tab active" onclick="switchTeamsTab('tracker')">
-                <span>Live Clearance Tracker</span>
+                <span>Tracker</span>
                 <span id="trackerCountPill" class="badge badge-teams">5</span>
               </button>
               <button id="tTabAlerts" class="teams-tab" onclick="switchTeamsTab('alerts')">
-                <span>Automated Alerts &amp; Nudges</span>
+                <span>Alerts</span>
                 <span id="alertCountPill" class="badge badge-crimson">2</span>
               </button>
               <button id="tTabMaster" class="teams-tab" onclick="switchTeamsTab('master')">
-                <span>Site Info Master</span>
+                <span>Site Info</span>
               </button>
             </div>
           </div>
@@ -1240,16 +1240,16 @@
       <div class="sheet-handle"></div>
       <div class="overlay-head">
         <div>
-          <h3 class="section-title" style="color:var(--crimson);font-size:14px;">Vijayanagar Emergency &amp; Site SOS</h3>
-          <div class="section-sub">24×7 TNGL Plant &amp; Township response lines</div>
+          <h3 class="section-title" style="color:var(--crimson);font-size:14px;">TNGL Emergency SOS</h3>
+          <div class="section-sub">24×7 plant &amp; township lines</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('sosOverlay')">✕</button>
       </div>
 
       <div class="sos-item">
         <div>
-          <div class="pack-title">TNGL Emergency Control Room</div>
-          <div class="pack-sub">Fire, medical emergency &amp; plant hazard · Ext. 2222</div>
+          <div class="pack-title">Emergency Control Room</div>
+          <div class="pack-sub">Fire, medical &amp; hazard · Ext. 2222</div>
         </div>
         <a class="sos-call-btn" href="tel:+918395252222">Call 2222</a>
       </div>
@@ -1257,15 +1257,15 @@
       <div class="sos-item">
         <div>
           <div class="pack-title">Occupational Health Center (OHC)</div>
-          <div class="pack-sub">24×7 Ambulance &amp; plant medical bay · Ext. 2300</div>
+          <div class="pack-sub">Ambulance &amp; plant medical · Ext. 2300</div>
         </div>
         <a class="sos-call-btn" href="tel:+918395252300">Call 2300</a>
       </div>
 
       <div class="sos-item">
         <div>
-          <div class="pack-title">Main Gate 1 Security Control</div>
-          <div class="pack-sub">Gate pass &amp; escort support · Ext. 2101</div>
+          <div class="pack-title">Main Gate 1 Security</div>
+          <div class="pack-sub">Gate pass &amp; entry help · Ext. 2101</div>
         </div>
         <a class="sos-call-btn" href="tel:+918395252101">Call 2101</a>
       </div>
@@ -1277,8 +1277,8 @@
     <div class="modal-box" style="max-width:360px;text-align:center;">
       <div class="overlay-head" style="text-align:left;">
         <div>
-          <h3 class="section-title" style="font-size:14px;">Personal Companion QR &amp; Link</h3>
-          <div id="qrOwnerText" style="font-size:10.5px;color:#64748B;">Locked to active profile</div>
+          <h3 class="section-title" style="font-size:14px;">Personal Link &amp; QR</h3>
+          <div id="qrOwnerText" style="font-size:10.5px;color:#64748B;">Active profile</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('qrOverlay')">✕</button>
       </div>
@@ -1293,9 +1293,9 @@
 
       <div class="btn-row" style="margin-bottom:7px;">
         <button class="btn-outline" onclick="copyActiveTokenUrl()">Copy Link</button>
-        <button class="btn-soft" onclick="downloadActiveQr()">Save QR PNG</button>
+        <button class="btn-soft" onclick="downloadActiveQr()">Save QR</button>
       </div>
-      <button class="btn-primary" style="width:100%;" onclick="simulateQrScan()">Simulate Phone QR Scan</button>
+      <button class="btn-primary" style="width:100%;" onclick="simulateQrScan()">Simulate Phone Scan</button>
     </div>
   </div>
 
@@ -1304,8 +1304,8 @@
     <div class="modal-box" style="max-width:400px;">
       <div class="overlay-head">
         <div>
-          <h3 class="section-title" style="font-size:14px;">HR Reminders &amp; Alerts</h3>
-          <div id="notifModalSub" style="font-size:10.5px;color:#64748B;">Direct updates from Site HR</div>
+          <h3 class="section-title" style="font-size:14px;">Reminders</h3>
+          <div id="notifModalSub" style="font-size:10.5px;color:#64748B;">From Site HR</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('notifOverlay')">✕</button>
       </div>
@@ -1318,8 +1318,8 @@
     <div class="modal-box" style="max-width:400px;">
       <div class="overlay-head">
         <div>
-          <h3 class="section-title" style="font-size:14px;">Report Outdated Info to HR</h3>
-          <div style="font-size:10.5px;color:#64748B;">Posts an alert card directly into HR's Teams channel</div>
+          <h3 class="section-title" style="font-size:14px;">Report an Update</h3>
+          <div style="font-size:10.5px;color:#64748B;">Goes straight to HR</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('reportOverlay')">✕</button>
       </div>
@@ -1334,10 +1334,10 @@
           </select>
         </div>
         <div class="field-group">
-          <label class="field-label" for="reportDetails">What needs updating?</label>
-          <textarea id="reportDetails" class="field-textarea" placeholder="e.g., Morning shuttle from Sector 2 now leaves at 7:40 AM..." required></textarea>
+          <label class="field-label" for="reportDetails">Details</label>
+          <textarea id="reportDetails" class="field-textarea" placeholder="e.g., 7:45 AM bus from Sector 2 now leaves at 7:40 AM" required></textarea>
         </div>
-        <button type="submit" class="btn-primary" style="width:100%;">Send Update to HR Teams</button>
+        <button type="submit" class="btn-primary" style="width:100%;">Send to HR</button>
       </form>
     </div>
   </div>
@@ -1347,27 +1347,26 @@
     <div class="modal-box" style="max-width:480px;">
       <div class="overlay-head">
         <div>
-          <h3 class="section-title" style="font-size:14px;">Manage / Import Joinees &amp; Interns</h3>
-          <div style="font-size:10.5px;color:#64748B;">Edit existing records, remove dropped entries, or import a new batch</div>
+          <h3 class="section-title" style="font-size:14px;">Manage / Import Roster</h3>
+          <div style="font-size:10.5px;color:#64748B;">Edit, remove, or import candidates</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('addJoineeOverlay')">✕</button>
       </div>
 
-      <!-- Existing Records Manager (Edit / Show QR / Remove) -->
       <div style="margin-bottom:12px;">
-        <div class="field-label" style="margin-bottom:5px;">Active Roster (Edit Details, View QR, or Remove)</div>
+        <div class="field-label" style="margin-bottom:5px;">Active Roster</div>
         <div id="manageRosterList" style="display:flex;flex-direction:column;gap:6px;max-height:175px;overflow-y:auto;padding-right:2px;"></div>
       </div>
 
       <form onsubmit="addNewJoineeFromTeams(event)" style="padding:10px 0;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;margin-bottom:10px;">
-        <div class="field-label" style="color:var(--teams);margin-bottom:6px;">+ Add Single New Joinee / Intern</div>
+        <div class="field-label" style="color:var(--teams);margin-bottom:6px;">+ Add Candidate</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div class="field-group" style="margin-bottom:6px;">
             <label class="field-label" for="newJoineeName">Full Name</label>
             <input id="newJoineeName" class="field-input" type="text" placeholder="e.g., Ananya Sharma" required />
           </div>
           <div class="field-group" style="margin-bottom:6px;">
-            <label class="field-label" for="newJoineeEmail">Email Address</label>
+            <label class="field-label" for="newJoineeEmail">Email</label>
             <input id="newJoineeEmail" class="field-input" type="email" placeholder="ananya@gmail.com" required />
           </div>
         </div>
@@ -1380,20 +1379,20 @@
             </select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="newJoineeDoj">Date of Joining</label>
+            <label class="field-label" for="newJoineeDoj">DOJ</label>
             <input id="newJoineeDoj" class="field-input" type="text" value="03 Dec 2026" required />
           </div>
         </div>
-        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Add &amp; Auto-Send Welcome Kit</button>
+        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Add &amp; Send Link</button>
       </form>
 
       <div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-          <label class="field-label" for="bulkExcelInput" style="margin-bottom:0;">Import Batch from Excel (1 row per person: Name, Email, intern/new_joinee, DOJ)</label>
+          <label class="field-label" for="bulkExcelInput" style="margin-bottom:0;">Batch Import (Name, Email, Role, DOJ)</label>
           <button type="button" class="teams-btn-secondary" style="height:22px;font-size:10px;padding:0 8px;" onclick="downloadImportTemplateCsv()">↓ Download Template</button>
         </div>
         <textarea id="bulkExcelInput" class="field-textarea" style="min-height:54px;" placeholder="Vikram Rao, vikram.rao@jsw.in, new_joinee, 03 Dec 2026&#10;Meera Joshi, meera.j@college.edu, intern, 03 Dec 2026"></textarea>
-        <button type="button" class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="importBulkExcel()">Import Batch &amp; Dispatch Welcome Links</button>
+        <button type="button" class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="importBulkExcel()">Import Batch</button>
       </div>
     </div>
   </div>
@@ -1403,8 +1402,8 @@
     <div class="modal-box" style="max-width:410px;">
       <div class="overlay-head">
         <div>
-          <h3 class="section-title" style="font-size:14px;">Edit Candidate Record</h3>
-          <div id="editCandidateSub" style="font-size:10.5px;color:#64748B;">Update details or pull up personal QR</div>
+          <h3 class="section-title" style="font-size:14px;">Edit Candidate</h3>
+          <div id="editCandidateSub" style="font-size:10.5px;color:#64748B;">Update details or QR</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('editCandidateOverlay')">✕</button>
       </div>
@@ -1420,22 +1419,22 @@
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div class="field-group">
-            <label class="field-label" for="editCandRole">Portal Role</label>
+            <label class="field-label" for="editCandRole">Role</label>
             <select id="editCandRole" class="field-select">
               <option value="new_joinee">New Joinee</option>
               <option value="intern">Intern</option>
             </select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="editCandDoj">Date of Joining</label>
+            <label class="field-label" for="editCandDoj">DOJ</label>
             <input id="editCandDoj" class="field-input" type="text" required />
           </div>
         </div>
         <div class="btn-row" style="margin-bottom:8px;">
-          <button type="button" class="btn-soft" onclick="openQrFromEdit()">View / Resend QR</button>
-          <button type="button" class="btn-danger-soft" onclick="deleteCandidateFromEdit()">Remove Record</button>
+          <button type="button" class="btn-soft" onclick="openQrFromEdit()">View QR</button>
+          <button type="button" class="btn-danger-soft" onclick="deleteCandidateFromEdit()">Remove</button>
         </div>
-        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Save Changes</button>
+        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Save</button>
       </form>
     </div>
   </div>
@@ -1445,8 +1444,8 @@
     <div class="modal-box" style="max-width:480px;">
       <div class="overlay-head">
         <div>
-          <h3 class="section-title" style="font-size:14px;">6:00 PM Automated Missed-Deadline Audit</h3>
-          <div style="font-size:10.5px;color:#64748B;">Power Automate flow checks DOJ vs. completed steps &amp; pushes phone alerts</div>
+          <h3 class="section-title" style="font-size:14px;">6:00 PM Overdue Nudge</h3>
+          <div style="font-size:10.5px;color:#64748B;">Checks joining dates vs. completed steps</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('nudgeAuditOverlay')">✕</button>
       </div>
@@ -1459,8 +1458,8 @@
     <div class="modal-box" style="max-width:470px;">
       <div class="overlay-head">
         <div>
-          <h3 class="section-title" style="font-size:14px;">Resolve Top Clearance Bottleneck</h3>
-          <div style="font-size:10.5px;color:#64748B;">Proactive HR actions to unblock stuck joinees fast</div>
+          <h3 class="section-title" style="font-size:14px;">Top Bottleneck</h3>
+          <div style="font-size:10.5px;color:#64748B;">Quick actions for stuck candidates</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('bottleneckOverlay')">✕</button>
       </div>
@@ -1473,8 +1472,8 @@
     <div class="modal-box" style="max-width:440px;">
       <div class="overlay-head">
         <div>
-          <h3 id="faqModalTitle" class="section-title" style="font-size:14px;">Add New Policy FAQ</h3>
-          <div style="font-size:10.5px;color:#64748B;">Publishes directly to the selected mobile portal</div>
+          <h3 id="faqModalTitle" class="section-title" style="font-size:14px;">Add FAQ</h3>
+          <div style="font-size:10.5px;color:#64748B;">Updates the selected portal</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('faqEditorOverlay')">✕</button>
       </div>
@@ -1482,22 +1481,22 @@
         <input type="hidden" id="editFaqId" />
         <input type="hidden" id="editFaqOriginalRole" />
         <div class="field-group">
-          <label class="field-label" for="modalFaqTargetRole">Target Portal</label>
+          <label class="field-label" for="modalFaqTargetRole">Portal</label>
           <select id="modalFaqTargetRole" class="field-select">
-            <option value="new_joinee">New Joinee Portal Only</option>
-            <option value="intern">Intern Portal Only</option>
-            <option value="both">Both Portals</option>
+            <option value="new_joinee">New Joinees</option>
+            <option value="intern">Interns</option>
+            <option value="both">Both</option>
           </select>
         </div>
         <div class="field-group">
           <label class="field-label" for="modalFaqQuestion">Question</label>
-          <input id="modalFaqQuestion" class="field-input" type="text" placeholder="e.g., How do I apply for a Township bus pass?" required />
+          <input id="modalFaqQuestion" class="field-input" type="text" placeholder="e.g., How do I get a shuttle pass?" required />
         </div>
         <div class="field-group">
           <label class="field-label" for="modalFaqAnswer">Answer</label>
-          <textarea id="modalFaqAnswer" class="field-textarea" placeholder="Write a clear, concise answer for incoming candidates..." required></textarea>
+          <textarea id="modalFaqAnswer" class="field-textarea" placeholder="Write a clear answer..." required></textarea>
         </div>
-        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Save &amp; Sync to Phones</button>
+        <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Save FAQ</button>
       </form>
     </div>
   </div>
@@ -1507,22 +1506,22 @@
     <div class="modal-box" style="max-width:440px;">
       <div class="overlay-head">
         <div>
-          <h3 class="section-title" style="font-size:14px;">Connect Live Google Sheet</h3>
-          <div style="font-size:10.5px;color:#64748B;">Paste your Google Apps Script Web App URL for real-time sync &amp; emails</div>
+          <h3 class="section-title" style="font-size:14px;">Connect Google Sheet</h3>
+          <div style="font-size:10.5px;color:#64748B;">Paste Apps Script Web App URL</div>
         </div>
         <button class="close-btn" onclick="closeOverlay('sheetConnectOverlay')">✕</button>
       </div>
       <form onsubmit="saveGoogleSheetUrl(event)">
         <div class="field-group">
-          <label class="field-label" for="sheetWebAppInput">Google Apps Script Web App URL</label>
+          <label class="field-label" for="sheetWebAppInput">Web App URL</label>
           <input id="sheetWebAppInput" class="field-input" type="url" placeholder="https://script.google.com/macros/s/...../exec" required />
         </div>
         <div style="font-size:10.5px;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.45;">
-          Once connected, every checkbox tick on your phone updates your Google Sheet live, and adding a candidate sends a real welcome email via Gmail.
+          Syncs checklist updates live with your sheet and sends welcome/nudge emails.
         </div>
         <div class="btn-row">
           <button type="button" class="btn-outline" onclick="disconnectGoogleSheet()">Disconnect</button>
-          <button type="submit" class="teams-btn-primary" style="justify-content:center;">Save &amp; Push Initial Roster</button>
+          <button type="submit" class="teams-btn-primary" style="justify-content:center;">Save &amp; Sync</button>
         </div>
       </form>
     </div>
@@ -1532,7 +1531,6 @@
 
   <script>
     // ==================== GOOGLE SHEETS LIVE SYNC CONFIG ====================
-    // Optional: Paste your Apps Script URL inside quotes below so every phone automatically inherits it!
     const HARDCODED_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxJhzUbP6NltCj2upehUqD7dkME9p1yuY7VmXFkw3k3ap6fmOS63AxVX21utgx1BWRwGQ/exec';
     let googleSheetUrl = HARDCODED_SHEET_URL || localStorage.getItem('tngl_sheet_url') || '';
 
@@ -1544,16 +1542,16 @@
 
       preArrivalDocs: {
         new_joinee: [
-          { id: 'nj_d1', label: 'Signed Offer Letter + Appointment / Joining Report copy' },
-          { id: 'nj_d2', label: 'Original Aadhaar Card + PAN Card (for Gate & Payroll)' },
-          { id: 'nj_d3', label: 'Blood Group proof & recent medical/fitness records' },
-          { id: 'nj_d4', label: '4 passport-size photographs + education/experience copies' }
+          { id: 'nj_d1', label: 'Signed Offer Letter + Joining Report copy' },
+          { id: 'nj_d2', label: 'Original Aadhaar Card + PAN Card' },
+          { id: 'nj_d3', label: 'Blood group proof & medical fitness records' },
+          { id: 'nj_d4', label: '4 passport photos + education/experience copies' }
         ],
         intern: [
-          { id: 'in_d1', label: 'College Internship Bonafide / NOC Letter (signed)' },
+          { id: 'in_d1', label: 'Signed college internship NOC / bonafide letter' },
           { id: 'in_d2', label: 'Original College ID Card + Aadhaar Card' },
-          { id: 'in_d3', label: 'Blood Group proof & emergency contact details' },
-          { id: 'in_d4', label: '2 passport-size photographs + HR Onboarding Slip' }
+          { id: 'in_d3', label: 'Blood group proof & emergency contact' },
+          { id: 'in_d4', label: '2 passport photos + HR onboarding slip' }
         ]
       },
 
@@ -1760,39 +1758,39 @@
 
       mapPins: {
         gate1: {
-          title: 'Main Gate 1 (Primary Entry)',
-          badge: 'Gate Access',
+          title: 'Main Gate 1',
+          badge: 'Gate Entry',
           badgeClass: 'badge-blue',
-          desc: 'Primary entry for New Joinees & Interns. Carry Offer/Internship Letter + Aadhaar for temporary pass.',
-          meta: 'Timings: 24×7 · Security Desk Ext. 2101'
+          desc: 'Main entry for joinees and interns. Bring your letter and ID for a day pass.',
+          meta: '24×7 · Ext. 2101'
         },
         safety: {
-          title: 'Safety Training Center (Gate 2)',
-          badge: 'Day 1 Induction',
+          title: 'Safety Center (Gate 2)',
+          badge: 'Day 1',
           badgeClass: 'badge-blue',
-          desc: 'Conducts plant safety induction and issues PPE clearance sign-off before entering plant zones.',
-          meta: 'Induction Batch: 9:30 AM · Ext. 2150'
+          desc: 'Safety briefing and PPE sign-off before plant entry.',
+          meta: '9:30 AM batch · Ext. 2150'
         },
         hr: {
-          title: 'HR Admin Block · Room 104',
-          badge: 'HR & Biometrics',
+          title: 'HR Block · Room 104',
+          badge: 'HR & ID',
           badgeClass: 'badge-blue',
-          desc: 'Onboarding verification, biometric enrollment, ID card issuance, and intern coordination.',
+          desc: 'Joining formalities, biometrics, ID cards, and intern check-in.',
           meta: 'Mon–Sat · 9:30 AM – 5:30 PM · Ext. 2104'
         },
         ohc: {
-          title: 'Occupational Health Center (OHC)',
+          title: 'Health Center (OHC)',
           badge: 'Medical & PPE',
           badgeClass: 'badge-emerald',
-          desc: 'Pre-placement medical checkups, fitness certificates, and 24×7 emergency medical support.',
-          meta: '24×7 Emergency · Ext. 2300'
+          desc: 'Medical checkups, fitness sign-off, and 24×7 medical care.',
+          meta: '24×7 · Ext. 2300'
         },
         township: {
           title: 'Vidyanagar Township',
-          badge: 'Housing & Transit',
+          badge: 'Township',
           badgeClass: 'badge-emerald',
-          desc: 'Residential quarters, guest transit, dining halls, health center, and shuttle boarding points.',
-          meta: 'Shuttle link to Plant · Estate Ext. 2500'
+          desc: 'Housing, dining halls, medical bay, and bus stops.',
+          meta: 'Estate · Ext. 2500'
         }
       },
 
@@ -1811,18 +1809,18 @@
       },
 
       township: [
-        { id: 'tw1', cat: 'housing', title: 'Transit Accommodation & Quarters', badge: 'Estate Desk', badgeClass: 'badge-blue', desc: 'Temporary transit rooms for incoming joinees/interns and regular allotment via Estate.', meta: 'Estate Office · Ext. 2500' },
-        { id: 'tw2', cat: 'food', title: 'Township Dining & Mess Halls', badge: 'Daily Meals', badgeClass: 'badge-emerald', desc: 'Breakfast, lunch, and dinner service inside Township plus plant canteen access during shifts.', meta: 'Breakfast 7:30 AM · Lunch 12:30 PM · Dinner 8:00 PM' },
-        { id: 'tw3', cat: 'medical', title: 'Township Medical & Pharmacy', badge: '24×7 Care', badgeClass: 'badge-crimson', desc: 'Outpatient consultation, pharmacy support, and ambulance coordination for residents.', meta: '24×7 On-Call · Ext. 2310' },
-        { id: 'tw4', cat: 'recreation', title: 'Sports Complex, Gym & Parks', badge: 'Leisure', badgeClass: 'badge-blue', desc: 'Badminton/tennis courts, walking tracks, and recreation facilities in Vidyanagar.', meta: 'Open 6:00 AM – 9:00 PM' }
+        { id: 'tw1', cat: 'housing', title: 'Transit Rooms & Quarters', badge: 'Housing', badgeClass: 'badge-blue', desc: 'Temporary rooms and regular quarters via Estate.', meta: 'Estate · Ext. 2500' },
+        { id: 'tw2', cat: 'food', title: 'Dining & Mess Halls', badge: 'Meals', badgeClass: 'badge-emerald', desc: 'Township meals plus plant canteen access on duty.', meta: 'Breakfast 7:30 AM · Lunch 12:30 PM · Dinner 8:00 PM' },
+        { id: 'tw3', cat: 'medical', title: 'Medical & Pharmacy', badge: '24×7', badgeClass: 'badge-crimson', desc: 'Clinic, pharmacy, and ambulance support.', meta: '24×7 · Ext. 2310' },
+        { id: 'tw4', cat: 'recreation', title: 'Sports Complex, Gym & Parks', badge: 'Sports', badgeClass: 'badge-blue', desc: 'Courts, walking paths, and gym in Vidyanagar.', meta: '6:00 AM – 9:00 PM' }
       ],
 
       helpdesk: [
-        { id: 'hd1', cat: 'hr', title: 'HR Onboarding & ID Desk (Room 104)', badge: 'Primary HR', badgeClass: 'badge-blue', desc: 'Biometric setup, employee/intern ID cards, joining formalities, and clearance queries.', meta: 'HR Admin Block, Room 104 · Ext. 2104', ext: '2104', email: 'hr.tngl@jsw.in' },
-        { id: 'hd2', cat: 'safety', title: 'Safety Induction & PPE Desk', badge: 'Safety & PPE', badgeClass: 'badge-blue', desc: 'Safety induction slots, safety shoe/helmet sizing, and plant PPE rules.', meta: 'Safety Training Center (Gate 2) · Ext. 2150', ext: '2150', email: 'safety.tngl@jsw.in' },
-        { id: 'hd3', cat: 'safety', title: 'Main Gate 1 Security Pass Desk', badge: 'Gate Access', badgeClass: 'badge-blue', desc: 'Temporary day passes, gate entry verification, and security escort rules.', meta: 'Main Gate 1 · Ext. 2101', ext: '2101', email: 'security.tngl@jsw.in' },
-        { id: 'hd4', cat: 'it', title: 'Corporate IT & myJSW Access Desk', badge: 'IT Support', badgeClass: 'badge-emerald', desc: 'Email activation, laptop/system setup, Wi-Fi, and myJSW portal login help.', meta: 'Admin IT Desk · Ext. 2400', ext: '2400', email: 'it.tngl@jsw.in' },
-        { id: 'hd5', cat: 'township', title: 'Township & Transport Desk', badge: 'Estate & Bus', badgeClass: 'badge-blue', desc: 'Shuttle routes, bus pass queries, and Vidyanagar housing assistance.', meta: 'Township Estate Office · Ext. 2500', ext: '2500', email: 'estate.tngl@jsw.in' }
+        { id: 'hd1', cat: 'hr', title: 'HR & ID Desk (Room 104)', badge: 'HR', badgeClass: 'badge-blue', desc: 'ID cards, biometrics, and onboarding check-in.', meta: 'HR Block, Rm 104 · Ext. 2104', ext: '2104', email: 'hr.tngl@jsw.in' },
+        { id: 'hd2', cat: 'safety', title: 'Safety & PPE Desk', badge: 'Safety', badgeClass: 'badge-blue', desc: 'Safety slots, PPE sizing, and site rules.', meta: 'Safety Center (Gate 2) · Ext. 2150', ext: '2150', email: 'safety.tngl@jsw.in' },
+        { id: 'hd3', cat: 'safety', title: 'Main Gate 1 Security', badge: 'Gate', badgeClass: 'badge-blue', desc: 'Day passes and gate entry help.', meta: 'Main Gate 1 · Ext. 2101', ext: '2101', email: 'security.tngl@jsw.in' },
+        { id: 'hd4', cat: 'it', title: 'IT & myJSW Desk', badge: 'IT', badgeClass: 'badge-emerald', desc: 'Email, Wi-Fi, workstation, and myJSW login.', meta: 'Admin IT Desk · Ext. 2400', ext: '2400', email: 'it.tngl@jsw.in' },
+        { id: 'hd5', cat: 'township', title: 'Township & Buses', badge: 'Township', badgeClass: 'badge-blue', desc: 'Bus timings, passes, and housing.', meta: 'Estate Office · Ext. 2500', ext: '2500', email: 'estate.tngl@jsw.in' }
       ]
     };
 
@@ -1842,8 +1840,8 @@
         notifications: [
           {
             id: 'n_init_1',
-            title: 'Welcome to JSW Energy TNGL',
-            body: 'Your personalized Intern companion link is active. Complete Pre-Arrival Docs & Day 1–3 clearances.',
+            title: 'Welcome to JSW TNGL',
+            body: 'Finish your documents and Day 1–3 steps.',
             time: '01 Dec · 9:00 AM',
             unread: false,
             urgent: false
@@ -1864,8 +1862,8 @@
         notifications: [
           {
             id: 'n_init_2',
-            title: 'Action Required: Safety Induction Overdue',
-            body: 'Report to Safety Training Center (Near Gate 2) at 9:30 AM tomorrow with Intern Gate Pass + HR Slip.',
+            title: 'PPE Kit Overdue',
+            body: 'Visit Central PPE Store (Gate 2), 10:00 AM – 2:00 PM with safety slip.',
             time: 'Yesterday · 6:00 PM',
             unread: true,
             urgent: true
@@ -1886,8 +1884,8 @@
         notifications: [
           {
             id: 'n_init_3',
-            title: 'Day 3 Biometric & ID Setup Overdue',
-            body: 'Please report to HR Admin Block, Room 104 (10:00 AM – 4:30 PM, Ext. 2104) with Joining Report + Blood Group Proof.',
+            title: 'Biometric & ID Overdue',
+            body: 'Visit HR Block, Rm 104 (10:00 AM – 4:30 PM, Ext. 2104) with joining report & 2 photos.',
             time: 'Yesterday · 6:00 PM',
             unread: true,
             urgent: true
@@ -1908,8 +1906,8 @@
         notifications: [
           {
             id: 'n_init_4',
-            title: 'Day 3 Biometric & ID Setup Overdue',
-            body: 'Please report to HR Admin Block, Room 104 (10:00 AM – 4:30 PM, Ext. 2104) with Joining Report + Blood Group Proof.',
+            title: 'Biometric & ID Overdue',
+            body: 'Visit HR Block, Rm 104 (10:00 AM – 4:30 PM, Ext. 2104) with joining report & 2 photos.',
             time: 'Yesterday · 6:00 PM',
             unread: true,
             urgent: true
@@ -1943,17 +1941,17 @@
         urgent: true,
         resolved: false,
         time: 'Yesterday · 6:00 PM',
-        title: 'Automated Deadline Nudge Sent to 3 Joinees',
-        body: 'Power Automate emailed Priya Nair (Safety Briefing) and Rohan Verma & Arjun Kulkarni (Room 104 Biometric & ID) with exact desk timings and required documents.'
+        title: 'Nudges Sent to 3 Joinees',
+        body: 'Reminded Priya Nair (PPE Kit) and Rohan Verma & Arjun Kulkarni (Rm 104 Biometric & ID).'
       },
       {
         id: 'al_2',
-        type: '8:00 AM Gate Roster',
+        type: '8:00 AM Roster',
         urgent: false,
         resolved: false,
         time: 'Today · 8:00 AM',
-        title: 'Main Gate 1 Security Pass Roster Dispatched',
-        body: 'Consolidated daily arrival list sent automatically to security.tngl@jsw.in for active New Joinees & Interns.'
+        title: 'Gate 1 Roster Sent',
+        body: 'Sent today’s arrival list to security.tngl@jsw.in.'
       }
     ];
 
@@ -2149,7 +2147,7 @@
         j.role = role;
       }
       renderAll();
-      showToast(`Switched to ${role === 'intern' ? 'Intern' : 'New Joinee'} Portal`);
+      showToast(`Switched to ${role === 'intern' ? 'Interns' : 'New Joinees'}`);
     }
 
     function launchJoineePhone(id) {
@@ -2160,7 +2158,7 @@
         setViewMode('mobile');
       }
       const j = getActiveJoinee();
-      showToast(`Loaded ${j.name}'s phone portal (${j.token})`);
+      showToast(`Opened ${j.name} (${j.token})`);
     }
 
     // ==================== RENDER MOBILE APP ====================
@@ -2173,7 +2171,7 @@
       const appShell = document.getElementById('appShell');
       if (appShell) appShell.classList.toggle('theme-intern', isIntern);
       const brandSub = document.getElementById('brandSubText');
-      if (brandSub) brandSub.textContent = `TNGL · ${roleLabel} Portal`;
+      if (brandSub) brandSub.textContent = `TNGL · ${isIntern ? 'Interns' : 'New Joinees'}`;
 
       const unreadCount = (j.notifications || []).filter(n => n.unread).length;
       const bellBadge = document.getElementById('notifCountBadge');
@@ -2184,14 +2182,22 @@
 
       document.getElementById('tokenAvatar').textContent = getInitials(j.name);
       document.getElementById('tokenProfileName').textContent = `${j.name} · ${j.empId}`;
-      document.getElementById('tokenProfileMeta').textContent = `${roleLabel} · DOJ ${j.doj}`;
+      document.getElementById('tokenProfileMeta').textContent = `${roleLabel} · Joined ${j.doj}`;
       updateConnectivityBadge();
 
       const roleWrap = document.getElementById('roleSwitcherWrap');
       if (roleWrap) roleWrap.style.display = isLockedByTokenUrl ? 'none' : 'grid';
 
-      document.getElementById('roleNewJoinee').classList.toggle('active', !isIntern);
-      document.getElementById('roleIntern').classList.toggle('active', isIntern);
+      const njBtn = document.getElementById('roleNewJoinee');
+      const inBtn = document.getElementById('roleIntern');
+      if (njBtn) {
+        njBtn.textContent = 'New Joinees';
+        njBtn.classList.toggle('active', !isIntern);
+      }
+      if (inBtn) {
+        inBtn.textContent = 'Interns';
+        inBtn.classList.toggle('active', isIntern);
+      }
 
       const headerQrBtn = document.getElementById('headerQrBtn');
       if (headerQrBtn) headerQrBtn.style.display = ev.isCleared ? 'none' : 'inline-flex';
@@ -2200,8 +2206,8 @@
       document.getElementById('broadcastBannerText').innerHTML = activeBroadcastHtml;
       banner.classList.toggle('hidden', broadcastDismissed);
 
-      document.getElementById('heroTitle').textContent = `${roleLabel} Site Clearance`;
-      document.getElementById('heroSubtitle').textContent = `${j.name} · Syncs live with HR Teams`;
+      document.getElementById('heroTitle').textContent = `${roleLabel} Checklist`;
+      document.getElementById('heroSubtitle').textContent = 'Live HR sync';
       document.getElementById('heroCount').textContent = `${ev.doneCount}/${ev.totalCount} done`;
       document.getElementById('heroProgressBar').style.width = `${ev.pct}%`;
 
@@ -2209,10 +2215,10 @@
       const nextBtn = document.getElementById('nextUpJumpBtn');
       if (ev.nextStep) {
         nextTitle.textContent = ev.nextStep.title;
-        nextBtn.textContent = 'View →';
+        nextBtn.textContent = 'Open →';
         nextBtn.onclick = jumpToNextStep;
       } else {
-        nextTitle.textContent = 'All Formalities & Clearances Completed';
+        nextTitle.textContent = 'All clearances complete';
         nextBtn.textContent = 'FAQs →';
         nextBtn.onclick = () => switchTab('helpdesk');
       }
@@ -2230,7 +2236,7 @@
       if (!pill || !txt) return;
       const online = typeof navigator !== 'undefined' ? navigator.onLine : true;
       pill.classList.toggle('offline', !online);
-      txt.textContent = online ? 'Online · Synced' : 'Offline · Saved';
+      txt.textContent = online ? 'Live' : 'Offline';
     }
 
     function renderDocList() {
@@ -2238,7 +2244,7 @@
       const ev = evaluateJoinee(j);
       const docs = SITE_DATA.preArrivalDocs[j.role] || SITE_DATA.preArrivalDocs.new_joinee;
 
-      document.getElementById('docSummaryText').textContent = `${ev.docDone} of ${ev.docTotal} documents verified`;
+      document.getElementById('docSummaryText').textContent = `${ev.docDone}/${ev.docTotal} ready`;
       document.getElementById('docChevron').classList.toggle('rotated', docListOpen);
       document.getElementById('docBody').classList.toggle('open', docListOpen);
 
@@ -2280,7 +2286,7 @@
 
       const container = document.getElementById('checklistContainer');
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state">No onboarding steps match "<strong>${escapeHtml(searchQuery)}</strong>".</div>`;
+        container.innerHTML = `<div class="empty-state">No steps match "<strong>${escapeHtml(searchQuery)}</strong>".</div>`;
         return;
       }
 
@@ -2308,12 +2314,12 @@
               </button>
             </div>
             <div class="step-drawer ${isOpen ? 'open' : ''}">
-              <div class="detail-line"><strong>Location:</strong> ${step.location}</div>
-              <div class="detail-line"><strong>Timings:</strong> ${step.timings}</div>
-              <div class="detail-line"><strong>Docs:</strong> ${step.docs}</div>
+              <div class="detail-line"><strong>Where:</strong> ${step.location}</div>
+              <div class="detail-line"><strong>When:</strong> ${step.timings}</div>
+              <div class="detail-line"><strong>Carry:</strong> ${step.docs}</div>
               <div class="drawer-footer">
-                <span style="color:#64748B;">Desk Ext. ${step.deskExt}</span>
-                <button class="help-link" onclick="jumpToHelpdesk('${step.helpdeskCat}')">Need Help? →</button>
+                <span style="color:#64748B;">Ext. ${step.deskExt}</span>
+                <button class="help-link" onclick="jumpToHelpdesk('${step.helpdeskCat}')">Get help →</button>
               </div>
             </div>
           </div>
@@ -2329,7 +2335,7 @@
       if (nextVal) expandedSteps[stepId] = false;
       syncJoineeToSheet(j, false);
       renderAll();
-      showToast(nextVal ? `Synced to HR Tracker (${j.name})` : `Marked pending (${j.name})`);
+      showToast(nextVal ? `Synced (${j.name})` : `Marked pending (${j.name})`);
     }
 
     function toggleStepDrawer(stepId) {
@@ -2390,7 +2396,7 @@
 
       const card = document.getElementById('busListCard');
       if (!list.length) {
-        card.innerHTML = `<div class="empty-state" style="border:none;">No shuttle timings match your search.</div>`;
+        card.innerHTML = `<div class="empty-state" style="border:none;">No buses match your search.</div>`;
         return;
       }
 
@@ -2425,7 +2431,7 @@
 
       const wrap = document.getElementById('townshipList');
       if (!list.length) {
-        wrap.innerHTML = `<div class="empty-state">No township facilities match your filter.</div>`;
+        wrap.innerHTML = `<div class="empty-state">Nothing here matches your filter.</div>`;
         return;
       }
 
@@ -2459,7 +2465,7 @@
 
       const wrap = document.getElementById('helpdeskList');
       if (!list.length) {
-        wrap.innerHTML = `<div class="empty-state">No helpdesk contacts match your filter.</div>`;
+        wrap.innerHTML = `<div class="empty-state">No desks match your filter.</div>`;
         return;
       }
 
@@ -2472,7 +2478,7 @@
           <div class="info-card-desc">${item.desc}</div>
           <div class="info-card-meta">${item.meta}</div>
           <div class="card-actions">
-            <button class="btn-primary" onclick="dialExt('${escapeJs(item.title)}', '${item.ext}')">Call Ext. ${item.ext}</button>
+            <button class="btn-primary" onclick="dialExt('${escapeJs(item.title)}', '${item.ext}')">Ext. ${item.ext}</button>
             <button class="btn-soft" onclick="copyText('${item.email}', 'Copied ${item.email}')">Copy Email</button>
           </div>
         </div>
@@ -2486,18 +2492,18 @@
 
       const tabLabel = document.getElementById('faqTabLabel');
       const tabCount = document.getElementById('faqTabCount');
-      if (tabLabel) tabLabel.textContent = j.role === 'intern' ? 'Intern FAQs' : 'New Joinee FAQs';
+      if (tabLabel) tabLabel.textContent = j.role === 'intern' ? 'Intern FAQs' : 'Joinee FAQs';
       if (tabCount) tabCount.textContent = roleFaqs.length;
 
       const titleEl = document.getElementById('faqSectionTitle');
       const subEl = document.getElementById('faqSectionSub');
       if (titleEl && subEl) {
         if (j.role === 'intern') {
-          titleEl.textContent = 'Intern FAQs & Guidelines';
-          subEl.textContent = 'Stipend, mentor reporting, workstation, timings & township stay';
+          titleEl.textContent = 'Intern FAQs';
+          subEl.textContent = 'Stipend, mentor, workstation, hours & stay';
         } else {
-          titleEl.textContent = 'New Joinee Onboarding & Policy FAQs';
-          subEl.textContent = 'Probation, tools & access, salary account, holidays, laptop & relocation';
+          titleEl.textContent = 'New Joinee FAQs';
+          subEl.textContent = 'Probation, access, salary, holidays, laptop & relocation';
         }
       }
 
@@ -2584,31 +2590,31 @@
       const bottleneckHtml = topBottleneck ? `
         <div class="bottleneck-card">
           <div style="min-width:0;">
-            <div class="teams-stat-label" style="color:var(--amber);">Top Bottleneck · ${topBottleneck.stuckJoinees.length} Stuck</div>
+            <div class="teams-stat-label" style="color:var(--amber);">Bottleneck · ${topBottleneck.stuckJoinees.length} Stuck</div>
             <div style="font-size:13px;font-weight:700;color:#0F172A;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${topBottleneck.shortName}</div>
             <div style="font-size:10.5px;color:#475569;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${topBottleneck.location} · Ext. ${topBottleneck.deskExt}</div>
           </div>
-          <button class="teams-btn-primary" style="background:var(--amber);flex-shrink:0;" onclick="openBottleneckModal()">Resolve →</button>
+          <button class="teams-btn-primary" style="background:var(--amber);flex-shrink:0;" onclick="openBottleneckModal()">Fix →</button>
         </div>
       ` : `
         <div class="teams-stat-card" style="border-color:#A7F3D0;background:#ECFDF5;">
-          <div class="teams-stat-label" style="color:var(--emerald);">Top Bottleneck</div>
-          <div class="teams-stat-val" style="color:var(--emerald);font-size:14px;">Zero Stuck Desks</div>
-          <div class="teams-stat-sub">All active joinees progressing cleanly</div>
+          <div class="teams-stat-label" style="color:var(--emerald);">Bottleneck</div>
+          <div class="teams-stat-val" style="color:var(--emerald);font-size:14px;">None</div>
+          <div class="teams-stat-sub">All moving on schedule</div>
         </div>
       `;
 
       area.innerHTML = `
         <div class="teams-metrics-grid">
           <div class="teams-stat-card">
-            <div class="teams-stat-label">Batch Clearance</div>
+            <div class="teams-stat-label">Clearance</div>
             <div class="teams-stat-val">${avgPct}%</div>
-            <div class="teams-stat-sub">${clearedCount} of ${total} fully cleared</div>
+            <div class="teams-stat-sub">${clearedCount}/${total} done</div>
           </div>
           <div class="teams-stat-card" style="cursor:pointer;" onclick="setTeamsFilter('${teamsFilter === 'overdue' ? 'all' : 'overdue'}')">
-            <div class="teams-stat-label">Overdue Clearances</div>
+            <div class="teams-stat-label">Overdue</div>
             <div class="teams-stat-val" style="color:${overdueCount ? 'var(--crimson)' : 'var(--emerald)'};">${overdueCount}</div>
-            <div class="teams-stat-sub">${overdueCount ? 'Click to filter overdue' : 'No missed deadlines'}</div>
+            <div class="teams-stat-sub">${overdueCount ? 'Tap to filter' : 'None overdue'}</div>
           </div>
           ${bottleneckHtml}
         </div>
@@ -2616,14 +2622,14 @@
         <div class="teams-toolbar">
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
             <button class="filter-pill ${teamsFilter === 'all' ? 'active' : ''}" onclick="setTeamsFilter('all')">All (${total})</button>
-            <button class="filter-pill ${teamsFilter === 'new_joinee' ? 'active' : ''}" onclick="setTeamsFilter('new_joinee')">New Joinees</button>
+            <button class="filter-pill ${teamsFilter === 'new_joinee' ? 'active' : ''}" onclick="setTeamsFilter('new_joinee')">Joinees</button>
             <button class="filter-pill ${teamsFilter === 'intern' ? 'active' : ''}" onclick="setTeamsFilter('intern')">Interns</button>
             <button class="filter-pill ${teamsFilter === 'overdue' ? 'active' : ''}" onclick="setTeamsFilter('overdue')">Overdue (${overdueCount})</button>
             <button class="filter-pill ${teamsFilter === 'cleared' ? 'active' : ''}" onclick="setTeamsFilter('cleared')">Cleared</button>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
             <input id="teamsSearchInput" class="field-input" style="width:170px;height:29px;padding:4px 8px;font-size:11px;" type="text" placeholder="Search name, ID, token..." value="${escapeHtml(teamsSearch)}" oninput="onTeamsSearch(this.value)" />
-            <button class="teams-btn-primary" onclick="openManageImportModal()">Edit / Import</button>
+            <button class="teams-btn-primary" onclick="openManageImportModal()">Roster / Import</button>
           </div>
         </div>
 
@@ -2631,11 +2637,11 @@
           <table class="ms-list-table">
             <thead>
               <tr>
-                <th>Joinee &amp; Token</th>
+                <th>Candidate</th>
                 <th>Role</th>
                 <th>DOJ</th>
-                <th>Pre-Arrival Docs</th>
-                <th>Clearance</th>
+                <th>Docs</th>
+                <th>Progress</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -2654,19 +2660,19 @@
       area.innerHTML = `
         <div class="teams-toolbar">
           <div>
-            <div style="font-size:12.5px;font-weight:700;color:#0F172A;">Automated Power Automate &amp; Joinee Reports</div>
-            <div style="font-size:10.5px;color:#64748B;">6:00 PM deadline nudges, 8:00 AM gate rosters &amp; joinee-reported updates</div>
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;">Alerts &amp; Nudges</div>
+            <div style="font-size:10.5px;color:#64748B;">Reminders, rosters &amp; reports</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="teams-btn-secondary" onclick="markAllAlertsResolved()">Mark All Resolved</button>
-            <button class="teams-btn-secondary" onclick="clearResolvedAlerts()">Clear Resolved</button>
+            <button class="teams-btn-secondary" onclick="markAllAlertsResolved()">Clear All</button>
+            <button class="teams-btn-secondary" onclick="clearResolvedAlerts()">Remove Cleared</button>
           </div>
         </div>
         ${teamsAlerts.length ? teamsAlerts.map(al => `
           <div class="teams-post-card" style="border-left:4px solid ${al.resolved ? '#94A3B8' : (al.urgent ? 'var(--crimson)' : 'var(--teams)')};opacity:${al.resolved ? '0.82' : '1'};">
             <div class="teams-post-head">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="teams-bot-badge">TNGL Flow Bot</span>
+                <span class="teams-bot-badge">TNGL</span>
                 <span class="badge ${al.urgent && !al.resolved ? 'badge-crimson' : 'badge-blue'}">${escapeHtml(al.type)}</span>
                 ${al.resolved ? '<span class="badge badge-emerald">Cleared</span>' : ''}
               </div>
@@ -2679,7 +2685,7 @@
             <div style="font-size:12px;font-weight:700;color:#0F172A;margin-bottom:3px;">${escapeHtml(al.title)}</div>
             <div style="font-size:11px;color:#334155;line-height:1.45;">${escapeHtml(al.body)}</div>
           </div>
-        `).join('') : `<div class="empty-state">No alerts or nudges in the channel right now.</div>`}
+        `).join('') : `<div class="empty-state">No alerts right now.</div>`}
       `;
     }
 
@@ -2692,32 +2698,32 @@
       area.innerHTML = `
         <div class="teams-toolbar">
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="filter-pill ${masterSub === 'broadcast' ? 'active' : ''}" onclick="setMasterSubTab('broadcast')">Top Broadcast Banner</button>
-            <button class="filter-pill ${masterSub === 'faqs' ? 'active' : ''}" onclick="setMasterSubTab('faqs')">Policy FAQs (${SITE_DATA.faqs.new_joinee.length + SITE_DATA.faqs.intern.length})</button>
+            <button class="filter-pill ${masterSub === 'broadcast' ? 'active' : ''}" onclick="setMasterSubTab('broadcast')">Banner</button>
+            <button class="filter-pill ${masterSub === 'faqs' ? 'active' : ''}" onclick="setMasterSubTab('faqs')">FAQs (${SITE_DATA.faqs.new_joinee.length + SITE_DATA.faqs.intern.length})</button>
           </div>
-          ${masterSub === 'faqs' ? `<button class="teams-btn-primary" onclick="openFaqModal()">+ Add New FAQ</button>` : ''}
+          ${masterSub === 'faqs' ? `<button class="teams-btn-primary" onclick="openFaqModal()">+ Add FAQ</button>` : ''}
         </div>
 
         ${masterSub === 'broadcast' ? `
           <div class="teams-post-card">
-            <div style="font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:2px;">Live Joinee Top Notice</div>
-            <div style="font-size:10.5px;color:#64748B;margin-bottom:10px;">Displayed at the top of every New Joinee &amp; Intern mobile screen.</div>
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:2px;">Top Banner</div>
+            <div style="font-size:10.5px;color:#64748B;margin-bottom:10px;">Shown on joinee and intern screens.</div>
             <div class="field-group">
-              <label class="field-label" for="masterBroadcastInput">Banner Message</label>
+              <label class="field-label" for="masterBroadcastInput">Message</label>
               <input id="masterBroadcastInput" class="field-input" type="text" value="${escapeHtml(plainNotice)}" />
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="teams-btn-primary" onclick="publishBroadcastFromTeams()">Publish to Phones</button>
-              <button class="teams-btn-secondary" onclick="resetBroadcastDefault()">Reset Default</button>
+              <button class="teams-btn-primary" onclick="publishBroadcastFromTeams()">Publish</button>
+              <button class="teams-btn-secondary" onclick="resetBroadcastDefault()">Reset</button>
             </div>
           </div>
         ` : `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;gap:5px;">
-              <button class="filter-pill ${roleFilter === 'new_joinee' ? 'active' : ''}" onclick="setMasterFaqRole('new_joinee')">New Joinees (${SITE_DATA.faqs.new_joinee.length})</button>
+              <button class="filter-pill ${roleFilter === 'new_joinee' ? 'active' : ''}" onclick="setMasterFaqRole('new_joinee')">Joinees (${SITE_DATA.faqs.new_joinee.length})</button>
               <button class="filter-pill ${roleFilter === 'intern' ? 'active' : ''}" onclick="setMasterFaqRole('intern')">Interns (${SITE_DATA.faqs.intern.length})</button>
             </div>
-            <span style="font-size:10.5px;color:#64748B;">Synced live to mobile Help &amp; FAQs</span>
+            <span style="font-size:10.5px;color:#64748B;">Synced to mobile FAQs</span>
           </div>
 
           <div class="ms-list-card">
@@ -2725,7 +2731,7 @@
               <thead>
                 <tr>
                   <th style="width:38%;">Question</th>
-                  <th>Answer Summary</th>
+                  <th>Answer</th>
                   <th style="width:110px;">Actions</th>
                 </tr>
               </thead>
@@ -2741,7 +2747,7 @@
                       </div>
                     </td>
                   </tr>
-                `).join('') : `<tr><td colspan="3" style="text-align:center;padding:18px;color:#64748B;">No FAQs configured for this portal yet.</td></tr>`}
+                `).join('') : `<tr><td colspan="3" style="text-align:center;padding:18px;color:#64748B;">No FAQs here yet.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -2771,7 +2777,7 @@
       if (faqId) {
         const existing = (SITE_DATA.faqs[roleFilter] || []).find(f => f.id === faqId);
         if (!existing) return;
-        titleEl.textContent = 'Edit Policy FAQ';
+        titleEl.textContent = 'Edit FAQ';
         idInput.value = faqId;
         origRoleInput.value = roleFilter;
         targetSelect.value = roleFilter;
@@ -2779,7 +2785,7 @@
         qInput.value = existing.q;
         aInput.value = existing.a;
       } else {
-        titleEl.textContent = 'Add New Policy FAQ';
+        titleEl.textContent = 'Add FAQ';
         idInput.value = '';
         origRoleInput.value = '';
         targetSelect.disabled = false;
@@ -2805,7 +2811,7 @@
           item.q = q;
           item.a = a;
         }
-        showToast('Updated FAQ & synced to mobile portal');
+        showToast('FAQ updated');
       } else {
         const stamp = Date.now();
         if (target === 'new_joinee' || target === 'both') {
@@ -2815,7 +2821,7 @@
           SITE_DATA.faqs.intern.unshift({ id: 'faq_in_' + stamp, q, a });
         }
         if (target !== 'both') window._masterFaqRole = target;
-        showToast(`Published new FAQ to ${target === 'both' ? 'both portals' : (target === 'intern' ? 'Intern Portal' : 'New Joinee Portal')}`);
+        showToast('FAQ published');
       }
 
       closeOverlay('faqEditorOverlay');
@@ -2825,7 +2831,7 @@
     function deleteFaqFromTeams(role, faqId) {
       SITE_DATA.faqs[role] = (SITE_DATA.faqs[role] || []).filter(f => f.id !== faqId);
       renderAll();
-      showToast('FAQ removed from mobile portal');
+      showToast('FAQ removed');
     }
 
     function setTeamsFilter(f) { teamsFilter = f; renderTeamsContent(); }
@@ -2853,12 +2859,12 @@
         return `
           <tr class="${isPhone ? 'active-sync-row' : ''}">
             <td>
-              <div style="font-weight:700;color:#0F172A;">${escapeHtml(j.name)} ${isPhone ? '<span class="badge badge-teams" style="margin-left:4px;">Active Phone</span>' : ''}</div>
+              <div style="font-weight:700;color:#0F172A;">${escapeHtml(j.name)} ${isPhone ? '<span class="badge badge-teams" style="margin-left:4px;">Phone</span>' : ''}</div>
               <div style="font-size:10px;color:#64748B;">${escapeHtml(j.empId)} · <span style="font-family:monospace;">${escapeHtml(j.token)}</span></div>
             </td>
-            <td><span class="badge ${j.role === 'intern' ? 'badge-blue' : 'badge-teams'}">${j.role === 'intern' ? 'Intern' : 'New Joinee'}</span></td>
+            <td><span class="badge ${j.role === 'intern' ? 'badge-blue' : 'badge-teams'}">${j.role === 'intern' ? 'Intern' : 'Joinee'}</span></td>
             <td style="white-space:nowrap;">${escapeHtml(j.doj)}</td>
-            <td style="white-space:nowrap;"><span class="badge ${ev.docDone === ev.docTotal ? 'badge-emerald' : 'badge-amber'}">${ev.docDone}/${ev.docTotal} Ready</span></td>
+            <td style="white-space:nowrap;"><span class="badge ${ev.docDone === ev.docTotal ? 'badge-emerald' : 'badge-amber'}">${ev.docDone}/${ev.docTotal}</span></td>
             <td>
               <div class="mini-bar-wrap">
                 <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${ev.pct}%;"></div></div>
@@ -2868,23 +2874,24 @@
             <td><span class="badge ${ev.statusBadge}">${ev.statusLabel}</span></td>
             <td>
               <div style="display:flex;gap:4px;">
-                <button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="launchJoineePhone('${j.id}')">${isPhone ? 'Viewing' : 'View'}</button>
+                <button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="launchJoineePhone('${j.id}')">${isPhone ? 'Open' : 'View'}</button>
                 <button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="openEditCandidateModal('${j.id}')">Edit</button>
                 ${!ev.isCleared ? `<button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="sendSingleNudge('${j.id}')">Nudge</button>` : ''}
               </div>
             </td>
           </tr>
         `;
-      }).join('') : `<tr><td colspan="7" style="text-align:center;padding:20px;color:#64748B;">No joinees match the active filter.</td></tr>`;
+      }).join('') : `<tr><td colspan="7" style="text-align:center;padding:20px;color:#64748B;">No matches.</td></tr>`;
     }
+
     function onTeamsSearch(v) {
-        teamsSearch = v;
-        if (typeof renderTeamsTrackerRows === 'function') {
-          renderTeamsTrackerRows();
-        } else if (typeof renderTeamsContent === 'function') {
-          renderTeamsContent();
-        }
+      teamsSearch = v;
+      if (typeof renderTeamsTrackerRows === 'function') {
+        renderTeamsTrackerRows();
+      } else if (typeof renderTeamsContent === 'function') {
+        renderTeamsContent();
       }
+    }
 
     function publishBroadcastFromTeams() {
       const val = document.getElementById('masterBroadcastInput').value.trim();
@@ -2892,20 +2899,22 @@
       const parts = val.split(':');
       activeBroadcastHtml = parts.length > 1
         ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
-        : `<strong>Site Update:</strong> ${escapeHtml(val)}`;
+        : `<strong>Update:</strong> ${escapeHtml(val)}`;
       broadcastDismissed = false;
       localStorage.setItem('tngl_broadcast_text', val);
       postToGoogleSheet({ action: 'setBroadcast', broadcast: val });
       renderMobileApp();
-      showToast('Broadcast banner updated & synced');
+      showToast('Banner published');
     }
 
     function resetBroadcastDefault() {
       activeBroadcastHtml = SITE_DATA.defaultBroadcast;
       broadcastDismissed = false;
+      localStorage.removeItem('tngl_broadcast_text');
+      postToGoogleSheet({ action: 'setBroadcast', broadcast: SITE_DATA.defaultBroadcast.replace(/<[^>]+>/g, '') });
       renderMobileApp();
       renderTeamsContent();
-      showToast('Restored default Safety Induction notice');
+      showToast('Banner reset');
     }
 
     // ==================== 6:00 PM AUTO-NUDGE & BOTTLENECK RESOLVER ====================
@@ -2917,23 +2926,23 @@
       const body = document.getElementById('nudgeAuditBody');
       if (!overdueItems.length) {
         body.innerHTML = `
-          <div class="empty-state">No overdue joinees found right now. Every active joinee is on track or cleared.</div>
+          <div class="empty-state">No overdue candidates right now.</div>
           <button class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:10px;" onclick="closeOverlay('nudgeAuditOverlay')">Close</button>
         `;
       } else {
         body.innerHTML = `
-          <div style="font-size:11px;color:#475569;margin-bottom:8px;">Detected <strong>${overdueItems.length} overdue joinees</strong> with missed prior-day steps. Dispatching pushes an instant alert to each joinee's phone + sends an email covering all pending days:</div>
+          <div style="font-size:11px;color:#475569;margin-bottom:8px;"><strong>${overdueItems.length} overdue</strong> with missed steps. Sends an email and phone alert for each:</div>
           ${overdueItems.map(({ j, ev }) => `
             <div class="nudge-preview-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(j.name)} (${escapeHtml(j.empId)})</strong>
-                <span class="badge badge-crimson">Day ${ev.currentOnboardingDay} · ${ev.missedSteps.length} Overdue</span>
+                <span class="badge badge-crimson">Day ${ev.currentOnboardingDay} · ${ev.missedSteps.length} Due</span>
               </div>
               <div class="nudge-email-snippet">
-                <div><strong>To:</strong> ${escapeHtml(j.email)} · <strong>CC:</strong> ${SITE_DATA.hrChannelEmail}</div>
+                <div><strong>To:</strong> ${escapeHtml(j.email)}</div>
                 ${ev.missedSteps.map(ms => `
                   <div style="margin-top:4px;padding-top:4px;border-top:1px dashed #E2E8F0;">
-                    <div><strong>Pending:</strong> ${escapeHtml(ms.title)} → <strong>${escapeHtml(ms.location)}</strong> (${escapeHtml(ms.timings)})</div>
+                    <div><strong>${escapeHtml(ms.title)}</strong> → ${escapeHtml(ms.location)} (${escapeHtml(ms.timings)})</div>
                     <div><strong>Carry:</strong> ${escapeHtml(ms.docs)} · Ext. ${ms.deskExt}</div>
                   </div>
                 `).join('')}
@@ -2942,7 +2951,7 @@
           `).join('')}
           <div class="btn-row" style="margin-top:10px;">
             <button class="btn-outline" onclick="closeOverlay('nudgeAuditOverlay')">Cancel</button>
-            <button class="teams-btn-primary" style="justify-content:center;" onclick="dispatch6pmNudges(${overdueItems.length})">Send ${overdueItems.length} Nudges &amp; Push Alerts</button>
+            <button class="teams-btn-primary" style="justify-content:center;" onclick="dispatch6pmNudges(${overdueItems.length})">Send ${overdueItems.length} Nudges</button>
           </div>
         `;
       }
@@ -2958,8 +2967,8 @@
       overdueItems.forEach(({ j, ev }) => {
         const missedSummary = ev.missedSteps.map(ms => ms.title).join(' & ');
         const title = ev.missedSteps.length > 1
-          ? `6:00 PM Reminder (${ev.missedSteps.length} Overdue Steps)`
-          : `6:00 PM Reminder: ${ev.missedSteps[0].title}`;
+          ? `Overdue (${ev.missedSteps.length} steps)`
+          : `Overdue: ${ev.missedSteps[0].title}`;
 
         const msg = ev.missedSteps
           .map(ms => `${ms.title} → ${ms.location} (${ms.timings}) · Carry: ${ms.docs}`)
@@ -2969,13 +2978,13 @@
 
         if (j.email) {
           const emailStepsBlock = ev.missedSteps
-            .map((ms, idx) => `${idx + 1}. ${ms.title}\n   Location & Timings: ${ms.location} (${ms.timings})\n   Documents to Carry: ${ms.docs}\n   Desk Ext.: ${ms.deskExt}`)
+            .map((ms, idx) => `${idx + 1}. ${ms.title}\n   Where & When: ${ms.location} (${ms.timings})\n   Carry: ${ms.docs}\n   Ext.: ${ms.deskExt}`)
             .join('\n\n');
 
           sendNudgeEmailViaSheet(
             j.email,
             `Action Required (${ev.missedSteps.length} Overdue): ${missedSummary} — JSW Energy TNGL`,
-            `Dear ${j.name},\n\nYou are currently on Day ${ev.currentOnboardingDay} of onboarding and have ${ev.missedSteps.length} pending clearance step(s) from previous days:\n\n${emailStepsBlock}\n\nOpen your personal companion link: ${getPersonalQrUrl(j)}\n\nRegards,\nSite HR · JSW Energy TNGL`
+            `Hi ${j.name},\n\nYou are on Day ${ev.currentOnboardingDay} and have ${ev.missedSteps.length} pending step(s) from earlier days:\n\n${emailStepsBlock}\n\nYour link: ${getPersonalQrUrl(j)}\n\nSite HR · JSW Energy TNGL`
           );
         }
 
@@ -2984,16 +2993,16 @@
 
       teamsAlerts.unshift({
         id: 'al_' + Date.now(),
-        type: '6:00 PM Audit',
+        type: '6:00 PM Nudge',
         urgent: true,
         resolved: false,
-        time: 'Just now · Scheduled Flow',
-        title: `6:00 PM Auto-Nudge Sent to ${count} Overdue Joinees`,
-        body: `Automated multi-day deadline reminders & emails dispatched to ${names} with exact room numbers, timings, and required docs.`
+        time: 'Just now',
+        title: `Nudges Sent to ${count}`,
+        body: `Sent reminders and emails to ${names}.`
       });
       closeOverlay('nudgeAuditOverlay');
       renderAll();
-      showToast(`6:00 PM Auto-Nudges emailed & pushed to ${count} joinees`);
+      showToast(`Sent ${count} nudges`);
     }
 
     function openBottleneckModal() {
@@ -3006,13 +3015,13 @@
       const renderActionBadge = (key, defaultLabel, defaultBadgeClass) => {
         const entry = historyMap[key];
         if (!entry) return `<span class="badge ${defaultBadgeClass}">${defaultLabel}</span>`;
-        return `<span class="badge badge-emerald">Sent ${entry.count}x · Re-Send</span>`;
+        return `<span class="badge badge-emerald">Sent ${entry.count}x</span>`;
       };
 
       const renderActionMeta = (key, baseDesc) => {
         const entry = historyMap[key];
         if (!entry) return baseDesc;
-        return `${baseDesc}<div style="margin-top:4px;font-size:10px;font-weight:600;color:var(--emerald);">Last dispatched at ${entry.lastTime} (${entry.stuckCount} pending) · Click again to send follow-up escalation</div>`;
+        return `${baseDesc}<div style="margin-top:4px;font-size:10px;font-weight:600;color:var(--emerald);">Sent ${entry.lastTime} (${entry.stuckCount} stuck)</div>`;
       };
 
       const hasAnyHistory = Object.keys(historyMap).length > 0;
@@ -3020,41 +3029,41 @@
       document.getElementById('bottleneckModalBody').innerHTML = `
         <div class="nudge-preview-box" style="background:#FFFBEB;border-color:#FCD34D;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <div style="font-size:12.5px;font-weight:700;color:#0F172A;">${escapeHtml(b.shortName)} — ${b.stuckJoinees.length} Joinees Still Stuck</div>
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;">${escapeHtml(b.shortName)} · ${b.stuckJoinees.length} Stuck</div>
             <span class="badge badge-amber">Ext. ${b.deskExt}</span>
           </div>
-          <div style="font-size:11px;color:#475569;margin-top:3px;"><strong>Desk Location:</strong> ${escapeHtml(b.location)} · <strong>Hours:</strong> ${escapeHtml(b.timings)}</div>
-          <div style="font-size:10.5px;color:#334155;margin-top:4px;"><strong>Pending Candidates:</strong> ${escapeHtml(namesList)}</div>
+          <div style="font-size:11px;color:#475569;margin-top:3px;">${escapeHtml(b.location)} · ${escapeHtml(b.timings)}</div>
+          <div style="font-size:10.5px;color:#334155;margin-top:4px;"><strong>Pending:</strong> ${escapeHtml(namesList)}</div>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-          <span style="font-size:10.5px;font-weight:600;color:#64748B;">Actions stay active for follow-up escalations if candidates still miss:</span>
-          ${hasAnyHistory ? `<button type="button" onclick="resetBottleneckHistory('${stateKey}')" style="font-size:10px;font-weight:600;color:var(--crimson);text-decoration:underline;">Reset Log</button>` : ''}
+          <span style="font-size:10.5px;font-weight:600;color:#64748B;">Quick actions:</span>
+          ${hasAnyHistory ? `<button type="button" onclick="resetBottleneckHistory('${stateKey}')" style="font-size:10px;font-weight:600;color:var(--crimson);text-decoration:underline;">Reset</button>` : ''}
         </div>
 
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button class="bn-action-card ${historyMap.slot ? 'done' : ''}" onclick="executeBottleneckAction('slot')">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">Step 1 · Broadcast Fast-Track Slot to Pending Phones</div>
-              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('slot', `Updates the top banner on joinee phones &amp; sends a priority slot alert to all ${b.stuckJoinees.length} stuck candidates.`)}</div>
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">1. Fast-Track Slot Banner &amp; Alert</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('slot', `Updates top banner and alerts ${b.stuckJoinees.length} pending.`)}</div>
             </div>
-            ${renderActionBadge('slot', 'Run Step 1', 'badge-teams')}
+            ${renderActionBadge('slot', 'Run', 'badge-teams')}
           </button>
 
           <button class="bn-action-card ${historyMap.desk_email ? 'done' : ''}" onclick="executeBottleneckAction('desk_email')">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">Step 2 · Email / Escalate Roster to Desk Owner (${b.stuckJoinees.length} Names)</div>
-              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('desk_email', `Dispatches an updated pending list to <strong>${escapeHtml(b.location)}</strong> requesting priority batch clearance.`)}</div>
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">2. Send List to Desk (${b.stuckJoinees.length})</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('desk_email', `Shares pending names with <strong>${escapeHtml(b.location)}</strong>.`)}</div>
             </div>
-            ${renderActionBadge('desk_email', 'Run Step 2', 'badge-blue')}
+            ${renderActionBadge('desk_email', 'Run', 'badge-blue')}
           </button>
 
           <button class="bn-action-card ${historyMap.doc_nudge ? 'done' : ''}" onclick="executeBottleneckAction('doc_nudge')">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">Step 3 · Push Required Document Reminder to Stuck Joinees</div>
-              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('doc_nudge', `Sends a targeted phone alert listing exact required documents (<em>${escapeHtml(b.docs)}</em>) to prevent turn-aways.`)}</div>
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">3. Remind About Required Docs</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('doc_nudge', `Alerts pending to bring: <em>${escapeHtml(b.docs)}</em>.`)}</div>
             </div>
-            ${renderActionBadge('doc_nudge', 'Run Step 3', 'badge-blue')}
+            ${renderActionBadge('doc_nudge', 'Run', 'badge-blue')}
           </button>
         </div>
 
@@ -3066,7 +3075,7 @@
     function resetBottleneckHistory(stateKey) {
       delete bottleneckActionHistory[stateKey];
       openBottleneckModal();
-      showToast('Bottleneck dispatch log reset');
+      showToast('Reset');
     }
 
     function executeBottleneckAction(actionType) {
@@ -3085,61 +3094,64 @@
       };
 
       const isFollowUp = nextCount > 1;
-      const prefixTag = isFollowUp ? `Follow-Up #${nextCount}` : 'Action #1';
+      const prefixTag = isFollowUp ? `#${nextCount}` : 'Sent';
 
       if (actionType === 'slot') {
+        const bannerPlain = `Fast-Track Slot: ${b.shortName} at ${b.location} today 2:30 PM`;
         activeBroadcastHtml = `<strong>Fast-Track Slot:</strong> ${escapeHtml(b.shortName)} at ${escapeHtml(b.location)} today 2:30 PM`;
         broadcastDismissed = false;
+        localStorage.setItem('tngl_broadcast_text', bannerPlain);
+        postToGoogleSheet({ action: 'setBroadcast', broadcast: bannerPlain });
         b.stuckJoinees.forEach(({ joinee }) => {
           pushJoineeNotification(
             joinee.id,
-            `${isFollowUp ? 'URGENT Follow-Up: ' : ''}Fast-Track Slot · ${b.shortName}`,
-            `HR arranged a priority batch slot at ${b.location} (Ext. ${b.deskExt}). Carry: ${b.docs}.`,
+            `Fast-Track Slot · ${b.shortName}`,
+            `${b.location} (Ext. ${b.deskExt}) today 2:30 PM. Carry: ${b.docs}.`,
             true
           );
           syncJoineeToSheet(joinee, false);
         });
         teamsAlerts.unshift({
           id: 'al_' + Date.now(),
-          type: `Step 1 · ${prefixTag}`,
+          type: `Slot ${prefixTag}`,
           urgent: isFollowUp,
           resolved: false,
-          time: `${nowTime} · HR Action`,
-          title: `${isFollowUp ? 'Re-Sent ' : ''}Fast-Track Slot Broadcast for ${b.shortName}`,
-          body: `Updated live banner on joinee phones & pushed slot alert to ${names} (${b.stuckJoinees.length} pending) for ${b.location}.`
+          time: nowTime,
+          title: `Fast-Track Slot · ${b.shortName}`,
+          body: `Updated banner & alerted ${names} (${b.location}).`
         });
-        showToast(`Step 1 (${prefixTag}): Fast-track slot sent to ${b.stuckJoinees.length} phones`);
+        showToast(`Slot alert sent (${b.stuckJoinees.length})`);
       } else if (actionType === 'desk_email') {
         teamsAlerts.unshift({
           id: 'al_' + Date.now(),
-          type: `Step 2 · ${prefixTag}`,
+          type: `Desk List ${prefixTag}`,
           urgent: isFollowUp,
           resolved: false,
-          time: `${nowTime} · HR Action`,
-          title: `${isFollowUp ? 'Follow-Up Escalation ' : 'Batch Roster '}Emailed to ${b.location} (Ext. ${b.deskExt})`,
-          body: `Sent updated list of ${b.stuckJoinees.length} pending joinees (${names}) to ${b.location} for priority clearance.`
+          time: nowTime,
+          title: `Desk List Sent · ${b.location}`,
+          body: `Shared ${b.stuckJoinees.length} pending with ${b.location} (Ext. ${b.deskExt}): ${names}.`
         });
-        showToast(`Step 2 (${prefixTag}): Updated roster emailed to ${b.location}`);
+        showToast(`List sent to ${b.location}`);
       } else {
         b.stuckJoinees.forEach(({ joinee }) => {
           pushJoineeNotification(
             joinee.id,
-            `${isFollowUp ? 'Reminder #' + nextCount + ': ' : ''}Required Docs · ${b.shortName}`,
-            `Still pending: Report to ${b.location} (${b.timings}) with ${b.docs}.`,
+            `Docs Needed · ${b.shortName}`,
+            `${b.location} (${b.timings}) · Carry: ${b.docs}.`,
             true
           );
           syncJoineeToSheet(joinee, false);
         });
         teamsAlerts.unshift({
           id: 'al_' + Date.now(),
-          type: `Step 3 · ${prefixTag}`,
+          type: `Doc Reminder ${prefixTag}`,
           urgent: isFollowUp,
           resolved: false,
-          time: `${nowTime} · HR Action`,
-          title: `${isFollowUp ? 'Re-Sent ' : ''}Doc Checklist Reminder (${b.stuckJoinees.length} Joinees)`,
-          body: `Pushed required document checklist (${b.docs}) to ${names} for ${b.shortName}.`
+          time: nowTime,
+          title: `Doc Reminder (${b.stuckJoinees.length})`,
+          body: `Reminded ${names} to carry ${b.docs}.`
         });
-        showToast(`Step 3 (${prefixTag}): Document reminder pushed to ${b.stuckJoinees.length} joinees`);
+        showToast(`Doc reminder sent (${b.stuckJoinees.length})`);
       }
 
       renderAll();
@@ -3156,14 +3168,14 @@
       const box = document.getElementById('manageRosterList');
       if (!box) return;
       if (!joinees.length) {
-        box.innerHTML = `<div class="empty-state" style="padding:12px;">No active records in tracker. Add or import below.</div>`;
+        box.innerHTML = `<div class="empty-state" style="padding:12px;">No candidates yet.</div>`;
         return;
       }
       box.innerHTML = joinees.map(j => `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;">
           <div style="min-width:0;">
             <div style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(j.name)} <span style="font-weight:500;color:#64748B;">(${escapeHtml(j.empId)})</span></div>
-            <div style="font-size:10px;color:#64748B;">${j.role === 'intern' ? 'Intern' : 'New Joinee'} · DOJ ${escapeHtml(j.doj)}</div>
+            <div style="font-size:10px;color:#64748B;">${j.role === 'intern' ? 'Intern' : 'New Joinee'} · ${escapeHtml(j.doj)}</div>
           </div>
           <div style="display:flex;gap:4px;flex-shrink:0;">
             <button type="button" class="teams-btn-secondary" style="height:24px;font-size:10px;padding:0 7px;" onclick="closeOverlay('addJoineeOverlay');openEditCandidateModal('${j.id}')">Edit</button>
@@ -3181,7 +3193,7 @@
       document.getElementById('editCandEmail').value = j.email;
       document.getElementById('editCandRole').value = j.role;
       document.getElementById('editCandDoj').value = j.doj;
-      document.getElementById('editCandidateSub').textContent = `${j.empId} · Token ${j.token}`;
+      document.getElementById('editCandidateSub').textContent = `${j.empId} · ${j.token}`;
       openOverlay('editCandidateOverlay');
     }
 
@@ -3197,7 +3209,7 @@
       syncJoineeToSheet(j, false);
       closeOverlay('editCandidateOverlay');
       renderAll();
-      showToast(`Updated record for ${j.name}`);
+      showToast(`Saved ${j.name}`);
     }
 
     function openQrFromEdit() {
@@ -3214,7 +3226,7 @@
 
     function removeCandidateById(id) {
       if (joinees.length <= 1) {
-        showToast('At least one active record must remain in preview');
+        showToast('Keep at least one record');
         return;
       }
       const idx = joinees.findIndex(x => x.id === id);
@@ -3227,7 +3239,7 @@
       }
       renderManageRosterList();
       renderAll();
-      showToast(`Removed ${removed.name} from HR tracker`);
+      showToast(`Removed ${removed.name}`);
     }
 
     function addNewJoineeFromTeams(e) {
@@ -3251,7 +3263,7 @@
         docs: {},
         steps: {},
         notifications: [
-          { id: 'n_' + Date.now(), title: 'Welcome to JSW Energy TNGL', body: 'Complete your Pre-Arrival Documentation before reporting to Gate 1.', time: 'Just now', unread: true, urgent: false }
+          { id: 'n_' + Date.now(), title: 'Welcome to JSW TNGL', body: 'Complete your documents before Gate 1.', time: 'Just now', unread: true, urgent: false }
         ]
       };
       joinees.unshift(newJ);
@@ -3260,19 +3272,19 @@
 
       teamsAlerts.unshift({
         id: 'al_' + Date.now(),
-        type: 'Welcome Kit Sent',
+        type: 'Welcome Sent',
         urgent: false,
         resolved: false,
-        time: 'Just now · Power Automate',
-        title: `Personalized Companion Link Emailed to ${name}`,
-        body: `Generated token ${token} (${empId}) and sent welcome kit + document checklist to ${email}.`
+        time: 'Just now',
+        title: `Link Sent to ${name}`,
+        body: `Token ${token} (${empId}) sent to ${email}.`
       });
 
       closeOverlay('addJoineeOverlay');
       e.target.reset();
       document.getElementById('newJoineeDoj').value = '03 Dec 2026';
       renderAll();
-      showToast(`Added ${name} & loaded their phone portal`);
+      showToast(`Added ${name}`);
     }
 
     function downloadImportTemplateCsv() {
@@ -3302,7 +3314,7 @@
     function importBulkExcel() {
       const raw = document.getElementById('bulkExcelInput').value.trim();
       if (!raw) {
-        showToast('Paste at least one row first');
+        showToast('Paste at least one row');
         return;
       }
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -3330,7 +3342,7 @@
             docs: {},
             steps: {},
             notifications: [
-              { id: 'n_' + Date.now() + '_' + count, title: 'Welcome to JSW Energy TNGL', body: 'Your personalized site companion link is ready.', time: 'Just now', unread: true, urgent: false }
+              { id: 'n_' + Date.now() + '_' + count, title: 'Welcome to JSW TNGL', body: 'Your link is ready.', time: 'Just now', unread: true, urgent: false }
             ]
           };
           joinees.unshift(created);
@@ -3340,40 +3352,40 @@
       });
 
       if (!count) {
-        showToast('Could not parse rows. Use: Name, Email, intern/new_joinee, DOJ');
+        showToast('Format: Name, Email, intern/new_joinee, DOJ');
         return;
       }
 
       teamsAlerts.unshift({
         id: 'al_' + Date.now(),
-        type: 'Batch Import',
+        type: 'Import',
         urgent: false,
         resolved: false,
-        time: 'Just now · Excel Import',
-        title: `Bulk Imported ${count} Joinees & Dispatched Welcome Kits`,
-        body: `Power Automate generated unique companion links and pre-arrival checklists for ${count} new records.`
+        time: 'Just now',
+        title: `Imported ${count}`,
+        body: `Added ${count} candidates and sent links.`
       });
 
       document.getElementById('bulkExcelInput').value = '';
       closeOverlay('addJoineeOverlay');
       renderAll();
-      showToast(`Imported ${count} joinees into HR Teams tracker`);
+      showToast(`Imported ${count}`);
     }
 
     function run8amGateRoster() {
       const names = joinees.map(j => `${j.name} (${j.empId})`).join(', ');
       teamsAlerts.unshift({
         id: 'al_' + Date.now(),
-        type: '8:00 AM Gate Roster',
+        type: '8:00 AM Roster',
         urgent: false,
         resolved: false,
-        time: 'Just now · Security Flow',
-        title: `Main Gate 1 Roster Sent (${joinees.length} Active Records)`,
-        body: `Dispatched arrival & clearance roster to ${SITE_DATA.securityRosterEmail}: ${names}.`
+        time: 'Just now',
+        title: `Gate 1 Roster Sent (${joinees.length})`,
+        body: `Sent to ${SITE_DATA.securityRosterEmail}: ${names}.`
       });
       switchTeamsTab('alerts');
       renderAll();
-      showToast(`8:00 AM Gate Roster sent to ${SITE_DATA.securityRosterEmail}`);
+      showToast(`Roster sent to ${SITE_DATA.securityRosterEmail}`);
     }
 
     function sendSingleNudge(id) {
@@ -3386,14 +3398,14 @@
 
       pushJoineeNotification(
         j.id,
-        `HR Reminder: ${stepTitle}`,
-        `Please complete this step at ${stepLoc}. Carry: ${stepDocs}.`,
+        `Reminder: ${stepTitle}`,
+        `${stepLoc} · Carry: ${stepDocs}.`,
         true
       );
       sendNudgeEmailViaSheet(
         j.email,
         `Action Required: ${stepTitle} — JSW Energy TNGL`,
-        `Dear ${j.name},\n\nThis is a reminder from Site HR to complete your pending onboarding step:\n\nStep: ${stepTitle}\nLocation & Timings: ${stepLoc}\nDocuments to Carry: ${stepDocs}\n\nOpen your personal guide: ${getPersonalQrUrl(j)}\n\nRegards,\nSite HR · JSW Energy TNGL`
+        `Hi ${j.name},\n\nPending step: ${stepTitle}\nWhere & When: ${stepLoc}\nCarry: ${stepDocs}\n\nYour link: ${getPersonalQrUrl(j)}\n\nSite HR · JSW Energy TNGL`
       );
       syncJoineeToSheet(j, false);
 
@@ -3402,18 +3414,18 @@
         type: 'Nudge Sent',
         urgent: false,
         resolved: false,
-        time: 'Just now · HR Triggered',
-        title: `Reminder Sent to ${j.name}`,
-        body: `Emailed ${j.email} & pushed live phone notification regarding pending step: "${stepTitle}".`
+        time: 'Just now',
+        title: `Nudged ${j.name}`,
+        body: `Sent email and alert for "${stepTitle}".`
       });
       renderAll();
-      showToast(`Reminder emailed & pushed to ${j.name}'s phone`);
+      showToast(`Nudged ${j.name}`);
     }
 
     function markAllAlertsResolved() {
       teamsAlerts.forEach(a => { a.resolved = true; });
       renderTeamsContent();
-      showToast('All channel alerts marked cleared');
+      showToast('Cleared all alerts');
     }
 
     function resolveSingleAlert(id) {
@@ -3421,20 +3433,20 @@
       if (!al) return;
       al.resolved = true;
       renderTeamsContent();
-      showToast('Alert marked cleared');
+      showToast('Cleared');
     }
 
     function deleteSingleAlert(id) {
       teamsAlerts = teamsAlerts.filter(a => a.id !== id);
       renderTeamsContent();
-      showToast('Past nudge/alert deleted');
+      showToast('Deleted');
     }
 
     function clearResolvedAlerts() {
       const before = teamsAlerts.length;
       teamsAlerts = teamsAlerts.filter(a => !a.resolved);
       renderTeamsContent();
-      showToast(before === teamsAlerts.length ? 'No cleared alerts to remove' : 'Removed cleared alerts');
+      showToast(before === teamsAlerts.length ? 'Nothing cleared to remove' : 'Removed cleared alerts');
     }
 
     function openReportModal() {
@@ -3450,17 +3462,17 @@
 
       teamsAlerts.unshift({
         id: 'al_' + Date.now(),
-        type: 'Joinee Update',
+        type: 'Update',
         urgent: true,
         resolved: false,
-        time: 'Just now · From Joinee App',
-        title: `Update Reported (${cat}) by ${j.name}`,
-        body: `"${details}" — Submitted via token ${j.token}.`
+        time: 'Just now',
+        title: `${cat} · ${j.name}`,
+        body: `"${details}" (${j.token})`
       });
 
       closeOverlay('reportOverlay');
       renderTeamsContent();
-      showToast('Update sent to HR Microsoft Teams channel');
+      showToast('Sent to HR');
     }
 
     // ==================== PHONE NOTIFICATIONS & REAL SCANNABLE QR ====================
@@ -3472,7 +3484,7 @@
         id: 'n_' + Date.now() + '_' + Math.floor(Math.random() * 999),
         title,
         body,
-        time: 'Just now · Site HR',
+        time: 'Just now · HR',
         unread: true,
         urgent: !!urgent
       });
@@ -3495,11 +3507,11 @@
       dismissPhonePopup();
       const j = getActiveJoinee();
       const list = j.notifications || [];
-      document.getElementById('notifModalSub').textContent = `Inbox for ${j.name} (${j.token})`;
+      document.getElementById('notifModalSub').textContent = `${j.name} · ${j.token}`;
 
       const body = document.getElementById('notifModalBody');
       if (!list.length) {
-        body.innerHTML = `<div class="empty-state">No HR reminders yet. You're all caught up!</div>`;
+        body.innerHTML = `<div class="empty-state">No reminders yet.</div>`;
       } else {
         body.innerHTML = list.map(n => `
           <div class="notif-card ${n.unread ? 'unread' : ''}">
@@ -3511,7 +3523,7 @@
             <div style="font-size:10px;color:#94A3B8;margin-top:5px;">${escapeHtml(n.time)}</div>
           </div>
         `).join('') + `
-          <button class="btn-outline" style="width:100%;margin-top:4px;" onclick="markAllNotifsRead()">Mark All as Read ✓</button>
+          <button class="btn-outline" style="width:100%;margin-top:4px;" onclick="markAllNotifsRead()">Mark all read</button>
         `;
       }
       openOverlay('notifOverlay');
@@ -3523,7 +3535,7 @@
       syncJoineeToSheet(j, false);
       renderMobileApp();
       closeOverlay('notifOverlay');
-      showToast('All reminders marked as read');
+      showToast('Marked as read');
     }
 
     function getPersonalQrUrl(j) {
@@ -3541,14 +3553,14 @@
       const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=0B2239&data=${encodeURIComponent(url)}`;
 
       document.getElementById('qrTokenBadge').textContent = `Token: ${j.token}`;
-      document.getElementById('qrOwnerText').textContent = `Locked to ${j.name} (${j.role === 'intern' ? 'Intern' : 'New Joinee'})`;
+      document.getElementById('qrOwnerText').textContent = `${j.name} · ${j.role === 'intern' ? 'Intern' : 'New Joinee'}`;
       document.getElementById('qrUrlText').textContent = url;
       document.getElementById('qrCodeImg').src = qrApiUrl;
       openOverlay('qrOverlay');
     }
 
     function copyActiveTokenUrl() {
-      copyText(document.getElementById('qrUrlText').textContent, 'Personalized QR link copied');
+      copyText(document.getElementById('qrUrlText').textContent, 'Link copied');
     }
 
     function downloadActiveQr() {
@@ -3560,7 +3572,7 @@
       a.target = '_blank';
       a.download = `TNGL_QR_${j.token}.png`;
       a.click();
-      showToast(`QR code opened for ${j.name}`);
+      showToast(`Opened QR for ${j.name}`);
     }
 
     function simulateQrScan() {
@@ -3571,7 +3583,7 @@
       if (exitBtn) exitBtn.style.display = 'inline-block';
       launchJoineePhone(targetId);
       const j = getActiveJoinee();
-      showToast(`QR Scanned! Locked strictly to ${j.name}'s ${j.role === 'intern' ? 'Intern' : 'New Joinee'} Portal`);
+      showToast(`Opened ${j.name}'s ${j.role === 'intern' ? 'Intern' : 'Joinee'} view`);
     }
 
     function exitSimulatedQrMode() {
@@ -3579,7 +3591,7 @@
       const exitBtn = document.getElementById('exitQrPreviewBtn');
       if (exitBtn) exitBtn.style.display = 'none';
       renderAll();
-      showToast('Returned to full presentation mode');
+      showToast('Exited QR view');
     }
 
     // ==================== OVERLAYS, CLIPBOARD & URL ROUTING ====================
@@ -3594,7 +3606,7 @@
     }
 
     function dialExt(title, ext) {
-      copyText(ext, `${title} · Dial Ext. ${ext}`);
+      copyText(ext, `${title} · Ext. ${ext}`);
     }
 
     function copyText(text, successMsg) {
@@ -3606,7 +3618,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(successMsg || 'Copied to clipboard');
+        showToast(successMsg || 'Copied');
       } catch (e) {
         showToast(text);
       }
@@ -3691,11 +3703,11 @@
       const btn = document.getElementById('sheetSyncBtn');
       if (!btn) return;
       if (googleSheetUrl) {
-        btn.textContent = '● Google Sheet Live';
+        btn.textContent = '● Sheet Live';
         btn.style.background = '#0F766E';
         btn.style.color = '#FFFFFF';
       } else {
-        btn.textContent = 'Connect Google Sheet';
+        btn.textContent = 'Connect Sheet';
         btn.style.background = 'rgba(16,185,129,0.2)';
         btn.style.color = '#6EE7B7';
       }
@@ -3715,7 +3727,7 @@
       updateSheetButtonUi();
       closeOverlay('sheetConnectOverlay');
       postToGoogleSheet({ action: 'syncAll', joinees });
-      showToast('Connected! Syncing all records to your Google Sheet...');
+      showToast('Connected & syncing...');
     }
 
     function disconnectGoogleSheet() {
@@ -3723,7 +3735,7 @@
       localStorage.removeItem('tngl_sheet_url');
       updateSheetButtonUi();
       closeOverlay('sheetConnectOverlay');
-      showToast('Disconnected Google Sheet (running in local mode)');
+      showToast('Disconnected sheet');
     }
 
     function postToGoogleSheet(payload) {
@@ -3773,7 +3785,7 @@
           const parts = rawMsg.split(':');
           const formatted = parts.length > 1
             ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
-            : `<strong>Site Update:</strong> ${escapeHtml(rawMsg)}`;
+            : `<strong>Update:</strong> ${escapeHtml(rawMsg)}`;
           if (formatted !== activeBroadcastHtml) {
             activeBroadcastHtml = formatted;
             broadcastDismissed = false;
@@ -3794,7 +3806,6 @@
             const sheetNotifs = Array.isArray(row.notifications) ? row.notifications : [];
             const mergedNotifs = sheetNotifs.length ? sheetNotifs : prevNotifs;
 
-            // Trigger live slide-down popup on phone when a new HR reminder arrives from Sheet
             if (silent && existing && existing.id === activeJoineeId && mergedNotifs.length > prevNotifs.length) {
               const newest = mergedNotifs[0];
               if (newest && newest.unread) {
@@ -3846,6 +3857,13 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
+      const savedBanner = localStorage.getItem('tngl_broadcast_text');
+      if (savedBanner && savedBanner.trim()) {
+        const parts = savedBanner.trim().split(':');
+        activeBroadcastHtml = parts.length > 1
+          ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
+          : `<strong>Update:</strong> ${escapeHtml(savedBanner.trim())}`;
+      }
       updateSheetButtonUi();
       await loadFromGoogleSheet(false);
       parseUrlTokenOnBoot();
@@ -3854,7 +3872,6 @@
       setBusDir(activeBusDir);
       renderAll();
 
-      // Poll Google Sheet every 2.5 seconds for faster phone -> HR laptop sync
       setInterval(() => {
         if (googleSheetUrl && !document.hidden) {
           loadFromGoogleSheet(true);
@@ -3864,12 +3881,12 @@
 
     window.addEventListener('online', () => {
       updateConnectivityBadge();
-      showToast('Back online — progress synced with HR Teams');
+      showToast('Back online');
     });
 
     window.addEventListener('offline', () => {
       updateConnectivityBadge();
-      showToast('Offline mode — ticks saved safely on device');
+      showToast('Offline · saved locally');
     });
 
     window.addEventListener('resize', () => {
