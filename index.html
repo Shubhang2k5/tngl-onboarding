@@ -129,6 +129,7 @@
     .workspace-wrap.mode-split { padding: 12px; max-width: 1440px; margin: 0 auto; }
     .workspace-wrap.mode-mobile .teams-shell { display: none; }
     .workspace-wrap.mode-teams .app-shell { display: none; }
+    .workspace-wrap.joinee-locked .teams-shell { display: none !important; }
 
     .app-shell {
       width: 100%;
@@ -2029,10 +2030,14 @@
     }
 
     function setViewMode(mode) {
+      if ((isLockedByTokenUrl || isTokenRevoked) && mode !== 'mobile') {
+        mode = 'mobile';
+      }
       if (mode === 'split' && window.innerWidth < 760) mode = 'mobile';
       currentViewMode = mode;
       const wrap = document.getElementById('workspaceWrap');
-      wrap.className = `workspace-wrap mode-${mode}`;
+      wrap.classList.toggle('joinee-locked', !!(isLockedByTokenUrl || isTokenRevoked));
+      wrap.className = `workspace-wrap mode-${mode}${(isLockedByTokenUrl || isTokenRevoked) ? ' joinee-locked' : ''}`;
 
       document.getElementById('modeBtnMobile').classList.toggle('active', mode === 'mobile');
       document.getElementById('modeBtnTeams').classList.toggle('active', mode === 'teams');
@@ -2049,6 +2054,7 @@
     }
 
     function switchTeamsTab(tab) {
+      if (isLockedByTokenUrl || isTokenRevoked) return;
       activeTeamsTab = tab;
       document.getElementById('tTabTracker').classList.toggle('active', tab === 'tracker');
       document.getElementById('tTabAlerts').classList.toggle('active', tab === 'alerts');
@@ -2057,6 +2063,7 @@
     }
 
     function switchRole(role) {
+      if (isLockedByTokenUrl || isTokenRevoked) return;
       const target = joinees.find(x => x.role === role);
       if (target) {
         activeJoineeId = target.id;
@@ -2526,6 +2533,7 @@
     }
 
     function renderTeamsContent() {
+      if (isLockedByTokenUrl || isTokenRevoked) return;
       const area = document.getElementById('teamsContentArea');
       const openAlerts = teamsAlerts.filter(a => !a.resolved).length;
       document.getElementById('trackerCountPill').textContent = joinees.length;
@@ -3490,6 +3498,10 @@
     }
 
     function openReportModal() {
+      if (isTokenRevoked) {
+        renderRevokedPortalState();
+        return;
+      }
       const catSelect = document.getElementById('reportCategory');
       const detailsArea = document.getElementById('reportDetails');
       if (catSelect && !catSelect.value) catSelect.value = 'Shuttle Timing';
@@ -3499,11 +3511,16 @@
 
     function submitReport(e) {
       e.preventDefault();
-      if (isTokenRevoked) {
+      const j = getActiveJoinee();
+      const activeRosterMatch = joinees.find(x => x.id === j.id && x.token === j.token);
+      if (isTokenRevoked || !activeRosterMatch || (isLockedByTokenUrl && lockedUrlToken && activeRosterMatch.token.toLowerCase() !== lockedUrlToken.toLowerCase())) {
+        isTokenRevoked = true;
+        closeOverlay('reportOverlay');
         renderRevokedPortalState();
+        showToast('Link inactive · cannot submit report');
         return;
       }
-      const j = getActiveJoinee();
+
       const cat = document.getElementById('reportCategory').value;
       const details = document.getElementById('reportDetails').value.trim();
       if (!details) return;
@@ -3516,8 +3533,8 @@
         urgent: true,
         resolved: false,
         time: 'Just now',
-        title: `${cat} · ${j.name}`,
-        body: `"${details}" (${j.token})`
+        title: `${cat} · ${activeRosterMatch.name}`,
+        body: `"${details}" (${activeRosterMatch.token})`
       };
 
       teamsAlerts.unshift(alertItem);
@@ -3526,7 +3543,12 @@
         alert: alertItem,
         category: cat,
         details,
-        joinee: { token: j.token, name: j.name, empId: j.empId, role: j.role }
+        joinee: {
+          token: activeRosterMatch.token,
+          name: activeRosterMatch.name,
+          empId: activeRosterMatch.empId,
+          role: activeRosterMatch.role
+        }
       });
 
       closeOverlay('reportOverlay');
@@ -3656,6 +3678,7 @@
       isTokenRevoked = false;
       const exitBtn = document.getElementById('exitQrPreviewBtn');
       if (exitBtn) exitBtn.style.display = 'none';
+      setViewMode('split');
       renderAll();
       showToast('Exited QR view');
     }
@@ -3724,8 +3747,20 @@
       const main = document.querySelector('.main-content');
       const nav = document.querySelector('.bottom-nav');
       const searchStrip = document.querySelector('.search-strip');
+      const roleWrap = document.getElementById('roleSwitcherWrap');
+      const qrBtn = document.getElementById('headerQrBtn');
+      const bellBtn = document.getElementById('notifBellBtn');
+      const wrap = document.getElementById('workspaceWrap');
+
+      if (wrap) {
+        wrap.className = 'workspace-wrap mode-mobile joinee-locked';
+      }
       if (nav) nav.style.display = 'none';
       if (searchStrip) searchStrip.style.display = 'none';
+      if (roleWrap) roleWrap.style.display = 'none';
+      if (qrBtn) qrBtn.style.display = 'none';
+      if (bellBtn) bellBtn.style.display = 'none';
+
       if (main) {
         main.innerHTML = `
           <div class="card card-pad" style="margin-top:24px;text-align:center;padding:22px 16px;">
@@ -3745,7 +3780,9 @@
         return;
       }
       renderMobileApp();
-      renderTeamsContent();
+      if (!isLockedByTokenUrl) {
+        renderTeamsContent();
+      }
     }
 
     function parseUrlTokenOnBoot() {
@@ -3754,11 +3791,6 @@
       const nameParam = params.get('name');
       const roleParam = params.get('role');
       const viewParam = params.get('view');
-
-      if (viewParam === 'teams') {
-        currentViewMode = 'teams';
-        return;
-      }
 
       if (tokenParam || roleParam) {
         isLockedByTokenUrl = true;
@@ -3794,6 +3826,11 @@
           const matchRole = joinees.find(j => j.role === roleParam);
           if (matchRole) activeJoineeId = matchRole.id;
         }
+        return;
+      }
+
+      if (viewParam === 'teams') {
+        currentViewMode = 'teams';
       }
     }
 
@@ -3971,6 +4008,7 @@
                 renderRevokedPortalState();
                 return;
               }
+              isTokenRevoked = false;
               activeJoineeId = tokenMatch.id;
             } else {
               const restored = prevActiveToken && joinees.find(x => x.token.toLowerCase() === prevActiveToken.toLowerCase());
@@ -3992,11 +4030,11 @@
             renderRevokedPortalState();
           } else if (broadcastUpdated || alertsUpdated) {
             if (broadcastUpdated) renderMobileApp();
-            if (alertsUpdated) renderTeamsContent();
+            if (alertsUpdated && !isLockedByTokenUrl) renderTeamsContent();
           }
         } else if (broadcastUpdated || alertsUpdated) {
           if (broadcastUpdated) renderMobileApp();
-          if (alertsUpdated) renderTeamsContent();
+          if (alertsUpdated && !isLockedByTokenUrl) renderTeamsContent();
         }
       } catch (err) {
         // Keep local cache safely if offline
@@ -4041,7 +4079,9 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth < 760 && currentViewMode === 'split') {
+      if (isLockedByTokenUrl || isTokenRevoked) {
+        setViewMode('mobile');
+      } else if (window.innerWidth < 760 && currentViewMode === 'split') {
         setViewMode('mobile');
       }
     });
