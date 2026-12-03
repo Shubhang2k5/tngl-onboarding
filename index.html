@@ -1391,7 +1391,7 @@
           <label class="field-label" for="bulkExcelInput" style="margin-bottom:0;">Batch Import (Name, Email, Role, DOJ)</label>
           <button type="button" class="teams-btn-secondary" style="height:22px;font-size:10px;padding:0 8px;" onclick="downloadImportTemplateCsv()">↓ Download Template</button>
         </div>
-        <textarea id="bulkExcelInput" class="field-textarea" style="min-height:54px;" placeholder="Vikram Rao, vikram.rao@jsw.in, new_joinee, 03 Dec 2026&#10></textarea>
+        <textarea id="bulkExcelInput" class="field-textarea" style="min-height:54px;" placeholder="Vikram Rao, vikram.rao@jsw.in, new_joinee, 03 Dec 2026"></textarea>
         <button type="button" class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="importBulkExcel()">Import Batch</button>
       </div>
     </div>
@@ -1933,6 +1933,8 @@
     let activeQrJoineeId = null;
     let phonePopupTimer = null;
     let localEditLockUntil = 0;
+    let broadcastLockUntil = 0;
+    let lastBroadcastRaw = '';
 
     let teamsAlerts = [
       {
@@ -2025,7 +2027,7 @@
 
     function computeDaysSinceDoj(dojStr, fallbackDays) {
       const d = parseDojDate(dojStr);
-      if (!d) return Number(fallbackDays) || 0;
+      if (!d) return Math.max(0, Number(fallbackDays) || 0);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const diffDays = Math.floor((today - d) / (1000 * 60 * 60 * 24));
@@ -2055,7 +2057,9 @@
         return currentOnboardingDay > dueDay;
       });
 
-      const isOverdue = !isCleared && missedSteps.length > 0;
+      const fallbackOverdue = !isCleared && missedSteps.length === 0 && nextStep && elapsedDays >= 2;
+      const effectiveMissed = missedSteps.length > 0 ? missedSteps : (fallbackOverdue ? [nextStep] : []);
+      const isOverdue = !isCleared && effectiveMissed.length > 0;
 
       let statusLabel = 'On Track';
       let statusBadge = 'badge-blue';
@@ -2075,7 +2079,7 @@
         docDone,
         docTotal,
         nextStep,
-        missedSteps,
+        missedSteps: effectiveMissed,
         isOverdue,
         statusLabel,
         statusBadge,
@@ -2268,7 +2272,7 @@
 
     function toggleDocItem(docId) {
       const j = getActiveJoinee();
-      localEditLockUntil = Date.now() + 6500;
+      localEditLockUntil = Date.now() + 5000;
       j.docs[docId] = !j.docs[docId];
       syncJoineeToSheet(j, false);
       renderAll();
@@ -2329,7 +2333,7 @@
 
     function toggleStepDone(stepId) {
       const j = getActiveJoinee();
-      localEditLockUntil = Date.now() + 6500;
+      localEditLockUntil = Date.now() + 5000;
       const nextVal = !j.steps[stepId];
       j.steps[stepId] = nextVal;
       if (nextVal) expandedSteps[stepId] = false;
@@ -2629,7 +2633,7 @@
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
             <input id="teamsSearchInput" class="field-input" style="width:170px;height:29px;padding:4px 8px;font-size:11px;" type="text" placeholder="Search name, ID, token..." value="${escapeHtml(teamsSearch)}" oninput="onTeamsSearch(this.value)" />
-            <button class="teams-btn-primary" onclick="openManageImportModal()">Edit / Import</button>
+            <button class="teams-btn-primary" onclick="openManageImportModal()">Roster / Import</button>
           </div>
         </div>
 
@@ -2894,26 +2898,35 @@
     }
 
     function publishBroadcastFromTeams() {
-      const val = document.getElementById('masterBroadcastInput').value.trim();
+      const input = document.getElementById('masterBroadcastInput');
+      const val = input ? input.value.trim() : '';
       if (!val) return;
+
+      broadcastLockUntil = Date.now() + 7000;
+      lastBroadcastRaw = val;
+
       const parts = val.split(':');
       activeBroadcastHtml = parts.length > 1
         ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
         : `<strong>Update:</strong> ${escapeHtml(val)}`;
       broadcastDismissed = false;
       localStorage.setItem('tngl_broadcast_text', val);
-      postToGoogleSheet({ action: 'setBroadcast', broadcast: val });
       renderMobileApp();
+      postToGoogleSheet({ action: 'setBroadcast', broadcast: val });
       showToast('Banner published');
     }
 
     function resetBroadcastDefault() {
+      const defaultPlain = SITE_DATA.defaultBroadcast.replace(/<[^>]+>/g, '');
+      broadcastLockUntil = Date.now() + 7000;
+      lastBroadcastRaw = defaultPlain;
+
       activeBroadcastHtml = SITE_DATA.defaultBroadcast;
       broadcastDismissed = false;
       localStorage.removeItem('tngl_broadcast_text');
-      postToGoogleSheet({ action: 'setBroadcast', broadcast: SITE_DATA.defaultBroadcast.replace(/<[^>]+>/g, '') });
       renderMobileApp();
       renderTeamsContent();
+      postToGoogleSheet({ action: 'setBroadcast', broadcast: defaultPlain });
       showToast('Banner reset');
     }
 
@@ -2963,6 +2976,8 @@
         .map(j => ({ j, ev: evaluateJoinee(j) }))
         .filter(x => x.ev.isOverdue && x.ev.missedSteps.length > 0);
       const names = overdueItems.map(x => x.j.name).join(', ');
+
+      localEditLockUntil = Date.now() + 5000;
 
       overdueItems.forEach(({ j, ev }) => {
         const missedSummary = ev.missedSteps.map(ms => ms.title).join(' & ');
@@ -3098,6 +3113,8 @@
 
       if (actionType === 'slot') {
         const bannerPlain = `Fast-Track Slot: ${b.shortName} at ${b.location} today 2:30 PM`;
+        broadcastLockUntil = Date.now() + 7000;
+        lastBroadcastRaw = bannerPlain;
         activeBroadcastHtml = `<strong>Fast-Track Slot:</strong> ${escapeHtml(b.shortName)} at ${escapeHtml(b.location)} today 2:30 PM`;
         broadcastDismissed = false;
         localStorage.setItem('tngl_broadcast_text', bannerPlain);
@@ -3290,8 +3307,7 @@
     function downloadImportTemplateCsv() {
       const rows = [
         ['Name', 'Email', 'Role', 'DOJ'],
-        ['Vikram Rao', 'vikram.rao@jsw.in', 'new_joinee', '03 Dec 2026'],
-        ['Meera Joshi', 'meera.j@college.edu', 'intern', '03 Dec 2026']
+        ['Vikram Rao', 'vikram.rao@jsw.in', 'new_joinee', '03 Dec 2026']
       ];
 
       const csv = rows
@@ -3395,6 +3411,8 @@
       const stepTitle = ev.nextStep ? ev.nextStep.title : 'Site Clearance';
       const stepLoc = ev.nextStep ? `${ev.nextStep.location} (${ev.nextStep.timings})` : 'Site HR Desk';
       const stepDocs = ev.nextStep ? ev.nextStep.docs : 'Required ID & Offer Letter';
+
+      localEditLockUntil = Date.now() + 5000;
 
       pushJoineeNotification(
         j.id,
@@ -3771,26 +3789,34 @@
 
     async function loadFromGoogleSheet(silent) {
       if (!googleSheetUrl || isSyncingFromSheet) return;
-      if (silent && Date.now() < localEditLockUntil) return;
+      const activeEl = document.activeElement;
+      const isEditingInput = activeEl && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName);
+      const hasOpenOverlay = !!document.querySelector('.overlay.open');
+      if (silent && (Date.now() < localEditLockUntil || isEditingInput || hasOpenOverlay)) return;
+
       isSyncingFromSheet = true;
       try {
         const cacheBustUrl = googleSheetUrl + (googleSheetUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
         const res = await fetch(cacheBustUrl);
         const data = await res.json();
-        if (silent && Date.now() < localEditLockUntil) return;
+        if (silent && (Date.now() < localEditLockUntil || isEditingInput || hasOpenOverlay)) return;
 
         let broadcastUpdated = false;
-        if (data && typeof data.broadcast === 'string' && data.broadcast.trim()) {
+        const canApplyRemoteBroadcast = !silent || Date.now() >= broadcastLockUntil;
+        if (canApplyRemoteBroadcast && data && typeof data.broadcast === 'string' && data.broadcast.trim()) {
           const rawMsg = data.broadcast.trim();
-          const parts = rawMsg.split(':');
-          const formatted = parts.length > 1
-            ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
-            : `<strong>Update:</strong> ${escapeHtml(rawMsg)}`;
-          if (formatted !== activeBroadcastHtml) {
-            activeBroadcastHtml = formatted;
-            broadcastDismissed = false;
-            localStorage.setItem('tngl_broadcast_text', rawMsg);
-            broadcastUpdated = true;
+          if (rawMsg !== lastBroadcastRaw) {
+            lastBroadcastRaw = rawMsg;
+            const parts = rawMsg.split(':');
+            const formatted = parts.length > 1
+              ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
+              : `<strong>Update:</strong> ${escapeHtml(rawMsg)}`;
+            if (formatted !== activeBroadcastHtml) {
+              activeBroadcastHtml = formatted;
+              broadcastDismissed = false;
+              localStorage.setItem('tngl_broadcast_text', rawMsg);
+              broadcastUpdated = true;
+            }
           }
         }
 
@@ -3859,10 +3885,12 @@
     document.addEventListener('DOMContentLoaded', async () => {
       const savedBanner = localStorage.getItem('tngl_broadcast_text');
       if (savedBanner && savedBanner.trim()) {
-        const parts = savedBanner.trim().split(':');
+        const cleanSaved = savedBanner.trim();
+        lastBroadcastRaw = cleanSaved;
+        const parts = cleanSaved.split(':');
         activeBroadcastHtml = parts.length > 1
           ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
-          : `<strong>Update:</strong> ${escapeHtml(savedBanner.trim())}`;
+          : `<strong>Update:</strong> ${escapeHtml(cleanSaved)}`;
       }
       updateSheetButtonUi();
       await loadFromGoogleSheet(false);
