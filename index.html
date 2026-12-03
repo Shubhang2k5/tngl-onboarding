@@ -41,7 +41,7 @@
       --shadow-app: 0 14px 36px rgba(11, 34, 57, 0.16);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -895,7 +895,7 @@
         </div>
       </div>
 
-      <!-- Live Slide-Down HR Reminder Popup on Phone -->
+      <!-- Live In-Phone HR Nudge Popup Banner -->
       <div id="phoneNotifPopup" class="phone-notif-popup" onclick="openNotifModal()">
         <div style="width:26px;height:26px;border-radius:8px;background:rgba(200,16,46,0.22);color:#FCA5A5;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
@@ -1367,7 +1367,7 @@
           </div>
           <div class="field-group" style="margin-bottom:6px;">
             <label class="field-label" for="newJoineeEmail">Email</label>
-            <input id="newJoineeEmail" class="field-input" type="email" placeholder="ananya@gmail.com" required />
+            <input id="newJoineeEmail" class="field-input" type="email" placeholder="ananya@jsw.in" required />
           </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -1380,7 +1380,7 @@
           </div>
           <div class="field-group">
             <label class="field-label" for="newJoineeDoj">DOJ</label>
-            <input id="newJoineeDoj" class="field-input" type="text" value="03 Dec 2026" required />
+            <input id="newJoineeDoj" class="field-input" type="text" value="03 Dec 2026" placeholder="DD MMM YYYY" required />
           </div>
         </div>
         <button type="submit" class="teams-btn-primary" style="width:100%;justify-content:center;">Add &amp; Send Link</button>
@@ -1391,7 +1391,7 @@
           <label class="field-label" for="bulkExcelInput" style="margin-bottom:0;">Batch Import (Name, Email, Role, DOJ)</label>
           <button type="button" class="teams-btn-secondary" style="height:22px;font-size:10px;padding:0 8px;" onclick="downloadImportTemplateCsv()">↓ Download Template</button>
         </div>
-        <textarea id="bulkExcelInput" class="field-textarea" style="min-height:54px;" placeholder="Vikram Rao, vikram.rao@jsw.in, new_joinee, 03 Dec 2026"></textarea>
+        <textarea id="bulkExcelInput" class="field-textarea" style="min-height:58px;" placeholder="Vikram Rao, vikram.rao@jsw.in, new_joinee, 03 Dec 2026&#10;Neha Joshi, neha.joshi@college.edu, intern, 03 Dec 2026"></textarea>
         <button type="button" class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="importBulkExcel()">Import Batch</button>
       </div>
     </div>
@@ -1543,13 +1543,13 @@
       preArrivalDocs: {
         new_joinee: [
           { id: 'nj_d1', label: 'Signed Offer Letter + Joining Report copy' },
-          { id: 'nj_d2', label: 'Original Aadhaar Card + PAN Card' },
+          { id: 'nj_d2', label: 'Original ID proof + PAN Card' },
           { id: 'nj_d3', label: 'Blood group proof & medical fitness records' },
           { id: 'nj_d4', label: '4 passport photos + education/experience copies' }
         ],
         intern: [
           { id: 'in_d1', label: 'Signed college internship NOC / bonafide letter' },
-          { id: 'in_d2', label: 'Original College ID Card + Aadhaar Card' },
+          { id: 'in_d2', label: 'Original College ID Card + Govt ID proof' },
           { id: 'in_d3', label: 'Blood group proof & emergency contact' },
           { id: 'in_d4', label: '2 passport photos + HR onboarding slip' }
         ]
@@ -1566,7 +1566,7 @@
             tagStyle: 'badge-blue',
             location: 'Main Gate 1 Security Desk',
             timings: '8:00 AM – 6:00 PM',
-            docs: 'Offer Letter + Aadhaar Card',
+            docs: 'Offer Letter + Govt ID',
             deskExt: '2101',
             helpdeskCat: 'safety'
           },
@@ -1633,7 +1633,7 @@
             tagStyle: 'badge-blue',
             location: 'Main Gate 1 → HR Admin Room 104',
             timings: '9:00 AM – 4:00 PM',
-            docs: 'College NOC + College ID + Aadhaar',
+            docs: 'College NOC + College ID + Govt ID',
             deskExt: '2104',
             helpdeskCat: 'hr'
           },
@@ -2011,6 +2011,22 @@
         d.setHours(0, 0, 0, 0);
         return d;
       }
+      // Handle DD MMM YYYY explicitly so browsers parse consistently across locales
+      const months = {
+        jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+        jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
+      };
+      const m = s.match(/^(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})$/);
+      if (m) {
+        const day = parseInt(m[1], 10);
+        const mon = months[m[2].slice(0, 3).toLowerCase()];
+        const yr = parseInt(m[3], 10);
+        if (mon !== undefined) {
+          const dt = new Date(yr, mon, day);
+          dt.setHours(0, 0, 0, 0);
+          return dt;
+        }
+      }
       const parsed = new Date(s);
       if (!isNaN(parsed.getTime())) {
         parsed.setHours(0, 0, 0, 0);
@@ -2031,6 +2047,10 @@
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const diffDays = Math.floor((today - d) / (1000 * 60 * 60 * 24));
+      // If DOJ is in the future (e.g., demo date vs current date), preserve reasonable elapsed days if provided
+      if (diffDays < 0 && typeof fallbackDays === 'number' && fallbackDays > 0) {
+        return fallbackDays;
+      }
       return Math.max(0, diffDays);
     }
 
@@ -2360,6 +2380,7 @@
 
     function jumpToHelpdesk(cat) {
       setHelpdeskFilter(cat || 'all');
+      switchSupportSubTab('desks');
       switchTab('helpdesk');
     }
 
@@ -2655,9 +2676,7 @@
         </div>
       `;
 
-      if (typeof renderTeamsTrackerRows === 'function') {
-        renderTeamsTrackerRows();
-      }
+      renderTeamsTrackerRows();
     }
 
     function renderTeamsAlerts(area) {
@@ -2944,24 +2963,31 @@
         `;
       } else {
         body.innerHTML = `
-          <div style="font-size:11px;color:#475569;margin-bottom:8px;"><strong>${overdueItems.length} overdue</strong> with missed steps. Sends an email and phone alert for each:</div>
-          ${overdueItems.map(({ j, ev }) => `
-            <div class="nudge-preview-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(j.name)} (${escapeHtml(j.empId)})</strong>
-                <span class="badge badge-crimson">Day ${ev.currentOnboardingDay} · ${ev.missedSteps.length} Due</span>
+          <div style="font-size:11px;color:#475569;margin-bottom:8px;">
+            <strong>${overdueItems.length} overdue</strong> · Sends phone alert &amp; email
+          </div>
+          ${overdueItems.map(({ j, ev }) => {
+            const visibleSteps = ev.missedSteps.slice(0, 2);
+            const extraCount = ev.missedSteps.length - visibleSteps.length;
+            return `
+              <div class="nudge-preview-box" style="padding:8px 10px;margin-bottom:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(j.name)} <span style="font-weight:500;color:#64748B;">(${escapeHtml(j.empId)})</span></strong>
+                  <span class="badge badge-crimson">${ev.missedSteps.length} Due</span>
+                </div>
+                <div style="font-size:10px;color:#64748B;margin-top:2px;">To: ${escapeHtml(j.email || 'Not provided')}</div>
+                <div class="nudge-email-snippet" style="margin-top:5px;padding:6px 8px;">
+                  ${visibleSteps.map(ms => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 0;">
+                      <span style="font-weight:600;color:#0F172A;">${escapeHtml(ms.title)}</span>
+                      <span style="font-size:10px;color:#64748B;white-space:nowrap;">${escapeHtml(ms.timings.split(' ')[0] || '')} · Ext. ${ms.deskExt}</span>
+                    </div>
+                  `).join('')}
+                  ${extraCount > 0 ? `<div style="font-size:10px;color:#64748B;margin-top:3px;">+${extraCount} more step(s) included in email</div>` : ''}
+                </div>
               </div>
-              <div class="nudge-email-snippet">
-                <div><strong>To:</strong> ${escapeHtml(j.email)}</div>
-                ${ev.missedSteps.map(ms => `
-                  <div style="margin-top:4px;padding-top:4px;border-top:1px dashed #E2E8F0;">
-                    <div><strong>${escapeHtml(ms.title)}</strong> → ${escapeHtml(ms.location)} (${escapeHtml(ms.timings)})</div>
-                    <div><strong>Carry:</strong> ${escapeHtml(ms.docs)} · Ext. ${ms.deskExt}</div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
           <div class="btn-row" style="margin-top:10px;">
             <button class="btn-outline" onclick="closeOverlay('nudgeAuditOverlay')">Cancel</button>
             <button class="teams-btn-primary" style="justify-content:center;" onclick="dispatch6pmNudges(${overdueItems.length})">Send ${overdueItems.length} Nudges</button>
@@ -2970,14 +2996,23 @@
       }
       openOverlay('nudgeAuditOverlay');
     }
-
-    function dispatch6pmNudges(count) {
+    
+    function dispatch6pmNudges(expectedCount) {
       const overdueItems = joinees
         .map(j => ({ j, ev: evaluateJoinee(j) }))
         .filter(x => x.ev.isOverdue && x.ev.missedSteps.length > 0);
-      const names = overdueItems.map(x => x.j.name).join(', ');
 
-      localEditLockUntil = Date.now() + 5000;
+      if (!overdueItems.length) {
+        closeOverlay('nudgeAuditOverlay');
+        showToast('No overdue candidates to nudge');
+        return;
+      }
+
+      const count = overdueItems.length;
+      const names = overdueItems.map(x => x.j.name).join(', ');
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      localEditLockUntil = Date.now() + 8000;
 
       overdueItems.forEach(({ j, ev }) => {
         const missedSummary = ev.missedSteps.map(ms => ms.title).join(' & ');
@@ -3011,11 +3046,13 @@
         type: '6:00 PM Nudge',
         urgent: true,
         resolved: false,
-        time: 'Just now',
+        time: nowTime,
         title: `Nudges Sent to ${count}`,
         body: `Sent reminders and emails to ${names}.`
       });
+
       closeOverlay('nudgeAuditOverlay');
+      switchTeamsTab('alerts');
       renderAll();
       showToast(`Sent ${count} nudges`);
     }
@@ -3110,6 +3147,7 @@
 
       const isFollowUp = nextCount > 1;
       const prefixTag = isFollowUp ? `#${nextCount}` : 'Sent';
+      localEditLockUntil = Date.now() + 8000;
 
       if (actionType === 'slot') {
         const bannerPlain = `Fast-Track Slot: ${b.shortName} at ${b.location} today 2:30 PM`;
@@ -3219,10 +3257,12 @@
       const id = document.getElementById('editCandId').value;
       const j = joinees.find(x => x.id === id);
       if (!j) return;
+      localEditLockUntil = Date.now() + 8000;
       j.name = document.getElementById('editCandName').value.trim();
       j.email = document.getElementById('editCandEmail').value.trim();
       j.role = document.getElementById('editCandRole').value;
-      j.doj = document.getElementById('editCandDoj').value.trim();
+      j.doj = formatCleanDoj(document.getElementById('editCandDoj').value.trim());
+      j.daysSinceDoj = computeDaysSinceDoj(j.doj, j.daysSinceDoj);
       syncJoineeToSheet(j, false);
       closeOverlay('editCandidateOverlay');
       renderAll();
@@ -3248,6 +3288,7 @@
       }
       const idx = joinees.findIndex(x => x.id === id);
       if (idx === -1) return;
+      localEditLockUntil = Date.now() + 8000;
       const removed = joinees[idx];
       joinees.splice(idx, 1);
       deleteJoineeFromSheet(removed.token);
@@ -3264,9 +3305,11 @@
       const name = document.getElementById('newJoineeName').value.trim();
       const email = document.getElementById('newJoineeEmail').value.trim();
       const role = document.getElementById('newJoineeRole').value;
-      const doj = document.getElementById('newJoineeDoj').value.trim();
+      const doj = formatCleanDoj(document.getElementById('newJoineeDoj').value.trim());
       const token = generateToken();
       const empId = (role === 'intern' ? 'INT-' : 'GET-') + Math.floor(4200 + Math.random() * 700);
+
+      localEditLockUntil = Date.now() + 8000;
 
       const newJ = {
         id: 'j_' + Date.now(),
@@ -3276,7 +3319,7 @@
         email,
         role,
         doj,
-        daysSinceDoj: 0,
+        daysSinceDoj: computeDaysSinceDoj(doj, 0),
         docs: {},
         steps: {},
         notifications: [
@@ -3307,7 +3350,8 @@
     function downloadImportTemplateCsv() {
       const rows = [
         ['Name', 'Email', 'Role', 'DOJ'],
-        ['Vikram Rao', 'vikram.rao@jsw.in', 'new_joinee', '03 Dec 2026']
+        ['Vikram Rao', 'vikram.rao@jsw.in', 'new_joinee', '03 Dec 2026'],
+        ['Neha Joshi', 'neha.joshi@college.edu', 'intern', '03 Dec 2026']
       ];
 
       const csv = rows
@@ -3328,7 +3372,8 @@
     }
 
     function importBulkExcel() {
-      const raw = document.getElementById('bulkExcelInput').value.trim();
+      const textarea = document.getElementById('bulkExcelInput');
+      const raw = textarea ? textarea.value.trim() : '';
       if (!raw) {
         showToast('Paste at least one row');
         return;
@@ -3336,35 +3381,39 @@
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let count = 0;
 
-      lines.forEach(line => {
-        const parts = line.split(/[,\t]/).map(p => p.trim());
-        if (parts.length >= 2 && parts[0]) {
-          const name = parts[0];
-          const email = parts[1] || 'joinee@jsw.in';
-          const roleRaw = (parts[2] || '').toLowerCase();
-          const role = roleRaw.includes('intern') ? 'intern' : 'new_joinee';
-          const doj = parts[3] || '03 Dec 2026';
-          const token = generateToken();
-          const empId = (role === 'intern' ? 'INT-' : 'GET-') + Math.floor(4200 + Math.random() * 700);
-          const created = {
-            id: 'j_' + Date.now() + '_' + count,
-            token,
-            name,
-            empId,
-            email,
-            role,
-            doj,
-            daysSinceDoj: 0,
-            docs: {},
-            steps: {},
-            notifications: [
-              { id: 'n_' + Date.now() + '_' + count, title: 'Welcome to JSW TNGL', body: 'Your link is ready.', time: 'Just now', unread: true, urgent: false }
-            ]
-          };
-          joinees.unshift(created);
-          syncJoineeToSheet(created, true);
-          count++;
-        }
+      localEditLockUntil = Date.now() + 8000;
+
+      lines.forEach((line, i) => {
+        const parts = line.split(/[,\t]/).map(p => p.trim().replace(/^"|"$/g, ''));
+        if (parts.length < 2 || !parts[0]) return;
+        // Skip header row if user pasted column headers
+        if (i === 0 && parts[0].toLowerCase() === 'name' && parts[1].toLowerCase().includes('email')) return;
+
+        const name = parts[0];
+        const email = parts[1] || 'joinee@jsw.in';
+        const roleRaw = (parts[2] || '').toLowerCase();
+        const role = roleRaw.includes('intern') ? 'intern' : 'new_joinee';
+        const doj = formatCleanDoj(parts[3] || '03 Dec 2026');
+        const token = generateToken();
+        const empId = (role === 'intern' ? 'INT-' : 'GET-') + Math.floor(4200 + Math.random() * 700);
+        const created = {
+          id: 'j_' + Date.now() + '_' + count,
+          token,
+          name,
+          empId,
+          email,
+          role,
+          doj,
+          daysSinceDoj: computeDaysSinceDoj(doj, 0),
+          docs: {},
+          steps: {},
+          notifications: [
+            { id: 'n_' + Date.now() + '_' + count, title: 'Welcome to JSW TNGL', body: 'Your link is ready.', time: 'Just now', unread: true, urgent: false }
+          ]
+        };
+        joinees.unshift(created);
+        syncJoineeToSheet(created, true);
+        count++;
       });
 
       if (!count) {
@@ -3382,7 +3431,7 @@
         body: `Added ${count} candidates and sent links.`
       });
 
-      document.getElementById('bulkExcelInput').value = '';
+      textarea.value = '';
       closeOverlay('addJoineeOverlay');
       renderAll();
       showToast(`Imported ${count}`);
@@ -3412,7 +3461,7 @@
       const stepLoc = ev.nextStep ? `${ev.nextStep.location} (${ev.nextStep.timings})` : 'Site HR Desk';
       const stepDocs = ev.nextStep ? ev.nextStep.docs : 'Required ID & Offer Letter';
 
-      localEditLockUntil = Date.now() + 5000;
+      localEditLockUntil = Date.now() + 8000;
 
       pushJoineeNotification(
         j.id,
@@ -3549,6 +3598,7 @@
 
     function markAllNotifsRead() {
       const j = getActiveJoinee();
+      localEditLockUntil = Date.now() + 8000;
       (j.notifications || []).forEach(n => { n.unread = false; });
       syncJoineeToSheet(j, false);
       renderMobileApp();
@@ -3628,6 +3678,14 @@
     }
 
     function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Copied')).catch(() => fallbackCopy(text, successMsg));
+        return;
+      }
+      fallbackCopy(text, successMsg);
+    }
+
+    function fallbackCopy(text, successMsg) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -3844,15 +3902,17 @@
               }
             }
 
+            const cleanDoj = row.doj ? formatCleanDoj(row.doj) : (existing ? existing.doj : '03 Dec 2026');
+
             return {
               id: existing ? existing.id : ('j_gs_' + idx + '_' + row.token),
               token: row.token,
               name: row.name,
-              empId: row.empId || 'TNGL',
-              email: row.email || '',
+              empId: row.empId || (existing ? existing.empId : 'TNGL'),
+              email: row.email || (existing ? existing.email : ''),
               role: row.role === 'intern' ? 'intern' : 'new_joinee',
-              doj: formatCleanDoj(row.doj),
-              daysSinceDoj: computeDaysSinceDoj(row.doj, row.daysSinceDoj),
+              doj: cleanDoj,
+              daysSinceDoj: computeDaysSinceDoj(cleanDoj, existing ? existing.daysSinceDoj : row.daysSinceDoj),
               docs: row.docs || {},
               steps: row.steps || {},
               notifications: mergedNotifs
