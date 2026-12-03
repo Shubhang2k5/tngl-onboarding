@@ -496,6 +496,7 @@
       transition: all 0.15s ease;
     }
     .check-circle.checked { background-color: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+    .check-circle.locked { opacity: 0.48; cursor: not-allowed; }
 
     .step-main { flex: 1; min-width: 0; text-align: left; }
     .step-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -515,8 +516,9 @@
     .step-drawer.open { display: block; }
     .detail-line { margin-bottom: 4px; line-height: 1.4; }
     .detail-line strong { color: var(--text-primary); font-weight: 600; }
-    .drawer-footer { margin-top: 7px; padding-top: 6px; border-top: 1px dashed #E2E8F0; display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; }
+    .drawer-footer { margin-top: 7px; padding-top: 6px; border-top: 1px dashed #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 10.5px; }
     .help-link { color: var(--blue); font-weight: 600; }
+    .issue-link { color: var(--crimson); font-weight: 600; }
 
     /* Section Headings & Buttons */
     .section-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); margin: 0; }
@@ -1330,6 +1332,7 @@
             <option value="Shuttle Timing">Shuttle Timing / Route</option>
             <option value="Desk / Room Number">Desk / Room Number</option>
             <option value="Document / Clearance Rule">Document / Clearance Rule</option>
+            <option value="Missed Prior Step">Missed Prior Step Issue</option>
             <option value="Township Facility">Township Facility</option>
           </select>
         </div>
@@ -2011,7 +2014,6 @@
         d.setHours(0, 0, 0, 0);
         return d;
       }
-      // Handle DD MMM YYYY explicitly so browsers parse consistently across locales
       const months = {
         jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
         jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
@@ -2046,12 +2048,17 @@
       if (!d) return Math.max(0, Number(fallbackDays) || 0);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const diffDays = Math.floor((today - d) / (1000 * 60 * 60 * 24));
-      // If DOJ is in the future (e.g., demo date vs current date), preserve reasonable elapsed days if provided
-      if (diffDays < 0 && typeof fallbackDays === 'number' && fallbackDays > 0) {
-        return fallbackDays;
+      const diffMs = today.getTime() - d.getTime();
+      if (diffMs < 0) {
+        return 0;
       }
+      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
       return Math.max(0, diffDays);
+    }
+
+    function getStepDueDay(step) {
+      const match = (step && step.tag ? step.tag : '').match(/Day\s*(\d+)/i);
+      return match ? parseInt(match[1], 10) : 1;
     }
 
     function evaluateJoinee(j) {
@@ -2068,18 +2075,15 @@
 
       const nextStep = steps.find(s => !j.steps[s.id]) || null;
       const elapsedDays = computeDaysSinceDoj(j.doj, j.daysSinceDoj);
-      const currentOnboardingDay = elapsedDays + 1;
+      const currentOnboardingDay = Math.max(1, elapsedDays + 1);
 
       const missedSteps = steps.filter(s => {
         if (j.steps[s.id]) return false;
-        const match = (s.tag || '').match(/Day\s*(\d+)/i);
-        const dueDay = match ? parseInt(match[1], 10) : 1;
+        const dueDay = getStepDueDay(s);
         return currentOnboardingDay > dueDay;
       });
 
-      const fallbackOverdue = !isCleared && missedSteps.length === 0 && nextStep && elapsedDays >= 2;
-      const effectiveMissed = missedSteps.length > 0 ? missedSteps : (fallbackOverdue ? [nextStep] : []);
-      const isOverdue = !isCleared && effectiveMissed.length > 0;
+      const isOverdue = !isCleared && missedSteps.length > 0;
 
       let statusLabel = 'On Track';
       let statusBadge = 'badge-blue';
@@ -2099,13 +2103,37 @@
         docDone,
         docTotal,
         nextStep,
-        missedSteps: effectiveMissed,
+        missedSteps,
         isOverdue,
         statusLabel,
         statusBadge,
         elapsedDays,
         currentOnboardingDay
       };
+    }
+
+    function getStepLockState(j, step) {
+      const ev = evaluateJoinee(j);
+      const dueDay = getStepDueDay(step);
+      const isDone = !!j.steps[step.id];
+
+      if (dueDay > ev.currentOnboardingDay) {
+        return {
+          locked: true,
+          reason: `Unlocks on Day ${dueDay} (currently Day ${ev.currentOnboardingDay})`,
+          toastMsg: `${step.title} unlocks on Day ${dueDay}`
+        };
+      }
+
+      if (isDone && dueDay < ev.currentOnboardingDay) {
+        return {
+          locked: true,
+          reason: 'Completed on a previous day and locked',
+          toastMsg: `Completed Day ${dueDay} step is locked`
+        };
+      }
+
+      return { locked: false, reason: '', toastMsg: '' };
     }
 
     function computeTopBottleneck() {
@@ -2206,7 +2234,7 @@
 
       document.getElementById('tokenAvatar').textContent = getInitials(j.name);
       document.getElementById('tokenProfileName').textContent = `${j.name} · ${j.empId}`;
-      document.getElementById('tokenProfileMeta').textContent = `${roleLabel} · Joined ${j.doj}`;
+      document.getElementById('tokenProfileMeta').textContent = `${roleLabel} · Joined ${j.doj} (Day ${ev.currentOnboardingDay})`;
       updateConnectivityBadge();
 
       const roleWrap = document.getElementById('roleSwitcherWrap');
@@ -2231,14 +2259,17 @@
       banner.classList.toggle('hidden', broadcastDismissed);
 
       document.getElementById('heroTitle').textContent = `${roleLabel} Checklist`;
-      document.getElementById('heroSubtitle').textContent = 'Live HR sync';
+      document.getElementById('heroSubtitle').textContent = `Day ${ev.currentOnboardingDay} · Live HR sync`;
       document.getElementById('heroCount').textContent = `${ev.doneCount}/${ev.totalCount} done`;
       document.getElementById('heroProgressBar').style.width = `${ev.pct}%`;
 
       const nextTitle = document.getElementById('nextUpTitle');
       const nextBtn = document.getElementById('nextUpJumpBtn');
       if (ev.nextStep) {
-        nextTitle.textContent = ev.nextStep.title;
+        const nextDueDay = getStepDueDay(ev.nextStep);
+        nextTitle.textContent = nextDueDay > ev.currentOnboardingDay
+          ? `${ev.nextStep.title} (Unlocks Day ${nextDueDay})`
+          : ev.nextStep.title;
         nextBtn.textContent = 'Open →';
         nextBtn.onclick = jumpToNextStep;
       } else {
@@ -2292,7 +2323,7 @@
 
     function toggleDocItem(docId) {
       const j = getActiveJoinee();
-      localEditLockUntil = Date.now() + 5000;
+      localEditLockUntil = Date.now() + 8000;
       j.docs[docId] = !j.docs[docId];
       syncJoineeToSheet(j, false);
       renderAll();
@@ -2300,6 +2331,7 @@
 
     function renderChecklist() {
       const j = getActiveJoinee();
+      const ev = evaluateJoinee(j);
       const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
       const q = searchQuery.trim().toLowerCase();
 
@@ -2317,20 +2349,37 @@
       container.innerHTML = filtered.map(step => {
         const isDone = !!j.steps[step.id];
         const isOpen = !!expandedSteps[step.id];
+        const dueDay = getStepDueDay(step);
+        const lock = getStepLockState(j, step);
+        const isMissedPastStep = !isDone && dueDay < ev.currentOnboardingDay;
+
+        let statusPill = `<span class="badge ${step.tagStyle}">${step.tag}</span>`;
+        if (isMissedPastStep) {
+          statusPill = `<span class="badge badge-crimson">Missed · ${step.tag}</span>`;
+        } else if (dueDay > ev.currentOnboardingDay) {
+          statusPill = `<span class="badge badge-amber">Day ${dueDay}</span>`;
+        } else if (isDone && dueDay < ev.currentOnboardingDay) {
+          statusPill = `<span class="badge badge-emerald">Locked</span>`;
+        }
 
         return `
           <div id="step-card-${step.id}" class="card">
             <div class="step-row-top">
-              <button class="check-circle ${isDone ? 'checked' : ''}" onclick="toggleStepDone('${step.id}')" aria-label="Mark ${step.title} complete">
+              <button
+                class="check-circle ${isDone ? 'checked' : ''} ${lock.locked ? 'locked' : ''}"
+                ${lock.locked ? 'aria-disabled="true"' : ''}
+                title="${escapeHtml(lock.reason || step.title)}"
+                onclick="toggleStepDone('${step.id}')"
+                aria-label="Mark ${step.title} complete">
                 ${isDone ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
               </button>
               <button class="step-main" onclick="toggleStepDrawer('${step.id}')">
                 <div class="step-title-row">
                   <span class="step-title ${isDone ? 'completed' : ''}">${step.title}</span>
-                  <span class="badge ${step.tagStyle}">${step.tag}</span>
+                  ${statusPill}
                 </div>
                 <div class="step-meta-row">
-                  <span class="step-sub">${step.subtitle}</span>
+                  <span class="step-sub">${step.subtitle}${lock.locked ? ` · ${lock.reason}` : ''}</span>
                 </div>
               </button>
               <button class="chevron ${isOpen ? 'rotated' : ''}" onclick="toggleStepDrawer('${step.id}')" aria-label="Expand step details">
@@ -2343,7 +2392,10 @@
               <div class="detail-line"><strong>Carry:</strong> ${step.docs}</div>
               <div class="drawer-footer">
                 <span style="color:#64748B;">Ext. ${step.deskExt}</span>
-                <button class="help-link" onclick="jumpToHelpdesk('${step.helpdeskCat}')">Get help →</button>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  ${isMissedPastStep ? `<button class="issue-link" onclick="openMissedStepIssue('${step.id}')">Raise issue →</button>` : ''}
+                  <button class="help-link" onclick="jumpToHelpdesk('${step.helpdeskCat}')">Get help →</button>
+                </div>
               </div>
             </div>
           </div>
@@ -2353,13 +2405,36 @@
 
     function toggleStepDone(stepId) {
       const j = getActiveJoinee();
-      localEditLockUntil = Date.now() + 5000;
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const step = steps.find(s => s.id === stepId);
+      if (!step) return;
+
+      const lock = getStepLockState(j, step);
+      if (lock.locked) {
+        showToast(lock.toastMsg);
+        return;
+      }
+
+      localEditLockUntil = Date.now() + 8000;
       const nextVal = !j.steps[stepId];
       j.steps[stepId] = nextVal;
       if (nextVal) expandedSteps[stepId] = false;
       syncJoineeToSheet(j, false);
       renderAll();
       showToast(nextVal ? `Synced (${j.name})` : `Marked pending (${j.name})`);
+    }
+
+    function openMissedStepIssue(stepId) {
+      const j = getActiveJoinee();
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const step = steps.find(s => s.id === stepId);
+      const catSelect = document.getElementById('reportCategory');
+      const detailsArea = document.getElementById('reportDetails');
+      if (catSelect) catSelect.value = 'Missed Prior Step';
+      if (detailsArea && step) {
+        detailsArea.value = `Missed ${step.title} (${step.location}) — need assistance / rescheduling.`;
+      }
+      openOverlay('reportOverlay');
     }
 
     function toggleStepDrawer(stepId) {
@@ -2973,7 +3048,7 @@
               <div class="nudge-preview-box" style="padding:8px 10px;margin-bottom:6px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                   <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(j.name)} <span style="font-weight:500;color:#64748B;">(${escapeHtml(j.empId)})</span></strong>
-                  <span class="badge badge-crimson">${ev.missedSteps.length} Due</span>
+                  <span class="badge badge-crimson">Day ${ev.currentOnboardingDay} · ${ev.missedSteps.length} Due</span>
                 </div>
                 <div style="font-size:10px;color:#64748B;margin-top:2px;">To: ${escapeHtml(j.email || 'Not provided')}</div>
                 <div class="nudge-email-snippet" style="margin-top:5px;padding:6px 8px;">
@@ -3050,6 +3125,7 @@
         title: `Nudges Sent to ${count}`,
         body: `Sent reminders and emails to ${names}.`
       });
+      syncAlertsToSheet();
 
       closeOverlay('nudgeAuditOverlay');
       switchTeamsTab('alerts');
@@ -3209,6 +3285,7 @@
         showToast(`Doc reminder sent (${b.stuckJoinees.length})`);
       }
 
+      syncAlertsToSheet();
       renderAll();
       openBottleneckModal();
     }
@@ -3339,6 +3416,7 @@
         title: `Link Sent to ${name}`,
         body: `Token ${token} (${empId}) sent to ${email}.`
       });
+      syncAlertsToSheet();
 
       closeOverlay('addJoineeOverlay');
       e.target.reset();
@@ -3386,7 +3464,6 @@
       lines.forEach((line, i) => {
         const parts = line.split(/[,\t]/).map(p => p.trim().replace(/^"|"$/g, ''));
         if (parts.length < 2 || !parts[0]) return;
-        // Skip header row if user pasted column headers
         if (i === 0 && parts[0].toLowerCase() === 'name' && parts[1].toLowerCase().includes('email')) return;
 
         const name = parts[0];
@@ -3430,6 +3507,7 @@
         title: `Imported ${count}`,
         body: `Added ${count} candidates and sent links.`
       });
+      syncAlertsToSheet();
 
       textarea.value = '';
       closeOverlay('addJoineeOverlay');
@@ -3448,6 +3526,7 @@
         title: `Gate 1 Roster Sent (${joinees.length})`,
         body: `Sent to ${SITE_DATA.securityRosterEmail}: ${names}.`
       });
+      syncAlertsToSheet();
       switchTeamsTab('alerts');
       renderAll();
       showToast(`Roster sent to ${SITE_DATA.securityRosterEmail}`);
@@ -3485,12 +3564,19 @@
         title: `Nudged ${j.name}`,
         body: `Sent email and alert for "${stepTitle}".`
       });
+      syncAlertsToSheet();
       renderAll();
       showToast(`Nudged ${j.name}`);
     }
 
+    function syncAlertsToSheet() {
+      localEditLockUntil = Date.now() + 8000;
+      postToGoogleSheet({ action: 'syncAlerts', alerts: teamsAlerts });
+    }
+
     function markAllAlertsResolved() {
       teamsAlerts.forEach(a => { a.resolved = true; });
+      syncAlertsToSheet();
       renderTeamsContent();
       showToast('Cleared all alerts');
     }
@@ -3499,12 +3585,14 @@
       const al = teamsAlerts.find(a => a.id === id);
       if (!al) return;
       al.resolved = true;
+      syncAlertsToSheet();
       renderTeamsContent();
       showToast('Cleared');
     }
 
     function deleteSingleAlert(id) {
       teamsAlerts = teamsAlerts.filter(a => a.id !== id);
+      syncAlertsToSheet();
       renderTeamsContent();
       showToast('Deleted');
     }
@@ -3512,12 +3600,20 @@
     function clearResolvedAlerts() {
       const before = teamsAlerts.length;
       teamsAlerts = teamsAlerts.filter(a => !a.resolved);
+      if (before === teamsAlerts.length) {
+        showToast('Nothing cleared to remove');
+        return;
+      }
+      syncAlertsToSheet();
       renderTeamsContent();
-      showToast(before === teamsAlerts.length ? 'Nothing cleared to remove' : 'Removed cleared alerts');
+      showToast('Removed cleared alerts');
     }
 
     function openReportModal() {
-      document.getElementById('reportDetails').value = '';
+      const catSelect = document.getElementById('reportCategory');
+      const detailsArea = document.getElementById('reportDetails');
+      if (catSelect && !catSelect.value) catSelect.value = 'Shuttle Timing';
+      if (detailsArea && catSelect && catSelect.value !== 'Missed Prior Step') detailsArea.value = '';
       openOverlay('reportOverlay');
     }
 
@@ -3532,7 +3628,7 @@
 
       const alertItem = {
         id: 'al_' + Date.now(),
-        type: 'Update',
+        type: cat === 'Missed Prior Step' ? 'Missed Step' : 'Update',
         urgent: true,
         resolved: false,
         time: 'Just now',
@@ -3891,7 +3987,7 @@
         }
 
         let alertsUpdated = false;
-        if (data && Array.isArray(data.alerts)) {
+        if (data && Array.isArray(data.alerts) && (!silent || Date.now() >= localEditLockUntil)) {
           const localById = Object.fromEntries(teamsAlerts.map(a => [a.id, a]));
           const mergedRemoteAlerts = data.alerts.map(remoteAl => {
             const localAl = localById[remoteAl.id];
