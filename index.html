@@ -2980,7 +2980,7 @@
                   ${visibleSteps.map(ms => `
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 0;">
                       <span style="font-weight:600;color:#0F172A;">${escapeHtml(ms.title)}</span>
-                      <span style="font-size:10px;color:#64748B;white-space:nowrap;">${escapeHtml(ms.timings.split(' ')[0] || '')} · Ext. ${ms.deskExt}</span>
+                      <span style="font-size:10px;color:#64748B;white-space:nowrap;">Ext. ${escapeHtml(ms.deskExt)}</span>
                     </div>
                   `).join('')}
                   ${extraCount > 0 ? `<div style="font-size:10px;color:#64748B;margin-top:3px;">+${extraCount} more step(s) included in email</div>` : ''}
@@ -3526,8 +3526,11 @@
       const j = getActiveJoinee();
       const cat = document.getElementById('reportCategory').value;
       const details = document.getElementById('reportDetails').value.trim();
+      if (!details) return;
 
-      teamsAlerts.unshift({
+      localEditLockUntil = Date.now() + 8000;
+
+      const alertItem = {
         id: 'al_' + Date.now(),
         type: 'Update',
         urgent: true,
@@ -3535,6 +3538,15 @@
         time: 'Just now',
         title: `${cat} · ${j.name}`,
         body: `"${details}" (${j.token})`
+      };
+
+      teamsAlerts.unshift(alertItem);
+      postToGoogleSheet({
+        action: 'reportUpdate',
+        alert: alertItem,
+        category: cat,
+        details,
+        joinee: { token: j.token, name: j.name, empId: j.empId, role: j.role }
       });
 
       closeOverlay('reportOverlay');
@@ -3878,6 +3890,26 @@
           }
         }
 
+        let alertsUpdated = false;
+        if (data && Array.isArray(data.alerts)) {
+          const localById = Object.fromEntries(teamsAlerts.map(a => [a.id, a]));
+          const mergedRemoteAlerts = data.alerts.map(remoteAl => {
+            const localAl = localById[remoteAl.id];
+            return {
+              ...remoteAl,
+              resolved: localAl ? (localAl.resolved || !!remoteAl.resolved) : !!remoteAl.resolved
+            };
+          });
+          const remoteIds = new Set(mergedRemoteAlerts.map(a => a.id));
+          const localOnlyAlerts = teamsAlerts.filter(a => !remoteIds.has(a.id));
+          const combinedAlerts = [...localOnlyAlerts, ...mergedRemoteAlerts].slice(0, 60);
+
+          if (JSON.stringify(combinedAlerts) !== JSON.stringify(teamsAlerts)) {
+            teamsAlerts = combinedAlerts;
+            alertsUpdated = true;
+          }
+        }
+
         if (data && data.ok && Array.isArray(data.joinees) && data.joinees.length > 0) {
           const prevActiveToken = (getActiveJoinee() || {}).token;
           const prevSnapshot = JSON.stringify(joinees.map(x => ({
@@ -3929,11 +3961,12 @@
           const nextSnapshot = JSON.stringify(joinees.map(x => ({
             t: x.token, d: x.docs, s: x.steps, r: x.role, n: x.name, nc: (x.notifications || []).length
           })));
-          if (!silent || prevSnapshot !== nextSnapshot || broadcastUpdated) {
+          if (!silent || prevSnapshot !== nextSnapshot || broadcastUpdated || alertsUpdated) {
             renderAll();
           }
-        } else if (broadcastUpdated) {
-          renderMobileApp();
+        } else if (broadcastUpdated || alertsUpdated) {
+          if (broadcastUpdated) renderMobileApp();
+          if (alertsUpdated) renderTeamsContent();
         }
       } catch (err) {
         // Keep local cache safely if offline
