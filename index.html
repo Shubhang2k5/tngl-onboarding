@@ -3696,10 +3696,22 @@
 
           joinees = data.joinees.map((row, idx) => {
             const existing = joinees.find(x => x.token === row.token);
-            const sheetNotifs = Array.isArray(row.notifications) ? row.notifications : null;
-            const mergedNotifs = sheetNotifs && sheetNotifs.length
-              ? sheetNotifs
-              : (existing ? (existing.notifications || []) : []);
+            const prevNotifs = existing ? (existing.notifications || []) : [];
+            const sheetNotifs = Array.isArray(row.notifications) ? row.notifications : [];
+            const mergedNotifs = sheetNotifs.length ? sheetNotifs : prevNotifs;
+
+            // Trigger live slide-down popup on phone when a new HR reminder arrives from Sheet
+            if (silent && existing && existing.id === activeJoineeId && mergedNotifs.length > prevNotifs.length) {
+              const newest = mergedNotifs[0];
+              if (newest && newest.unread) {
+                document.getElementById('phoneNotifTitle').textContent = newest.title;
+                document.getElementById('phoneNotifBody').textContent = newest.body;
+                const pop = document.getElementById('phoneNotifPopup');
+                pop.classList.add('visible');
+                clearTimeout(phonePopupTimer);
+                phonePopupTimer = setTimeout(() => pop.classList.remove('visible'), 6500);
+              }
+            }
 
             return {
               id: existing ? existing.id : ('j_gs_' + idx + '_' + row.token),
