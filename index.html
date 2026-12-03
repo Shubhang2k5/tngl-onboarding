@@ -3525,11 +3525,11 @@
 
         if (tokenParam) {
           let match = joinees.find(j => j.token.toLowerCase() === tokenParam.toLowerCase());
-          if (!match && nameParam) {
+          if (!match) {
             match = {
               id: 'j_url_' + Date.now(),
               token: tokenParam,
-              name: nameParam,
+              name: nameParam || 'TNGL Joinee',
               empId: roleParam === 'intern' ? 'INT-URL' : 'GET-URL',
               email: '',
               role: roleParam === 'intern' ? 'intern' : 'new_joinee',
@@ -3550,6 +3550,8 @@
     }
 
     // ==================== GOOGLE SHEETS LIVE SYNC HELPERS ====================
+    let isSyncingFromSheet = false;
+
     function updateSheetButtonUi() {
       const btn = document.getElementById('sheetSyncBtn');
       if (!btn) return;
@@ -3594,6 +3596,7 @@
       fetch(googleSheetUrl, {
         method: 'POST',
         mode: 'no-cors',
+        keepalive: true,
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       }).catch(() => {});
@@ -3619,43 +3622,68 @@
       postToGoogleSheet({ action: 'nudge', email, subject, body });
     }
 
-    async function loadFromGoogleSheetOnBoot() {
-      if (!googleSheetUrl) return;
+    async function loadFromGoogleSheet(silent) {
+      if (!googleSheetUrl || isSyncingFromSheet) return;
+      isSyncingFromSheet = true;
       try {
-        const res = await fetch(googleSheetUrl);
+        const cacheBustUrl = googleSheetUrl + (googleSheetUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(cacheBustUrl);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.joinees) && data.joinees.length > 0) {
-          joinees = data.joinees.map((row, idx) => ({
-            id: 'j_gs_' + idx + '_' + row.token,
-            token: row.token,
-            name: row.name,
-            empId: row.empId || 'TNGL',
-            email: row.email || '',
-            role: row.role === 'intern' ? 'intern' : 'new_joinee',
-            doj: row.doj || 'Today',
-            daysSinceDoj: Number(row.daysSinceDoj) || 0,
-            docs: row.docs || {},
-            steps: row.steps || {},
-            notifications: []
-          }));
-          if (!joinees.find(x => x.id === activeJoineeId)) {
+          const prevActiveToken = (getActiveJoinee() || {}).token;
+          const prevSnapshot = JSON.stringify(joinees.map(x => ({ t: x.token, d: x.docs, s: x.steps, r: x.role, n: x.name })));
+
+          joinees = data.joinees.map((row, idx) => {
+            const existing = joinees.find(x => x.token === row.token);
+            return {
+              id: existing ? existing.id : ('j_gs_' + idx + '_' + row.token),
+              token: row.token,
+              name: row.name,
+              empId: row.empId || 'TNGL',
+              email: row.email || '',
+              role: row.role === 'intern' ? 'intern' : 'new_joinee',
+              doj: row.doj || 'Today',
+              daysSinceDoj: Number(row.daysSinceDoj) || 0,
+              docs: row.docs || {},
+              steps: row.steps || {},
+              notifications: existing ? (existing.notifications || []) : []
+            };
+          });
+
+          const restored = prevActiveToken && joinees.find(x => x.token.toLowerCase() === prevActiveToken.toLowerCase());
+          if (restored) {
+            activeJoineeId = restored.id;
+          } else if (!joinees.find(x => x.id === activeJoineeId)) {
             activeJoineeId = joinees[0].id;
           }
-          renderAll();
+
+          const nextSnapshot = JSON.stringify(joinees.map(x => ({ t: x.token, d: x.docs, s: x.steps, r: x.role, n: x.name })));
+          if (!silent || prevSnapshot !== nextSnapshot) {
+            renderAll();
+          }
         }
       } catch (err) {
         // Keep local cache safely if offline
+      } finally {
+        isSyncingFromSheet = false;
       }
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
       updateSheetButtonUi();
-      await loadFromGoogleSheetOnBoot();
+      await loadFromGoogleSheet(false);
       parseUrlTokenOnBoot();
       setViewMode(currentViewMode);
       selectPin(activePin);
       setBusDir(activeBusDir);
       renderAll();
+
+      // Poll Google Sheet every 4 seconds so real phone QR edits appear live on HR laptop!
+      setInterval(() => {
+        if (googleSheetUrl && !document.hidden) {
+          loadFromGoogleSheet(true);
+        }
+      }, 4000);
     });
 
     window.addEventListener('online', () => {
