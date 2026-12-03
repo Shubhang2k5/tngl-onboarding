@@ -129,7 +129,6 @@
     .workspace-wrap.mode-split { padding: 12px; max-width: 1440px; margin: 0 auto; }
     .workspace-wrap.mode-mobile .teams-shell { display: none; }
     .workspace-wrap.mode-teams .app-shell { display: none; }
-    .workspace-wrap.joinee-locked .teams-shell { display: none !important; }
 
     .app-shell {
       width: 100%;
@@ -199,12 +198,30 @@
       transition: background-color 0.2s ease;
     }
 
-    .app-shell.theme-intern .top-header { background-color: var(--intern-navy); }
-    .app-shell.theme-intern .hero-card { background: linear-gradient(135deg, var(--intern-navy) 0%, var(--intern-mid) 55%, var(--intern-accent) 100%); }
-    .app-shell.theme-intern .next-up-cta { color: var(--intern-navy); }
-    .app-shell.theme-intern .token-avatar { background: var(--intern-soft); color: var(--intern-accent); }
-    .app-shell.theme-intern .nav-item.active { color: var(--intern-accent); }
-    .app-shell.theme-intern .nav-item.active .nav-icon-pill { background-color: var(--intern-soft); }
+    .app-shell.theme-intern .top-header {
+      background-color: var(--intern-navy);
+    }
+
+    .app-shell.theme-intern .hero-card {
+      background: linear-gradient(135deg, var(--intern-navy) 0%, var(--intern-mid) 55%, var(--intern-accent) 100%);
+    }
+
+    .app-shell.theme-intern .next-up-cta {
+      color: var(--intern-navy);
+    }
+
+    .app-shell.theme-intern .token-avatar {
+      background: var(--intern-soft);
+      color: var(--intern-accent);
+    }
+
+    .app-shell.theme-intern .nav-item.active {
+      color: var(--intern-accent);
+    }
+
+    .app-shell.theme-intern .nav-item.active .nav-icon-pill {
+      background-color: var(--intern-soft);
+    }
 
     .brand-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; margin: 0; }
     .brand-sub { font-size: 10px; font-weight: 500; color: #94A3B8; line-height: 1.2; margin: 1px 0 0; }
@@ -265,6 +282,7 @@
       padding: 6px 12px;
     }
 
+    /* Live In-Phone HR Nudge Popup Banner */
     .phone-notif-popup {
       position: absolute;
       top: 52px;
@@ -340,10 +358,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Segmented Role Switch */
     .segmented-wrap { display: grid; grid-template-columns: 1fr 1fr; background-color: #E2E8F0; padding: 2.5px; border-radius: 9px; gap: 2px; }
     .segment-btn { height: 28px; border-radius: 7px; font-size: 11.5px; font-weight: 600; color: #475569; transition: all 0.15s ease; }
     .segment-btn.active { background-color: #FFFFFF; color: var(--text-primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 
+    /* Token-Verified Profile Strip */
     .token-profile-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -384,7 +404,10 @@
       flex-shrink: 0;
     }
 
-    .token-pill.offline { background: var(--amber-soft); color: var(--amber); }
+    .token-pill.offline {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
 
     .conn-dot {
       width: 6px;
@@ -394,6 +417,7 @@
       flex-shrink: 0;
     }
 
+    /* Notice Banner */
     .notice-banner {
       background-color: var(--soft-blue);
       border: 1px solid #C8DDF2;
@@ -408,6 +432,7 @@
     .notice-text { font-size: 11px; color: var(--navy); line-height: 1.4; }
     .notice-dismiss { color: #475569; padding: 2px; font-size: 12px; line-height: 1; }
 
+    /* Hero Progress Card */
     .hero-card {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 55%, var(--blue) 100%);
       color: #FFFFFF;
@@ -436,9 +461,11 @@
     .next-up-val { font-size: 11px; font-weight: 600; color: #FFFFFF; margin-top: 1px; }
     .next-up-cta { background: #FFFFFF; color: var(--navy); font-size: 10.5px; font-weight: 700; padding: 5px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
 
+    /* Cards */
     .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-card); overflow: hidden; }
     .card-pad { padding: 10px 12px; }
 
+    /* Pre-Arrival Documentation Card */
     .pack-header { width: 100%; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
     .pack-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .pack-icon-box { width: 28px; height: 28px; border-radius: 8px; background-color: var(--soft-blue); color: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -452,6 +479,7 @@
     .pack-item:last-child { border-bottom: none; }
     .pack-item.checked span { text-decoration: line-through; color: #94A3B8; }
 
+    /* Checklist Steps */
     .step-row-top { padding: 9px 11px; display: flex; align-items: flex-start; gap: 9px; }
 
     .check-circle {
@@ -492,6 +520,7 @@
     .help-link { color: var(--blue); font-weight: 600; }
     .issue-link { color: var(--crimson); font-weight: 600; }
 
+    /* Section Headings & Buttons */
     .section-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); margin: 0; }
     .section-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
 
@@ -500,6 +529,7 @@
     .btn-outline { background-color: #FFFFFF; color: var(--text-primary); border: 1px solid var(--border-strong); font-size: 11px; font-weight: 600; padding: 7px 10px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
+    /* Site & Buses */
     .map-header { padding: 10px 12px 7px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .map-canvas-wrap { padding: 0 10px 10px; }
     .map-svg { width: 100%; height: auto; display: block; border-radius: 9px; border: 1px solid var(--border); background: #F8FAFC; }
@@ -517,6 +547,7 @@
     .bus-route { font-size: 11px; font-weight: 600; color: #334155; }
     .bus-stop { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
 
+    /* Township & Helpdesk */
     .filter-pills { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
     .filter-pill { padding: 5px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600; background: #FFFFFF; color: #475569; border: 1px solid var(--border); white-space: nowrap; }
@@ -531,15 +562,57 @@
 
     .report-card { background: var(--surface-subtle); border: 1px dashed var(--border-strong); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    .support-sub-switch { display: grid; grid-template-columns: 1fr 1fr; background: #E2E8F0; padding: 2.5px; border-radius: 9px; gap: 2px; }
-    .support-sub-btn { height: 28px; border-radius: 7px; font-size: 11px; font-weight: 600; color: #475569; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.15s ease; }
-    .support-sub-btn.active { background: #FFFFFF; color: var(--text-primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+    /* FAQ Accordion Cards */
+    .support-sub-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #E2E8F0;
+      padding: 2.5px;
+      border-radius: 9px;
+      gap: 2px;
+    }
 
-    .faq-header { width: 100%; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+    .support-sub-btn {
+      height: 28px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .support-sub-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .faq-header {
+      width: 100%;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
     .faq-q { font-size: 11.5px; font-weight: 600; color: var(--text-primary); line-height: 1.35; }
-    .faq-a { display: none; padding: 8px 11px 10px; border-top: 1px solid #F1F5F9; background-color: var(--surface-subtle); font-size: 11px; color: #334155; line-height: 1.45; }
+    .faq-a {
+      display: none;
+      padding: 8px 11px 10px;
+      border-top: 1px solid #F1F5F9;
+      background-color: var(--surface-subtle);
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.45;
+    }
     .faq-a.open { display: block; }
 
+    /* Bottleneck Action Cards */
     .bn-action-card {
       width: 100%;
       text-align: left;
@@ -572,6 +645,7 @@
     }
     .btn-danger-soft:hover { background: #FEE2E2; }
 
+    /* Bottom Nav */
     .bottom-nav {
       flex-shrink: 0;
       width: 100%;
@@ -648,7 +722,13 @@
       gap: 12px;
     }
 
-    .teams-metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1.8fr; gap: 10px; flex-shrink: 0; }
+    /* Auto-Calculated Executive KPI & Bottleneck Strip */
+    .teams-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.8fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
     @media (max-width: 1240px) {
       .workspace-wrap.mode-split .teams-rail { display: none; }
@@ -685,8 +765,9 @@
     .teams-btn-secondary { background: #FFFFFF; color: #1E293B; border: 1px solid #CBD5E1; font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .teams-btn-secondary:hover { background: #F8FAFC; }
 
+    /* Microsoft List Table */
     .ms-list-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; overflow-x: auto; flex-shrink: 0; }
-    .ms-list-table { width: 100%; border-collapse: collapse; min-width: 720px; text-align: left; }
+    .ms-list-table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
     .ms-list-table th { background: #F8FAFC; color: #475569; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 8px 10px; border-bottom: 1px solid #E5E7EB; white-space: nowrap; }
     .ms-list-table td { padding: 8px 10px; border-bottom: 1px solid #F1F5F9; font-size: 11px; color: #1E293B; vertical-align: middle; }
     .ms-list-table tr:last-child td { border-bottom: none; }
@@ -696,6 +777,7 @@
     .mini-bar-track { flex: 1; height: 5px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
     .mini-bar-fill { height: 100%; background: var(--teams); border-radius: 999px; transition: width 0.2s ease; }
 
+    /* Teams Alert Cards */
     .teams-post-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 12px 14px; flex-shrink: 0; }
     .teams-post-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .teams-bot-badge { background: var(--teams-soft); color: var(--teams); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
@@ -748,6 +830,7 @@
   </style>
 </head>
 <body>
+  <!-- ==================== TOP PRESENTATION MODE BAR ==================== -->
   <div class="demo-mode-bar" role="region" aria-label="Presentation Mode Switcher">
     <div class="demo-mode-label">
       <span style="width:8px;height:8px;border-radius:50%;background:#38BDF8;display:inline-block;"></span>
@@ -765,11 +848,12 @@
   </div>
 
   <div id="workspaceWrap" class="workspace-wrap mode-split">
+    <!-- ==================== 1. JOINEE MOBILE COMPANION ==================== -->
     <div id="appShell" class="app-shell" role="application" aria-label="JSW Energy TNGL Onboarding Companion">
       <header class="top-header">
         <div>
           <h1 class="brand-title">JSW Energy</h1>
-          <div id="brandSubText" class="brand-sub">TNGL · Interns</div>
+          <div id="brandSubText" class="brand-sub">TNGL · New Joinees</div>
         </div>
         <div class="header-actions">
           <button id="notifBellBtn" class="icon-btn-header" onclick="openNotifModal()" aria-label="HR Reminders">
@@ -813,6 +897,7 @@
         </div>
       </div>
 
+      <!-- Live In-Phone HR Nudge Popup Banner -->
       <div id="phoneNotifPopup" class="phone-notif-popup" onclick="openNotifModal()">
         <div style="width:26px;height:26px;border-radius:8px;background:rgba(200,16,46,0.22);color:#FCA5A5;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
@@ -825,12 +910,14 @@
       </div>
 
       <main class="main-content">
+        <!-- TAB 1: MY ONBOARDING -->
         <section id="tab-checklist" class="tab-panel active">
           <div id="roleSwitcherWrap" class="segmented-wrap" role="tablist" aria-label="Switch Portal">
             <button id="roleNewJoinee" class="segment-btn" onclick="switchRole('new_joinee')">New Joinees</button>
             <button id="roleIntern" class="segment-btn active" onclick="switchRole('intern')">Interns</button>
           </div>
 
+          <!-- Clean Profile & Live Connectivity Strip -->
           <div class="token-profile-bar">
             <div style="display:flex;align-items:center;gap:8px;min-width:0;">
               <div id="tokenAvatar" class="token-avatar">SJ</div>
@@ -872,6 +959,7 @@
             </div>
           </div>
 
+          <!-- Pre-Arrival Documentation Verification Card -->
           <div class="card">
             <button class="pack-header" onclick="toggleDocList()" aria-expanded="false" id="docToggleBtn">
               <div class="pack-left">
@@ -898,6 +986,7 @@
           <div id="checklistContainer" style="display:flex;flex-direction:column;gap:7px;"></div>
         </section>
 
+        <!-- TAB 2: SITE & BUSES -->
         <section id="tab-site" class="tab-panel">
           <div class="card">
             <div class="map-header">
@@ -967,6 +1056,7 @@
           <div id="busListCard" class="card"></div>
         </section>
 
+        <!-- TAB 3: TOWNSHIP -->
         <section id="tab-township" class="tab-panel">
           <div>
             <h2 class="section-title">Vidyanagar Township</h2>
@@ -984,6 +1074,7 @@
           <div id="townshipList" style="display:flex;flex-direction:column;gap:7px;"></div>
         </section>
 
+        <!-- TAB 4: HELP & FAQS -->
         <section id="tab-helpdesk" class="tab-panel">
           <div class="support-sub-switch" role="tablist" aria-label="Help and FAQs Section">
             <button id="subTabFaqBtn" class="support-sub-btn active" onclick="switchSupportSubTab('faqs')">
@@ -996,6 +1087,7 @@
             </button>
           </div>
 
+          <!-- Sub-view A: Clean Role-Specific FAQs -->
           <div id="supportFaqsPane" style="display:flex;flex-direction:column;gap:7px;">
             <div>
               <h2 id="faqSectionTitle" class="section-title">FAQs</h2>
@@ -1004,6 +1096,7 @@
             <div id="faqList" style="display:flex;flex-direction:column;gap:6px;"></div>
           </div>
 
+          <!-- Sub-view B: Clean Site Helpdesk Contacts -->
           <div id="supportDesksPane" style="display:none;flex-direction:column;gap:7px;">
             <div>
               <h2 class="section-title">Site Helpdesks</h2>
@@ -1117,7 +1210,6 @@
                 </div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="teams-btn-secondary" onclick="forceSyncNow()">Sync Now</button>
                 <button class="teams-btn-secondary" onclick="run8amGateRoster()">8:00 AM Roster</button>
                 <button class="teams-btn-primary" onclick="openNudgeAuditModal()">6:00 PM Nudge</button>
               </div>
@@ -1144,7 +1236,7 @@
     </div>
   </div>
 
-  <!-- ==================== OVERLAYS ==================== -->
+  <!-- ==================== OVERLAY: SOS EMERGENCY SHEET ==================== -->
   <div id="sosOverlay" class="overlay" onclick="if(event.target===this) closeOverlay('sosOverlay')">
     <div class="sheet-box">
       <div class="sheet-handle"></div>
@@ -1182,6 +1274,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: PERSONAL QR LINK MODAL ==================== -->
   <div id="qrOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('qrOverlay')">
     <div class="modal-box" style="max-width:360px;text-align:center;">
       <div class="overlay-head" style="text-align:left;">
@@ -1208,6 +1301,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: PHONE HR REMINDERS INBOX ==================== -->
   <div id="notifOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('notifOverlay')">
     <div class="modal-box" style="max-width:400px;">
       <div class="overlay-head">
@@ -1221,6 +1315,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: REPORT OUTDATED INFO ==================== -->
   <div id="reportOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('reportOverlay')">
     <div class="modal-box" style="max-width:400px;">
       <div class="overlay-head">
@@ -1250,6 +1345,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: MANAGE / IMPORT JOINEES ==================== -->
   <div id="addJoineeOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('addJoineeOverlay')">
     <div class="modal-box" style="max-width:480px;">
       <div class="overlay-head">
@@ -1304,6 +1400,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: EDIT SINGLE CANDIDATE ==================== -->
   <div id="editCandidateOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('editCandidateOverlay')">
     <div class="modal-box" style="max-width:410px;">
       <div class="overlay-head">
@@ -1345,6 +1442,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: 6:00 PM AUTO-NUDGE AUDIT ==================== -->
   <div id="nudgeAuditOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('nudgeAuditOverlay')">
     <div class="modal-box" style="max-width:480px;">
       <div class="overlay-head">
@@ -1358,6 +1456,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: TOP BOTTLENECK RESOLVER ==================== -->
   <div id="bottleneckOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('bottleneckOverlay')">
     <div class="modal-box" style="max-width:470px;">
       <div class="overlay-head">
@@ -1371,6 +1470,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: ADD / EDIT FAQ MODAL ==================== -->
   <div id="faqEditorOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('faqEditorOverlay')">
     <div class="modal-box" style="max-width:440px;">
       <div class="overlay-head">
@@ -1404,6 +1504,7 @@
     </div>
   </div>
 
+  <!-- ==================== OVERLAY: CONNECT GOOGLE SHEETS BACKEND ==================== -->
   <div id="sheetConnectOverlay" class="overlay centered" onclick="if(event.target===this) closeOverlay('sheetConnectOverlay')">
     <div class="modal-box" style="max-width:440px;">
       <div class="overlay-head">
@@ -1432,19 +1533,11 @@
   <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
 
   <script>
-    const HARDCODED_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzdsumKTAqHcaaFmfZLL4nRbKW5tmlozzngnZGE6p7_TRSb8-ELILrVYC4MW0Sg-4ji/exec';
-    let googleSheetUrl = localStorage.getItem('tngl_sheet_url') || HARDCODED_SHEET_URL || '';
+    // ==================== GOOGLE SHEETS LIVE SYNC CONFIG ====================
+    const HARDCODED_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxJhzUbP6NltCj2upehUqD7dkME9p1yuY7VmXFkw3k3ap6fmOS63AxVX21utgx1BWRwGQ/exec';
+    let googleSheetUrl = HARDCODED_SHEET_URL || localStorage.getItem('tngl_sheet_url') || '';
 
-    const STORAGE_KEYS = {
-      joinees: 'tngl_joinees_v3',
-      alerts: 'tngl_alerts_v3',
-      dirtyTokens: 'tngl_dirty_tokens_v3',
-      deletedTokens: 'tngl_deleted_tokens_v3',
-      activeJoineeId: 'tngl_active_joinee_v3',
-      faqs: 'tngl_faqs_v3',
-      broadcast: 'tngl_broadcast_v3'
-    };
-
+    // ==================== MASTER CONFIGURATION (EDITABLE SITE CONTENT) ====================
     const SITE_DATA = {
       defaultBroadcast: '<strong>Safety Induction:</strong> Tomorrow 9:30 AM · Safety Center',
       hrChannelEmail: 'hr.tngl@jsw.in',
@@ -1729,742 +1822,580 @@
         { id: 'hd1', cat: 'hr', title: 'HR & ID Desk (Room 104)', badge: 'HR', badgeClass: 'badge-blue', desc: 'ID cards, biometrics, and onboarding check-in.', meta: 'HR Block, Rm 104 · Ext. 2104', ext: '2104', email: 'hr.tngl@jsw.in' },
         { id: 'hd2', cat: 'safety', title: 'Safety & PPE Desk', badge: 'Safety', badgeClass: 'badge-blue', desc: 'Safety slots, PPE sizing, and site rules.', meta: 'Safety Center (Gate 2) · Ext. 2150', ext: '2150', email: 'safety.tngl@jsw.in' },
         { id: 'hd3', cat: 'safety', title: 'Main Gate 1 Security', badge: 'Gate', badgeClass: 'badge-blue', desc: 'Day passes and gate entry help.', meta: 'Main Gate 1 · Ext. 2101', ext: '2101', email: 'security.tngl@jsw.in' },
-        { id: 'hd4', cat: 'it', title: 'IT & myJSW Desk', badge: 'IT', badgeClass: 'badge-emerald', desc: 'Email, Teams, myJSW login, and workstation setup.', meta: 'Admin IT Desk, Ground Floor · Ext. 2400', ext: '2400', email: 'it.tngl@jsw.in' },
-        { id: 'hd5', cat: 'township', title: 'Township Estate Office', badge: 'Township', badgeClass: 'badge-emerald', desc: 'Transit rooms, quarters allotment, and bus passes.', meta: 'Vidyanagar Estate Office · Ext. 2500', ext: '2500', email: 'estate.tngl@jsw.in' }
+        { id: 'hd4', cat: 'it', title: 'IT & myJSW Desk', badge: 'IT', badgeClass: 'badge-emerald', desc: 'Email, Wi-Fi, workstation, and myJSW login.', meta: 'Admin IT Desk · Ext. 2400', ext: '2400', email: 'it.tngl@jsw.in' },
+        { id: 'hd5', cat: 'township', title: 'Township & Buses', badge: 'Township', badgeClass: 'badge-blue', desc: 'Bus timings, passes, and housing.', meta: 'Estate Office · Ext. 2500', ext: '2500', email: 'estate.tngl@jsw.in' }
       ]
     };
 
-    const DEFAULT_JOINEES = [
+    // ==================== UNIFIED MULTI-JOINEE STATE (SYNCED BETWEEN PHONE & TEAMS) ====================
+    let joinees = [
       {
-        id: 'j_1',
+        id: 'j_shubhang',
         token: 'TNGL-7K9P2A',
-        code: 'INT-2026',
         name: 'Shubhang Jha',
+        empId: 'INT-2026',
         email: 'shubhang.jha@jsw.in',
         role: 'intern',
         doj: '01 Dec 2026',
-        completedSteps: ['in_1', 'in_2'],
-        docsChecked: ['in_d1', 'in_d2', 'in_d3'],
+        daysSinceDoj: 2,
+        docs: { in_d1: true, in_d2: true, in_d3: true, in_d4: false },
+        steps: { in_1: true, in_2: true, in_3: true, in_4: false },
         notifications: [
           {
             id: 'n_init_1',
-            title: 'Welcome to JSW Energy TNGL',
-            body: 'Complete your Intern PPE Kit Issue at Central Safety Store before reporting to your department mentor.',
-            time: 'Today, 9:15 AM',
-            unread: true
+            title: 'Welcome to JSW TNGL',
+            body: 'Finish your documents and Day 1–3 steps.',
+            time: '01 Dec · 9:00 AM',
+            unread: false,
+            urgent: false
           }
         ]
       },
       {
-        id: 'j_2',
-        token: 'TNGL-4M8Q1R',
-        code: 'NJ-2041',
-        name: 'Aarav Deshmukh',
-        email: 'aarav.deshmukh@jsw.in',
-        role: 'new_joinee',
-        doj: '30 Nov 2026',
-        completedSteps: ['nj_1', 'nj_2'],
-        docsChecked: ['nj_d1', 'nj_d2'],
-        notifications: []
-      },
-      {
-        id: 'j_3',
-        token: 'TNGL-9X2L5V',
-        code: 'NJ-2042',
+        id: 'j_priya',
+        token: 'TNGL-4M2X8R',
         name: 'Priya Nair',
-        email: 'priya.nair@jsw.in',
-        role: 'new_joinee',
-        doj: '01 Dec 2026',
-        completedSteps: ['nj_1', 'nj_2', 'nj_3', 'nj_4'],
-        docsChecked: ['nj_d1', 'nj_d2', 'nj_d3', 'nj_d4'],
-        notifications: []
-      },
-      {
-        id: 'j_4',
-        token: 'TNGL-3W6B8N',
-        code: 'NJ-2043',
-        name: 'Rohan Kulkarni',
-        email: 'rohan.kulkarni@jsw.in',
-        role: 'new_joinee',
-        doj: '02 Dec 2026',
-        completedSteps: ['nj_1'],
-        docsChecked: ['nj_d1'],
-        notifications: []
-      },
-      {
-        id: 'j_5',
-        token: 'TNGL-5C1T9K',
-        code: 'INT-2027',
-        name: 'Meera Iyer',
-        email: 'meera.iyer@jsw.in',
+        empId: 'INT-2027',
+        email: 'priya.nair@college.edu',
         role: 'intern',
-        doj: '02 Dec 2026',
-        completedSteps: ['in_1'],
-        docsChecked: ['in_d1', 'in_d2'],
+        doj: '30 Nov 2026',
+        daysSinceDoj: 3,
+        docs: { in_d1: true, in_d2: true, in_d3: false, in_d4: false },
+        steps: { in_1: true, in_2: true, in_3: false, in_4: false },
+        notifications: [
+          {
+            id: 'n_init_2',
+            title: 'PPE Kit Overdue',
+            body: 'Visit Central PPE Store (Gate 2), 10:00 AM – 2:00 PM with safety slip.',
+            time: 'Yesterday · 6:00 PM',
+            unread: true,
+            urgent: true
+          }
+        ]
+      },
+      {
+        id: 'j_rohan',
+        token: 'TNGL-9W5D1Q',
+        name: 'Rohan Verma',
+        empId: 'GET-4102',
+        email: 'rohan.verma@gmail.com',
+        role: 'new_joinee',
+        doj: '28 Nov 2026',
+        daysSinceDoj: 4,
+        docs: { nj_d1: true, nj_d2: true, nj_d3: true, nj_d4: true },
+        steps: { nj_1: true, nj_2: true, nj_3: true, nj_4: false, nj_5: false },
+        notifications: [
+          {
+            id: 'n_init_3',
+            title: 'Biometric & ID Overdue',
+            body: 'Visit HR Block, Rm 104 (10:00 AM – 4:30 PM, Ext. 2104) with joining report & 2 photos.',
+            time: 'Yesterday · 6:00 PM',
+            unread: true,
+            urgent: true
+          }
+        ]
+      },
+      {
+        id: 'j_arjun',
+        token: 'TNGL-3B8N6V',
+        name: 'Arjun Kulkarni',
+        empId: 'GET-4103',
+        email: 'arjun.k@gmail.com',
+        role: 'new_joinee',
+        doj: '28 Nov 2026',
+        daysSinceDoj: 4,
+        docs: { nj_d1: true, nj_d2: true, nj_d3: true, nj_d4: false },
+        steps: { nj_1: true, nj_2: true, nj_3: true, nj_4: false, nj_5: false },
+        notifications: [
+          {
+            id: 'n_init_4',
+            title: 'Biometric & ID Overdue',
+            body: 'Visit HR Block, Rm 104 (10:00 AM – 4:30 PM, Ext. 2104) with joining report & 2 photos.',
+            time: 'Yesterday · 6:00 PM',
+            unread: true,
+            urgent: true
+          }
+        ]
+      },
+      {
+        id: 'j_kavya',
+        token: 'TNGL-6H1C4T',
+        name: 'Kavya Reddy',
+        empId: 'GET-4104',
+        email: 'kavya.reddy@gmail.com',
+        role: 'new_joinee',
+        doj: '26 Nov 2026',
+        daysSinceDoj: 6,
+        docs: { nj_d1: true, nj_d2: true, nj_d3: true, nj_d4: true },
+        steps: { nj_1: true, nj_2: true, nj_3: true, nj_4: true, nj_5: true },
         notifications: []
       }
     ];
 
-    const DEFAULT_ALERTS = [
+    let activeJoineeId = 'j_shubhang';
+    let activeQrJoineeId = null;
+    let phonePopupTimer = null;
+    let localEditLockUntil = 0;
+    let broadcastLockUntil = 0;
+    let lastBroadcastRaw = '';
+
+    let teamsAlerts = [
       {
         id: 'al_1',
-        type: 'Issue Report',
-        badge: 'badge-crimson',
-        title: 'Shuttle Timing Update Reported',
-        body: 'Aarav Deshmukh reported: 7:45 AM bus from Sector 2 departed at 7:40 AM today.',
-        time: 'Today, 10:20 AM',
-        resolved: false
+        type: '6:00 PM Nudge',
+        urgent: true,
+        resolved: false,
+        time: 'Yesterday · 6:00 PM',
+        title: 'Nudges Sent to 3 Joinees',
+        body: 'Reminded Priya Nair (PPE Kit) and Rohan Verma & Arjun Kulkarni (Rm 104 Biometric & ID).'
       },
       {
         id: 'al_2',
-        type: 'Gate Roster',
-        badge: 'badge-teams',
-        title: '8:00 AM Security Roster Dispatched',
-        body: 'Sent temporary gate pass list for 2 Day-1 arrivals to Main Gate 1 Security (Ext. 2101).',
-        time: 'Today, 8:00 AM',
-        resolved: false
+        type: '8:00 AM Roster',
+        urgent: false,
+        resolved: false,
+        time: 'Today · 8:00 AM',
+        title: 'Gate 1 Roster Sent',
+        body: 'Sent today’s arrival list to security.tngl@jsw.in.'
       }
     ];
 
-    /* ==================== STATE ==================== */
-    let state = {
-      viewMode: 'split',
-      simulatedQrMode: false,
-      lockedTokenMode: false,
-      activeTab: 'checklist',
-      activeTeamsTab: 'tracker',
-      activeJoineeId: null,
-      portalPreviewRole: null,
-      searchQuery: '',
-      openStepId: null,
-      docsOpen: false,
-      selectedPin: 'gate1',
-      busDir: 'to_plant',
-      townshipFilter: 'all',
-      helpdeskFilter: 'all',
-      supportSubTab: 'faqs',
-      openFaqId: null,
-      broadcastText: SITE_DATA.defaultBroadcast,
-      broadcastDismissed: false,
-      teamsSearch: '',
-      teamsRoleFilter: 'all',
-      joinees: [],
-      alerts: [],
-      faqs: { new_joinee: [], intern: [] },
-      dirtyTokens: [],
-      deletedTokens: [],
-      isSyncing: false
-    };
+    let currentViewMode = 'split';
+    let activeTab = 'checklist';
+    let activeTeamsTab = 'tracker';
+    let teamsFilter = 'all';
+    let teamsSearch = '';
+    let searchQuery = '';
+    let activePin = 'gate1';
+    let activeBusDir = 'to_plant';
+    let townshipCat = 'all';
+    let helpdeskCat = 'all';
+    let activeSupportSubTab = 'faqs';
+    let docListOpen = false;
+    let broadcastDismissed = false;
+    let activeBroadcastHtml = SITE_DATA.defaultBroadcast;
+    let isLockedByTokenUrl = false;
+    let bottleneckActionHistory = {};
+    const expandedSteps = {};
+    const expandedFaqs = {};
 
-    /* ==================== HELPERS ==================== */
-    function uid(prefix = 'id') {
-      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    // ==================== CORE JOINEE & EVALUATION HELPERS ====================
+    function getActiveJoinee() {
+      return joinees.find(j => j.id === activeJoineeId) || joinees[0];
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function getInitials(name) {
-      const parts = String(name || 'JS').trim().split(/\s+/);
-      return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase();
+    function switchSupportSubTab(sub) {
+      activeSupportSubTab = sub;
+      const isFaq = sub === 'faqs';
+      document.getElementById('subTabFaqBtn').classList.toggle('active', isFaq);
+      document.getElementById('subTabDeskBtn').classList.toggle('active', !isFaq);
+      document.getElementById('supportFaqsPane').style.display = isFaq ? 'flex' : 'none';
+      document.getElementById('supportDesksPane').style.display = isFaq ? 'none' : 'flex';
+      const mc = document.querySelector('.main-content');
+      if (mc) mc.scrollTop = 0;
     }
 
     function generateToken() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let out = 'TNGL-';
-      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      return out;
+      let code = 'TNGL-';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
     }
 
-    function nowTimeLabel() {
-      const d = new Date();
-      return 'Today, ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    function getInitials(name) {
+      return (name || 'JS').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
     }
 
     function parseDojDate(dojStr) {
-      if (!dojStr) return new Date();
-      const clean = String(dojStr).trim();
-      const parsed = new Date(clean);
-      if (!isNaN(parsed.getTime())) return parsed;
-
-      // Support DD/MM/YYYY or DD-MM-YYYY fallback
-      const m = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (!dojStr) return null;
+      const s = String(dojStr).trim();
+      if (s.toLowerCase() === 'today') {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        return d;
+      }
+      const months = {
+        jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+        jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
+      };
+      const m = s.match(/^(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})$/);
       if (m) {
-        const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
-        if (!isNaN(d.getTime())) return d;
+        const day = parseInt(m[1], 10);
+        const mon = months[m[2].slice(0, 3).toLowerCase()];
+        const yr = parseInt(m[3], 10);
+        if (mon !== undefined) {
+          const dt = new Date(yr, mon, day);
+          dt.setHours(0, 0, 0, 0);
+          return dt;
+        }
       }
-      return new Date();
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        parsed.setHours(0, 0, 0, 0);
+        return parsed;
+      }
+      return null;
     }
 
-    function getDaysSinceDoj(dojStr) {
-      const doj = parseDojDate(dojStr);
+    function formatCleanDoj(dojStr) {
+      const d = parseDojDate(dojStr);
+      if (!d) return String(dojStr || 'Today');
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function computeDaysSinceDoj(dojStr, fallbackDays) {
+      const d = parseDojDate(dojStr);
+      if (!d) return Math.max(0, Number(fallbackDays) || 0);
       const today = new Date();
-      const dojMid = new Date(doj.getFullYear(), doj.getMonth(), doj.getDate()).getTime();
-      const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-      return Math.max(1, Math.floor((todayMid - dojMid) / (1000 * 60 * 60 * 24)) + 1);
+      today.setHours(0, 0, 0, 0);
+      const diffMs = today.getTime() - d.getTime();
+      if (diffMs < 0) {
+        return 0;
+      }
+      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      return Math.max(0, diffDays);
     }
 
-    function getExpectedStepsForDay(role, dayNum) {
-      const steps = SITE_DATA.checklists[role] || [];
-      return steps.filter(s => {
-        const m = String(s.tag || '').match(/Day\s*(\d+)/i);
-        const stepDay = m ? parseInt(m[1], 10) : 1;
-        return stepDay <= dayNum;
+    function getStepDueDay(step) {
+      const match = (step && step.tag ? step.tag : '').match(/Day\s*(\d+)/i);
+      return match ? parseInt(match[1], 10) : 1;
+    }
+
+    function evaluateJoinee(j) {
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const docs = SITE_DATA.preArrivalDocs[j.role] || SITE_DATA.preArrivalDocs.new_joinee;
+
+      const doneCount = steps.filter(s => !!j.steps[s.id]).length;
+      const totalCount = steps.length;
+      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+      const isCleared = doneCount === totalCount;
+
+      const docDone = docs.filter(d => !!j.docs[d.id]).length;
+      const docTotal = docs.length;
+
+      const nextStep = steps.find(s => !j.steps[s.id]) || null;
+      const elapsedDays = computeDaysSinceDoj(j.doj, j.daysSinceDoj);
+      const currentOnboardingDay = Math.max(1, elapsedDays + 1);
+
+      const missedSteps = steps.filter(s => {
+        if (j.steps[s.id]) return false;
+        const dueDay = getStepDueDay(s);
+        return currentOnboardingDay > dueDay;
       });
-    }
 
-    function getActiveJoinee() {
-      return state.joinees.find(j => j.id === state.activeJoineeId) || state.joinees[0] || null;
-    }
+      const isOverdue = !isCleared && missedSteps.length > 0;
 
-    function getEffectiveRole(joinee) {
-      if (state.portalPreviewRole) return state.portalPreviewRole;
-      return joinee ? joinee.role : 'intern';
-    }
-
-    function getProgressStats(joinee, roleOverride = null) {
-      const role = roleOverride || getEffectiveRole(joinee);
-      const steps = SITE_DATA.checklists[role] || [];
-      const validIds = new Set(steps.map(s => s.id));
-      const doneList = (joinee.completedSteps || []).filter(id => validIds.has(id));
-      const done = doneList.length;
-      const total = steps.length || 1;
-      const pct = Math.round((done / total) * 100);
-      const nextStep = steps.find(s => !doneList.includes(s.id)) || null;
-      return { done, total, pct, nextStep, steps, doneList };
-    }
-
-    function normalizeRole(rawRole) {
-      return String(rawRole || '').toLowerCase().includes('intern') ? 'intern' : 'new_joinee';
-    }
-
-    function sanitizeStepsForRole(role, stepIds) {
-      const validIds = new Set((SITE_DATA.checklists[role] || []).map(s => s.id));
-      return (Array.isArray(stepIds) ? stepIds : []).filter(id => validIds.has(id));
-    }
-
-    function sanitizeDocsForRole(role, docIds) {
-      const validIds = new Set((SITE_DATA.preArrivalDocs[role] || []).map(d => d.id));
-      return (Array.isArray(docIds) ? docIds : []).filter(id => validIds.has(id));
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toastBanner');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    function openOverlay(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('open');
-    }
-
-    function closeOverlay(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('open');
-    }
-
-    function copyText(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Copied')).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(successMsg || 'Copied'); } catch (e) { showToast('Copy failed'); }
-      document.body.removeChild(ta);
-    }
-
-    /* ==================== STORAGE & SYNC ==================== */
-    function loadLocalState() {
-      try {
-        const savedJoinees = JSON.parse(localStorage.getItem(STORAGE_KEYS.joinees) || 'null');
-        const rawJoinees = Array.isArray(savedJoinees) && savedJoinees.length ? savedJoinees : JSON.parse(JSON.stringify(DEFAULT_JOINEES));
-        state.joinees = rawJoinees.map(j => {
-          const role = normalizeRole(j.role);
-          return {
-            ...j,
-            role,
-            completedSteps: sanitizeStepsForRole(role, j.completedSteps),
-            docsChecked: sanitizeDocsForRole(role, j.docsChecked),
-            notifications: Array.isArray(j.notifications) ? j.notifications : []
-          };
-        });
-
-        const savedAlerts = JSON.parse(localStorage.getItem(STORAGE_KEYS.alerts) || 'null');
-        state.alerts = Array.isArray(savedAlerts) ? savedAlerts : JSON.parse(JSON.stringify(DEFAULT_ALERTS));
-
-        const savedFaqs = JSON.parse(localStorage.getItem(STORAGE_KEYS.faqs) || 'null');
-        state.faqs = savedFaqs && Array.isArray(savedFaqs.new_joinee) && Array.isArray(savedFaqs.intern)
-          ? savedFaqs
-          : JSON.parse(JSON.stringify(SITE_DATA.faqs));
-
-        const savedBroadcast = JSON.parse(localStorage.getItem(STORAGE_KEYS.broadcast) || 'null');
-        if (savedBroadcast && typeof savedBroadcast.text === 'string' && savedBroadcast.text.trim()) {
-          state.broadcastText = savedBroadcast.text;
-          state.broadcastDismissed = Boolean(savedBroadcast.dismissed);
-        }
-
-        state.dirtyTokens = JSON.parse(localStorage.getItem(STORAGE_KEYS.dirtyTokens) || '[]');
-        state.deletedTokens = JSON.parse(localStorage.getItem(STORAGE_KEYS.deletedTokens) || '[]');
-
-        const savedActive = localStorage.getItem(STORAGE_KEYS.activeJoineeId);
-        state.activeJoineeId = state.joinees.some(j => j.id === savedActive) ? savedActive : state.joinees[0].id;
-      } catch (e) {
-        state.joinees = JSON.parse(JSON.stringify(DEFAULT_JOINEES));
-        state.alerts = JSON.parse(JSON.stringify(DEFAULT_ALERTS));
-        state.faqs = JSON.parse(JSON.stringify(SITE_DATA.faqs));
-        state.activeJoineeId = state.joinees[0].id;
-      }
-    }
-
-    function persistLocalState() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.joinees, JSON.stringify(state.joinees));
-        localStorage.setItem(STORAGE_KEYS.alerts, JSON.stringify(state.alerts));
-        localStorage.setItem(STORAGE_KEYS.faqs, JSON.stringify(state.faqs));
-        localStorage.setItem(STORAGE_KEYS.broadcast, JSON.stringify({
-          text: state.broadcastText,
-          dismissed: state.broadcastDismissed
-        }));
-        localStorage.setItem(STORAGE_KEYS.dirtyTokens, JSON.stringify(state.dirtyTokens));
-        localStorage.setItem(STORAGE_KEYS.deletedTokens, JSON.stringify(state.deletedTokens));
-        if (state.activeJoineeId) localStorage.setItem(STORAGE_KEYS.activeJoineeId, state.activeJoineeId);
-      } catch (e) {}
-    }
-
-    function markTokenDirty(token) {
-      if (token && !state.dirtyTokens.includes(token)) {
-        state.dirtyTokens.push(token);
-      }
-    }
-
-    function updateConnectivityUI() {
-      const pill = document.getElementById('connectivityPill');
-      const text = document.getElementById('connectivityText');
-      const syncBtn = document.getElementById('sheetSyncBtn');
-
-      const online = navigator.onLine;
-      if (pill && text) {
-        if (!online) {
-          pill.classList.add('offline');
-          text.textContent = 'Offline';
-        } else if (state.isSyncing) {
-          pill.classList.remove('offline');
-          text.textContent = 'Syncing…';
-        } else {
-          pill.classList.remove('offline');
-          text.textContent = googleSheetUrl ? 'Live Sync' : 'Local';
-        }
+      let statusLabel = 'On Track';
+      let statusBadge = 'badge-blue';
+      if (isCleared) {
+        statusLabel = 'Cleared';
+        statusBadge = 'badge-emerald';
+      } else if (isOverdue) {
+        statusLabel = 'Overdue';
+        statusBadge = 'badge-crimson';
       }
 
-      if (syncBtn) {
-        if (googleSheetUrl) {
-          syncBtn.textContent = 'Sheet Connected';
-          syncBtn.style.background = 'rgba(16,185,129,0.22)';
-          syncBtn.style.color = '#6EE7B7';
-        } else {
-          syncBtn.textContent = 'Connect Sheet';
-          syncBtn.style.background = 'rgba(255,255,255,0.12)';
-          syncBtn.style.color = '#E2E8F0';
-        }
-      }
-    }
-
-    async function pushPayloadToSheet(payload) {
-      if (!googleSheetUrl || !navigator.onLine) return false;
-      try {
-        await fetch(googleSheetUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        return true;
-      } catch (err) {
-        return false;
-      }
-    }
-
-    function buildJoineeSheetPayload(joinee) {
-      const role = normalizeRole(joinee.role);
-      const stepsObj = {};
-      (SITE_DATA.checklists[role] || []).forEach(s => {
-        stepsObj[s.id] = (joinee.completedSteps || []).includes(s.id);
-      });
-      const docsObj = {};
-      (SITE_DATA.preArrivalDocs[role] || []).forEach(d => {
-        docsObj[d.id] = (joinee.docsChecked || []).includes(d.id);
-      });
       return {
-        token: joinee.token,
-        name: joinee.name,
-        empId: joinee.code || '',
-        email: joinee.email || '',
-        role,
-        doj: joinee.doj || '',
-        daysSinceDoj: Math.max(0, getDaysSinceDoj(joinee.doj) - 1),
-        docs: docsObj,
-        steps: stepsObj,
-        notifications: Array.isArray(joinee.notifications) ? joinee.notifications : []
+        doneCount,
+        totalCount,
+        pct,
+        isCleared,
+        docDone,
+        docTotal,
+        nextStep,
+        missedSteps,
+        isOverdue,
+        statusLabel,
+        statusBadge,
+        elapsedDays,
+        currentOnboardingDay
       };
     }
 
-    async function syncJoineeToSheet(joinee, actionType = 'upsert') {
-      if (!joinee) return;
-      markTokenDirty(joinee.token);
-      persistLocalState();
+    function getStepLockState(j, step) {
+      const ev = evaluateJoinee(j);
+      const dueDay = getStepDueDay(step);
+      const isDone = !!j.steps[step.id];
 
-      if (!googleSheetUrl || !navigator.onLine) return;
-      const ok = await pushPayloadToSheet({
-        action: 'upsert',
-        joinee: buildJoineeSheetPayload(joinee),
-        sendWelcomeEmail: actionType === 'create',
-        portalUrl: getPersonalUrl(joinee)
+      if (dueDay > ev.currentOnboardingDay) {
+        return {
+          locked: true,
+          reason: `Unlocks on Day ${dueDay} (currently Day ${ev.currentOnboardingDay})`,
+          toastMsg: `${step.title} unlocks on Day ${dueDay}`
+        };
+      }
+
+      if (isDone && dueDay < ev.currentOnboardingDay) {
+        return {
+          locked: true,
+          reason: 'Completed on a previous day and locked',
+          toastMsg: `Completed Day ${dueDay} step is locked`
+        };
+      }
+
+      return { locked: false, reason: '', toastMsg: '' };
+    }
+
+    function computeTopBottleneck() {
+      const deskMap = {};
+      joinees.forEach(j => {
+        const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+        const firstPending = steps.find(s => !j.steps[s.id]);
+        if (!firstPending) return;
+        const key = firstPending.stepKey;
+        if (!deskMap[key]) {
+          deskMap[key] = {
+            key,
+            shortName: firstPending.title.replace(/^Day \d+\s*·\s*/, ''),
+            location: firstPending.location,
+            timings: firstPending.timings,
+            docs: firstPending.docs,
+            deskExt: firstPending.deskExt,
+            stuckJoinees: []
+          };
+        }
+        deskMap[key].stuckJoinees.push({ joinee: j, step: firstPending });
       });
 
-      if (ok) {
-        state.dirtyTokens = state.dirtyTokens.filter(t => t !== joinee.token);
-        persistLocalState();
-      }
+      const ranked = Object.values(deskMap).sort((a, b) => b.stuckJoinees.length - a.stuckJoinees.length);
+      return ranked[0] || null;
     }
 
-    async function forceSyncNow(silent = false) {
-      if (!googleSheetUrl) {
-        if (!silent) openSheetConnectModal();
-        return;
-      }
-      if (!navigator.onLine) {
-        if (!silent) showToast('Offline — changes queued locally');
-        updateConnectivityUI();
-        return;
-      }
-
-      state.isSyncing = true;
-      updateConnectivityUI();
-
-      try {
-        for (const tok of [...state.dirtyTokens]) {
-          const j = state.joinees.find(x => x.token === tok);
-          if (j) await syncJoineeToSheet(j, 'upsert');
-        }
-        for (const delTok of [...state.deletedTokens]) {
-          const ok = await pushPayloadToSheet({ action: 'delete', token: delTok });
-          if (ok) state.deletedTokens = state.deletedTokens.filter(t => t !== delTok);
-        }
-
-        const res = await fetch(googleSheetUrl + '?t=' + Date.now());
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.ok) {
-            if (typeof data.broadcast === 'string' && data.broadcast.trim()) {
-              state.broadcastText = data.broadcast;
-            }
-            if (Array.isArray(data.alerts) && data.alerts.length) {
-              state.alerts = data.alerts;
-            }
-            const sheetRows = Array.isArray(data.joinees) ? data.joinees : [];
-            sheetRows.forEach(r => {
-              const tok = String(r.token || '').trim();
-              if (!tok || state.deletedTokens.includes(tok)) return;
-              const role = normalizeRole(r.role);
-              const stepsObj = r.steps && typeof r.steps === 'object' ? r.steps : {};
-              const completed = sanitizeStepsForRole(
-                role,
-                Object.keys(stepsObj).filter(k => Boolean(stepsObj[k]))
-              );
-              const docsObj = r.docs && typeof r.docs === 'object' ? r.docs : {};
-              const checkedDocs = sanitizeDocsForRole(
-                role,
-                Object.keys(docsObj).filter(k => Boolean(docsObj[k]))
-              );
-
-              const existing = state.joinees.find(j => j.token === tok);
-              if (existing) {
-                if (!state.dirtyTokens.includes(tok)) {
-                  existing.name = r.name || existing.name;
-                  existing.code = r.empId || existing.code;
-                  existing.email = r.email || existing.email;
-                  existing.role = role;
-                  existing.doj = r.doj || existing.doj;
-                  existing.completedSteps = completed;
-                  existing.docsChecked = checkedDocs;
-                  if (Array.isArray(r.notifications)) existing.notifications = r.notifications;
-                }
-              } else {
-                state.joinees.push({
-                  id: uid('j'),
-                  token: tok,
-                  code: r.empId || ((role === 'intern' ? 'INT-' : 'NJ-') + Math.floor(1000 + Math.random() * 9000)),
-                  name: r.name || 'New Candidate',
-                  email: r.email || '',
-                  role,
-                  doj: r.doj || '03 Dec 2026',
-                  completedSteps: completed,
-                  docsChecked: checkedDocs,
-                  notifications: Array.isArray(r.notifications) ? r.notifications : []
-                });
-              }
-            });
-          }
-        }
-        persistLocalState();
-        renderAll();
-        if (!silent) showToast('Synced with Google Sheet');
-      } catch (e) {
-        if (!silent) showToast('Local changes pushed · Sheet read skipped');
-      } finally {
-        state.isSyncing = false;
-        updateConnectivityUI();
-      }
-    }
-
-    /* ==================== VIEW MODE & URL PARAMS ==================== */
+    // ==================== VIEW MODE & TAB SWITCHING ====================
     function setViewMode(mode) {
-      if (state.lockedTokenMode && mode !== 'mobile') return;
-      state.viewMode = mode;
+      if (mode === 'split' && window.innerWidth < 760) mode = 'mobile';
+      currentViewMode = mode;
       const wrap = document.getElementById('workspaceWrap');
-      wrap.classList.remove('mode-mobile', 'mode-teams', 'mode-split');
-      wrap.classList.add('mode-' + mode);
+      wrap.className = `workspace-wrap mode-${mode}`;
 
-      ['mobile', 'teams', 'split'].forEach(m => {
-        const btn = document.getElementById('modeBtn' + m.charAt(0).toUpperCase() + m.slice(1));
-        if (btn) btn.classList.toggle('active', m === mode);
-      });
+      document.getElementById('modeBtnMobile').classList.toggle('active', mode === 'mobile');
+      document.getElementById('modeBtnTeams').classList.toggle('active', mode === 'teams');
+      document.getElementById('modeBtnSplit').classList.toggle('active', mode === 'split');
     }
 
-    function applyTokenLockFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const tokenParam = params.get('token');
-      if (!tokenParam) return;
-
-      const found = state.joinees.find(j => j.token.toLowerCase() === tokenParam.toLowerCase());
-      if (found) {
-        state.activeJoineeId = found.id;
-        state.portalPreviewRole = null;
-        state.lockedTokenMode = true;
-        document.querySelector('.demo-mode-bar')?.classList.add('standalone-hidden');
-        document.getElementById('workspaceWrap')?.classList.add('joinee-locked');
-        document.getElementById('roleSwitcherWrap').style.display = 'none';
-        setViewMode('mobile');
-      }
-    }
-
-    function simulateQrScan() {
-      closeOverlay('qrOverlay');
-      state.simulatedQrMode = true;
-      document.getElementById('workspaceWrap').classList.add('joinee-locked');
-      document.getElementById('roleSwitcherWrap').style.display = 'none';
-      document.getElementById('exitQrPreviewBtn').style.display = 'inline-block';
-      setViewMode('mobile');
-      showToast('Previewing locked Joinee QR view');
-    }
-
-    function exitSimulatedQrMode() {
-      state.simulatedQrMode = false;
-      document.getElementById('workspaceWrap').classList.remove('joinee-locked');
-      document.getElementById('roleSwitcherWrap').style.display = 'grid';
-      document.getElementById('exitQrPreviewBtn').style.display = 'none';
-      setViewMode('split');
-      showToast('Returned to Split Sync view');
-    }
-
-    /* ==================== MOBILE NAVIGATION & SEARCH ==================== */
-    function switchTab(tab) {
-      state.activeTab = tab;
+    function switchTab(tabName) {
+      activeTab = tabName;
       ['checklist', 'site', 'township', 'helpdesk'].forEach(t => {
-        document.getElementById('tab-' + t)?.classList.toggle('active', t === tab);
-        document.getElementById('nav-' + t)?.classList.toggle('active', t === tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tabName);
       });
+      document.querySelector('.main-content').scrollTop = 0;
+    }
+
+    function switchTeamsTab(tab) {
+      activeTeamsTab = tab;
+      document.getElementById('tTabTracker').classList.toggle('active', tab === 'tracker');
+      document.getElementById('tTabAlerts').classList.toggle('active', tab === 'alerts');
+      document.getElementById('tTabMaster').classList.toggle('active', tab === 'master');
+      renderTeamsContent();
     }
 
     function switchRole(role) {
-      const current = getActiveJoinee();
-      if (current && current.role === role) {
-        state.portalPreviewRole = null;
+      const target = joinees.find(x => x.role === role);
+      if (target) {
+        activeJoineeId = target.id;
       } else {
-        const match = state.joinees.find(j => j.role === role);
-        if (match) {
-          state.activeJoineeId = match.id;
-          state.portalPreviewRole = null;
-        } else {
-          // Preview the selected role's checklist without mutating the candidate's record
-          state.portalPreviewRole = role;
-        }
+        const j = getActiveJoinee();
+        j.role = role;
       }
-      state.openStepId = null;
-      persistLocalState();
       renderAll();
+      showToast(`Switched to ${role === 'intern' ? 'Interns' : 'New Joinees'}`);
     }
 
-    function selectJoineeFromTeams(id) {
-      state.activeJoineeId = id;
-      state.portalPreviewRole = null;
-      state.openStepId = null;
-      persistLocalState();
+    function launchJoineePhone(id) {
+      activeJoineeId = id;
+      switchTab('checklist');
       renderAll();
+      if (window.innerWidth < 760 && currentViewMode !== 'mobile') {
+        setViewMode('mobile');
+      }
       const j = getActiveJoinee();
-      if (j) showToast('Synced app to ' + j.name);
+      showToast(`Opened ${j.name} (${j.token})`);
     }
 
-    function onSearch(val) {
-      state.searchQuery = val.trim().toLowerCase();
-      document.getElementById('searchClearBtn')?.classList.toggle('visible', state.searchQuery.length > 0);
-      renderChecklistTab();
-      renderSiteTab();
-      renderTownshipTab();
-      renderHelpdeskTab();
-    }
-
-    function clearSearch() {
-      const inp = document.getElementById('searchInput');
-      if (inp) inp.value = '';
-      onSearch('');
-    }
-
-    function dismissBroadcast() {
-      state.broadcastDismissed = true;
-      persistLocalState();
-      document.getElementById('broadcastBanner')?.classList.add('hidden');
-    }
-
-    /* ==================== RENDER: MOBILE CHECKLIST TAB ==================== */
-    function renderChecklistTab() {
+    // ==================== RENDER MOBILE APP ====================
+    function renderMobileApp() {
       const j = getActiveJoinee();
-      if (!j) return;
+      const ev = evaluateJoinee(j);
+      const isIntern = j.role === 'intern';
+      const roleLabel = isIntern ? 'Intern' : 'New Joinee';
 
-      const activeRole = getEffectiveRole(j);
-      const isIntern = activeRole === 'intern';
-      const isPreviewingDifferentRole = Boolean(state.portalPreviewRole && state.portalPreviewRole !== j.role);
+      const appShell = document.getElementById('appShell');
+      if (appShell) appShell.classList.toggle('theme-intern', isIntern);
+      const brandSub = document.getElementById('brandSubText');
+      if (brandSub) brandSub.textContent = `TNGL · ${isIntern ? 'Interns' : 'New Joinees'}`;
 
-      const shell = document.getElementById('appShell');
-      shell?.classList.toggle('theme-intern', isIntern);
-
-      document.getElementById('brandSubText').textContent = isIntern ? 'TNGL · Interns' : 'TNGL · New Joinees';
-      document.getElementById('roleNewJoinee')?.classList.toggle('active', !isIntern);
-      document.getElementById('roleIntern')?.classList.toggle('active', isIntern);
+      const unreadCount = (j.notifications || []).filter(n => n.unread).length;
+      const bellBadge = document.getElementById('notifCountBadge');
+      if (bellBadge) {
+        bellBadge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+        bellBadge.classList.toggle('visible', unreadCount > 0);
+      }
 
       document.getElementById('tokenAvatar').textContent = getInitials(j.name);
-      document.getElementById('tokenProfileName').textContent = `${j.name} · ${j.code}`;
-      document.getElementById('tokenProfileMeta').textContent = isPreviewingDifferentRole
-        ? `Previewing ${isIntern ? 'Intern' : 'New Joinee'} guide · Base DOJ ${j.doj}`
-        : `${j.role === 'intern' ? 'Intern' : 'New Joinee'} · Joined ${j.doj}`;
+      document.getElementById('tokenProfileName').textContent = `${j.name} · ${j.empId}`;
+      document.getElementById('tokenProfileMeta').textContent = `${roleLabel} · Joined ${j.doj} (Day ${ev.currentOnboardingDay})`;
+      updateConnectivityBadge();
 
-      const banner = document.getElementById('broadcastBanner');
-      if (banner) {
-        banner.classList.toggle('hidden', state.broadcastDismissed);
-        document.getElementById('broadcastBannerText').innerHTML = state.broadcastText;
+      const roleWrap = document.getElementById('roleSwitcherWrap');
+      if (roleWrap) roleWrap.style.display = isLockedByTokenUrl ? 'none' : 'grid';
+
+      const njBtn = document.getElementById('roleNewJoinee');
+      const inBtn = document.getElementById('roleIntern');
+      if (njBtn) {
+        njBtn.textContent = 'New Joinees';
+        njBtn.classList.toggle('active', !isIntern);
+      }
+      if (inBtn) {
+        inBtn.textContent = 'Interns';
+        inBtn.classList.toggle('active', isIntern);
       }
 
-      const stats = getProgressStats(j, activeRole);
-      document.getElementById('heroTitle').textContent = isIntern ? 'Intern Checklist' : 'New Joinee Checklist';
-      document.getElementById('heroSubtitle').textContent = isPreviewingDifferentRole
-        ? `Sample ${isIntern ? 'Intern' : 'New Joinee'} track (read-only preview)`
-        : (stats.pct === 100 ? 'All clearances completed' : 'Live HR sync');
-      document.getElementById('heroCount').textContent = `${stats.done}/${stats.total} done`;
-      document.getElementById('heroProgressBar').style.width = `${stats.pct}%`;
+      const headerQrBtn = document.getElementById('headerQrBtn');
+      if (headerQrBtn) headerQrBtn.style.display = ev.isCleared ? 'none' : 'inline-flex';
+
+      const banner = document.getElementById('broadcastBanner');
+      document.getElementById('broadcastBannerText').innerHTML = activeBroadcastHtml;
+      banner.classList.toggle('hidden', broadcastDismissed);
+
+      document.getElementById('heroTitle').textContent = `${roleLabel} Checklist`;
+      document.getElementById('heroSubtitle').textContent = `Day ${ev.currentOnboardingDay} · Live HR sync`;
+      document.getElementById('heroCount').textContent = `${ev.doneCount}/${ev.totalCount} done`;
+      document.getElementById('heroProgressBar').style.width = `${ev.pct}%`;
 
       const nextTitle = document.getElementById('nextUpTitle');
       const nextBtn = document.getElementById('nextUpJumpBtn');
-      if (stats.nextStep) {
-        nextTitle.textContent = stats.nextStep.title;
+      if (ev.nextStep) {
+        const nextDueDay = getStepDueDay(ev.nextStep);
+        nextTitle.textContent = nextDueDay > ev.currentOnboardingDay
+          ? `${ev.nextStep.title} (Unlocks Day ${nextDueDay})`
+          : ev.nextStep.title;
         nextBtn.textContent = 'Open →';
-        nextBtn.disabled = false;
+        nextBtn.onclick = jumpToNextStep;
       } else {
-        nextTitle.textContent = 'All onboarding steps cleared!';
-        nextBtn.textContent = 'Done ✓';
-        nextBtn.disabled = true;
+        nextTitle.textContent = 'All clearances complete';
+        nextBtn.textContent = 'FAQs →';
+        nextBtn.onclick = () => switchTab('helpdesk');
       }
 
-      // Pre-arrival documents
-      const docs = SITE_DATA.preArrivalDocs[activeRole] || [];
-      const checkedDocs = isPreviewingDifferentRole ? [] : (j.docsChecked || []);
-      const docDoneCount = docs.filter(d => checkedDocs.includes(d.id)).length;
-      document.getElementById('docSummaryText').textContent = `${docDoneCount}/${docs.length} ready`;
-      document.getElementById('docBody').classList.toggle('open', state.docsOpen);
-      document.getElementById('docChevron').classList.toggle('rotated', state.docsOpen);
-      document.getElementById('docToggleBtn').setAttribute('aria-expanded', String(state.docsOpen));
+      renderDocList();
+      renderChecklist();
+      renderTownship();
+      renderFaqs();
+      renderHelpdesk();
+    }
+
+    function updateConnectivityBadge() {
+      const pill = document.getElementById('connectivityPill');
+      const txt = document.getElementById('connectivityText');
+      if (!pill || !txt) return;
+      const online = typeof navigator !== 'undefined' ? navigator.onLine : true;
+      pill.classList.toggle('offline', !online);
+      txt.textContent = online ? 'Live' : 'Offline';
+    }
+
+    function renderDocList() {
+      const j = getActiveJoinee();
+      const ev = evaluateJoinee(j);
+      const docs = SITE_DATA.preArrivalDocs[j.role] || SITE_DATA.preArrivalDocs.new_joinee;
+
+      document.getElementById('docSummaryText').textContent = `${ev.docDone}/${ev.docTotal} ready`;
+      document.getElementById('docChevron').classList.toggle('rotated', docListOpen);
+      document.getElementById('docBody').classList.toggle('open', docListOpen);
 
       document.getElementById('docBody').innerHTML = docs.map(d => {
-        const isChecked = checkedDocs.includes(d.id);
+        const checked = !!j.docs[d.id];
         return `
-          <div class="pack-item ${isChecked ? 'checked' : ''}" onclick="toggleDocItem('${d.id}')">
-            <span class="check-circle ${isChecked ? 'checked' : ''}" style="width:16px;height:16px;margin-top:1px;">
-              ${isChecked ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+          <div class="pack-item ${checked ? 'checked' : ''}" onclick="toggleDocItem('${d.id}')">
+            <span class="check-circle ${checked ? 'checked' : ''}" style="width:17px;height:17px;">
+              ${checked ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
             </span>
-            <span>${escapeHtml(d.label)}</span>
+            <span>${d.label}</span>
           </div>
         `;
       }).join('');
+    }
 
-      // Checklist steps
-      const q = state.searchQuery;
-      const filteredSteps = stats.steps.filter(s =>
-        !q || [s.title, s.subtitle, s.location, s.docs, s.tag].join(' ').toLowerCase().includes(q)
-      );
+    function toggleDocList() {
+      docListOpen = !docListOpen;
+      renderDocList();
+    }
+
+    function toggleDocItem(docId) {
+      const j = getActiveJoinee();
+      localEditLockUntil = Date.now() + 8000;
+      j.docs[docId] = !j.docs[docId];
+      syncJoineeToSheet(j, false);
+      renderAll();
+    }
+
+    function renderChecklist() {
+      const j = getActiveJoinee();
+      const ev = evaluateJoinee(j);
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = steps.filter(s => {
+        if (!q) return true;
+        return [s.title, s.subtitle, s.location, s.docs, s.tag].some(v => v.toLowerCase().includes(q));
+      });
 
       const container = document.getElementById('checklistContainer');
-      if (!filteredSteps.length) {
-        container.innerHTML = `<div class="empty-state">No checklist steps match "${escapeHtml(q)}".</div>`;
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">No steps match "<strong>${escapeHtml(searchQuery)}</strong>".</div>`;
         return;
       }
 
-      container.innerHTML = filteredSteps.map(step => {
-        const idx = stats.steps.findIndex(x => x.id === step.id);
-        const isDone = !isPreviewingDifferentRole && (j.completedSteps || []).includes(step.id);
-        const prevDone = idx === 0 || (!isPreviewingDifferentRole && (j.completedSteps || []).includes(stats.steps[idx - 1].id));
-        const isLocked = isPreviewingDifferentRole || (!isDone && !prevDone);
-        const isOpen = state.openStepId === step.id;
+      container.innerHTML = filtered.map(step => {
+        const isDone = !!j.steps[step.id];
+        const isOpen = !!expandedSteps[step.id];
+        const dueDay = getStepDueDay(step);
+        const lock = getStepLockState(j, step);
+        const isMissedPastStep = !isDone && dueDay < ev.currentOnboardingDay;
+
+        let statusPill = `<span class="badge ${step.tagStyle}">${step.tag}</span>`;
+        if (isMissedPastStep) {
+          statusPill = `<span class="badge badge-crimson">Missed · ${step.tag}</span>`;
+        } else if (dueDay > ev.currentOnboardingDay) {
+          statusPill = `<span class="badge badge-amber">Day ${dueDay}</span>`;
+        } else if (isDone && dueDay < ev.currentOnboardingDay) {
+          statusPill = `<span class="badge badge-emerald">Locked</span>`;
+        }
 
         return `
-          <div class="card" id="step-card-${step.id}">
+          <div id="step-card-${step.id}" class="card">
             <div class="step-row-top">
-              <button class="check-circle ${isDone ? 'checked' : ''} ${isLocked ? 'locked' : ''}"
-                      onclick="toggleStep('${step.id}')"
-                      aria-label="${isDone ? 'Mark incomplete' : 'Mark complete'}">
-                ${isDone
-                  ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>'
-                  : (isLocked ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>' : '')}
+              <button
+                class="check-circle ${isDone ? 'checked' : ''} ${lock.locked ? 'locked' : ''}"
+                ${lock.locked ? 'aria-disabled="true"' : ''}
+                title="${escapeHtml(lock.reason || step.title)}"
+                onclick="toggleStepDone('${step.id}')"
+                aria-label="Mark ${step.title} complete">
+                ${isDone ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
               </button>
               <button class="step-main" onclick="toggleStepDrawer('${step.id}')">
                 <div class="step-title-row">
-                  <span class="step-title ${isDone ? 'completed' : ''}">${escapeHtml(step.title)}</span>
-                  <span class="chevron ${isOpen ? 'rotated' : ''}">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  </span>
+                  <span class="step-title ${isDone ? 'completed' : ''}">${step.title}</span>
+                  ${statusPill}
                 </div>
                 <div class="step-meta-row">
-                  <span class="badge ${isDone ? 'badge-emerald' : step.tagStyle}">${isDone ? 'Cleared' : escapeHtml(step.tag)}</span>
-                  <span class="step-sub">${escapeHtml(step.subtitle)}</span>
+                  <span class="step-sub">${step.subtitle}${lock.locked ? ` · ${lock.reason}` : ''}</span>
                 </div>
+              </button>
+              <button class="chevron ${isOpen ? 'rotated' : ''}" onclick="toggleStepDrawer('${step.id}')" aria-label="Expand step details">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
             </div>
             <div class="step-drawer ${isOpen ? 'open' : ''}">
-              <div class="detail-line"><strong>Where:</strong> ${escapeHtml(step.location)}</div>
-              <div class="detail-line"><strong>Timings:</strong> ${escapeHtml(step.timings)}</div>
-              <div class="detail-line"><strong>Carry:</strong> ${escapeHtml(step.docs)}</div>
-              <div class="detail-line"><strong>Desk Ext:</strong> ${escapeHtml(step.deskExt)}</div>
+              <div class="detail-line"><strong>Where:</strong> ${step.location}</div>
+              <div class="detail-line"><strong>When:</strong> ${step.timings}</div>
+              <div class="detail-line"><strong>Carry:</strong> ${step.docs}</div>
               <div class="drawer-footer">
-                <button class="help-link" onclick="jumpToHelpdeskCat('${step.helpdeskCat}')">Contact Desk →</button>
-                <button class="issue-link" data-step-title="${escapeHtml(step.title)}" onclick="openReportModal('Missed Prior Step', 'Issue with ' + this.dataset.stepTitle + ': ')">Report Issue</button>
+                <span style="color:#64748B;">Ext. ${step.deskExt}</span>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  ${isMissedPastStep ? `<button class="issue-link" onclick="openMissedStepIssue('${step.id}')">Raise issue →</button>` : ''}
+                  <button class="help-link" onclick="jumpToHelpdesk('${step.helpdeskCat}')">Get help →</button>
+                </div>
               </div>
             </div>
           </div>
@@ -2472,418 +2403,276 @@
       }).join('');
     }
 
-    function toggleDocList() {
-      state.docsOpen = !state.docsOpen;
-      renderChecklistTab();
-    }
-
-    function toggleDocItem(docId) {
+    function toggleStepDone(stepId) {
       const j = getActiveJoinee();
-      if (!j) return;
-      if (state.portalPreviewRole && state.portalPreviewRole !== j.role) {
-        showToast('Switch back to candidate track to edit docs');
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const step = steps.find(s => s.id === stepId);
+      if (!step) return;
+
+      const lock = getStepLockState(j, step);
+      if (lock.locked) {
+        showToast(lock.toastMsg);
         return;
       }
-      j.docsChecked = j.docsChecked || [];
-      if (j.docsChecked.includes(docId)) {
-        j.docsChecked = j.docsChecked.filter(id => id !== docId);
-      } else {
-        j.docsChecked.push(docId);
+
+      localEditLockUntil = Date.now() + 8000;
+      const nextVal = !j.steps[stepId];
+      j.steps[stepId] = nextVal;
+      if (nextVal) expandedSteps[stepId] = false;
+      syncJoineeToSheet(j, false);
+      renderAll();
+      showToast(nextVal ? `Synced (${j.name})` : `Marked pending (${j.name})`);
+    }
+
+    function openMissedStepIssue(stepId) {
+      const j = getActiveJoinee();
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const step = steps.find(s => s.id === stepId);
+      const catSelect = document.getElementById('reportCategory');
+      const detailsArea = document.getElementById('reportDetails');
+      if (catSelect) catSelect.value = 'Missed Prior Step';
+      if (detailsArea && step) {
+        detailsArea.value = `Missed ${step.title} (${step.location}) — need assistance / rescheduling.`;
       }
-      persistLocalState();
-      renderChecklistTab();
-      syncJoineeToSheet(j, 'upsert');
+      openOverlay('reportOverlay');
     }
 
     function toggleStepDrawer(stepId) {
-      state.openStepId = state.openStepId === stepId ? null : stepId;
-      renderChecklistTab();
+      expandedSteps[stepId] = !expandedSteps[stepId];
+      renderChecklist();
     }
 
     function jumpToNextStep() {
       const j = getActiveJoinee();
-      if (!j) return;
-      const stats = getProgressStats(j);
-      if (!stats.nextStep) return;
-      state.openStepId = stats.nextStep.id;
-      renderChecklistTab();
-      const card = document.getElementById('step-card-' + stats.nextStep.id);
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const steps = SITE_DATA.checklists[j.role] || SITE_DATA.checklists.new_joinee;
+      const next = steps.find(s => !j.steps[s.id]);
+      if (!next) return;
+      expandedSteps[next.id] = true;
+      renderChecklist();
+      const el = document.getElementById('step-card-' + next.id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function toggleStep(stepId) {
-      const j = getActiveJoinee();
-      if (!j) return;
-      if (state.portalPreviewRole && state.portalPreviewRole !== j.role) {
-        showToast('Switch to candidate track to update progress');
-        return;
-      }
-      const steps = SITE_DATA.checklists[j.role] || [];
-      const idx = steps.findIndex(s => s.id === stepId);
-      if (idx === -1) return;
-
-      j.completedSteps = j.completedSteps || [];
-      const isDone = j.completedSteps.includes(stepId);
-
-      if (!isDone) {
-        const prevDone = idx === 0 || j.completedSteps.includes(steps[idx - 1].id);
-        if (!prevDone) {
-          showToast('Complete the previous step first');
-          state.openStepId = steps[idx - 1].id;
-          renderChecklistTab();
-          return;
-        }
-        j.completedSteps.push(stepId);
-        showToast('Marked cleared · Synced to HR');
-      } else {
-        const removeIds = steps.slice(idx).map(s => s.id);
-        j.completedSteps = j.completedSteps.filter(id => !removeIds.includes(id));
-        showToast('Step reopened');
-      }
-
-      persistLocalState();
-      renderAll();
-      syncJoineeToSheet(j, 'upsert');
-    }
-
-    function jumpToHelpdeskCat(cat) {
-      switchTab('helpdesk');
+    function jumpToHelpdesk(cat) {
+      setHelpdeskFilter(cat || 'all');
       switchSupportSubTab('desks');
-      setHelpdeskFilter(cat);
+      switchTab('helpdesk');
     }
 
-    /* ==================== RENDER: SITE MAP & BUSES TAB ==================== */
-    function selectPin(pinId) {
-      state.selectedPin = pinId;
-      renderSiteTab();
+    // ==================== SITE MAP & BUSES ====================
+    function selectPin(pinKey) {
+      activePin = pinKey;
+      Object.keys(SITE_DATA.mapPins).forEach(k => {
+        const ring = document.getElementById('pin-ring-' + k);
+        const lbl = document.getElementById('pin-label-' + k);
+        if (ring) ring.setAttribute('opacity', k === pinKey ? '1' : '0');
+        if (lbl) lbl.classList.toggle('active', k === pinKey);
+      });
+
+      const info = SITE_DATA.mapPins[pinKey];
+      document.getElementById('pinDetailCard').innerHTML = `
+        <div class="info-card-head">
+          <div class="info-card-title">${info.title}</div>
+          <span class="badge ${info.badgeClass}">${info.badge}</span>
+        </div>
+        <div class="info-card-desc">${info.desc}</div>
+        <div class="info-card-meta">${info.meta}</div>
+      `;
     }
 
     function setBusDir(dir) {
-      state.busDir = dir;
-      renderSiteTab();
+      activeBusDir = dir;
+      document.getElementById('dirToPlant').classList.toggle('active', dir === 'to_plant');
+      document.getElementById('dirToTownship').classList.toggle('active', dir === 'to_township');
+      renderBuses();
     }
 
-    function renderSiteTab() {
-      const pins = Object.keys(SITE_DATA.mapPins);
-      pins.forEach(p => {
-        const ring = document.getElementById('pin-ring-' + p);
-        const lbl = document.getElementById('pin-label-' + p);
-        if (ring) ring.setAttribute('opacity', p === state.selectedPin ? '1' : '0');
-        if (lbl) lbl.classList.toggle('active', p === state.selectedPin);
+    function renderBuses() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = (SITE_DATA.buses[activeBusDir] || []).filter(b => {
+        if (!q) return true;
+        return [b.time, b.route, b.stop, b.tag].some(v => v.toLowerCase().includes(q));
       });
 
-      const pin = SITE_DATA.mapPins[state.selectedPin] || SITE_DATA.mapPins.gate1;
-      document.getElementById('pinDetailCard').innerHTML = `
-        <div class="info-card-head">
-          <div class="info-card-title">${escapeHtml(pin.title)}</div>
-          <span class="badge ${pin.badgeClass}">${escapeHtml(pin.badge)}</span>
-        </div>
-        <div class="info-card-desc">${escapeHtml(pin.desc)}</div>
-        <div class="info-card-meta">${escapeHtml(pin.meta)}</div>
-      `;
-
-      document.getElementById('dirToPlant')?.classList.toggle('active', state.busDir === 'to_plant');
-      document.getElementById('dirToTownship')?.classList.toggle('active', state.busDir === 'to_township');
-
-      const q = state.searchQuery;
-      const buses = (SITE_DATA.buses[state.busDir] || []).filter(b =>
-        !q || [b.time, b.route, b.stop, b.tag].join(' ').toLowerCase().includes(q)
-      );
-
-      const busEl = document.getElementById('busListCard');
-      if (!buses.length) {
-        busEl.innerHTML = `<div class="empty-state" style="border:none;">No shuttle buses match "${escapeHtml(q)}".</div>`;
+      const card = document.getElementById('busListCard');
+      if (!list.length) {
+        card.innerHTML = `<div class="empty-state" style="border:none;">No buses match your search.</div>`;
         return;
       }
 
-      busEl.innerHTML = buses.map(b => `
+      card.innerHTML = list.map(b => `
         <div class="bus-row">
           <div>
-            <div class="bus-route">${escapeHtml(b.route)}</div>
-            <div class="bus-stop">${escapeHtml(b.stop)}</div>
+            <div class="bus-time">${b.time}</div>
+            <div class="bus-route">${b.route}</div>
+            <div class="bus-stop">${b.stop}</div>
           </div>
-          <div style="text-align:right;flex-shrink:0;">
-            <div class="bus-time">${escapeHtml(b.time)}</div>
-            <span class="badge badge-blue" style="margin-top:2px;">${escapeHtml(b.tag)}</span>
-          </div>
+          <span class="badge badge-blue">${b.tag}</span>
         </div>
       `).join('');
     }
 
-    /* ==================== RENDER: TOWNSHIP TAB ==================== */
+    // ==================== TOWNSHIP & HELPDESK ====================
     function setTownshipFilter(cat) {
-      state.townshipFilter = cat;
+      townshipCat = cat;
       document.querySelectorAll('#townshipFilters .filter-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cat === cat);
       });
-      renderTownshipTab();
+      renderTownship();
     }
 
-    function renderTownshipTab() {
-      const q = state.searchQuery;
-      const items = SITE_DATA.township.filter(item => {
-        const catOk = state.townshipFilter === 'all' || item.cat === state.townshipFilter;
-        const searchOk = !q || [item.title, item.desc, item.meta, item.badge].join(' ').toLowerCase().includes(q);
-        return catOk && searchOk;
+    function renderTownship() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = SITE_DATA.township.filter(item => {
+        const catMatch = townshipCat === 'all' || item.cat === townshipCat;
+        const qMatch = !q || [item.title, item.desc, item.meta, item.badge].some(v => v.toLowerCase().includes(q));
+        return catMatch && qMatch;
       });
 
-      const list = document.getElementById('townshipList');
-      if (!items.length) {
-        list.innerHTML = `<div class="empty-state">No township facilities found.</div>`;
+      const wrap = document.getElementById('townshipList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state">Nothing here matches your filter.</div>`;
         return;
       }
 
-      list.innerHTML = items.map(item => `
+      wrap.innerHTML = list.map(item => `
         <div class="card card-pad">
           <div class="info-card-head">
-            <div class="info-card-title">${escapeHtml(item.title)}</div>
-            <span class="badge ${item.badgeClass}">${escapeHtml(item.badge)}</span>
+            <div class="info-card-title">${item.title}</div>
+            <span class="badge ${item.badgeClass}">${item.badge}</span>
           </div>
-          <div class="info-card-desc">${escapeHtml(item.desc)}</div>
-          <div class="info-card-meta">${escapeHtml(item.meta)}</div>
+          <div class="info-card-desc">${item.desc}</div>
+          <div class="info-card-meta">${item.meta}</div>
         </div>
       `).join('');
     }
 
-    /* ==================== RENDER: HELP & FAQS TAB ==================== */
-    function switchSupportSubTab(sub) {
-      state.supportSubTab = sub;
-      document.getElementById('subTabFaqBtn')?.classList.toggle('active', sub === 'faqs');
-      document.getElementById('subTabDeskBtn')?.classList.toggle('active', sub === 'desks');
-      document.getElementById('supportFaqsPane').style.display = sub === 'faqs' ? 'flex' : 'none';
-      document.getElementById('supportDesksPane').style.display = sub === 'desks' ? 'flex' : 'none';
-    }
-
     function setHelpdeskFilter(cat) {
-      state.helpdeskFilter = cat;
+      helpdeskCat = cat;
       document.querySelectorAll('#helpdeskFilters .filter-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cat === cat);
       });
-      renderHelpdeskTab();
+      renderHelpdesk();
+    }
+
+    function renderHelpdesk() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = SITE_DATA.helpdesk.filter(item => {
+        const catMatch = helpdeskCat === 'all' || item.cat === helpdeskCat;
+        const qMatch = !q || [item.title, item.desc, item.meta, item.ext].some(v => v.toLowerCase().includes(q));
+        return catMatch && qMatch;
+      });
+
+      const wrap = document.getElementById('helpdeskList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state">No desks match your filter.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(item => `
+        <div class="card card-pad">
+          <div class="info-card-head">
+            <div class="info-card-title">${item.title}</div>
+            <span class="badge ${item.badgeClass}">${item.badge}</span>
+          </div>
+          <div class="info-card-desc">${item.desc}</div>
+          <div class="info-card-meta">${item.meta}</div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="dialExt('${escapeJs(item.title)}', '${item.ext}')">Ext. ${item.ext}</button>
+            <button class="btn-soft" onclick="copyText('${item.email}', 'Copied ${item.email}')">Copy Email</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      const j = getActiveJoinee();
+      const roleFaqs = SITE_DATA.faqs[j.role] || SITE_DATA.faqs.new_joinee;
+      const q = searchQuery.trim().toLowerCase();
+
+      const tabLabel = document.getElementById('faqTabLabel');
+      const tabCount = document.getElementById('faqTabCount');
+      if (tabLabel) tabLabel.textContent = j.role === 'intern' ? 'Intern FAQs' : 'Joinee FAQs';
+      if (tabCount) tabCount.textContent = roleFaqs.length;
+
+      const titleEl = document.getElementById('faqSectionTitle');
+      const subEl = document.getElementById('faqSectionSub');
+      if (titleEl && subEl) {
+        if (j.role === 'intern') {
+          titleEl.textContent = 'Intern FAQs';
+          subEl.textContent = 'Stipend, mentor, workstation, hours & stay';
+        } else {
+          titleEl.textContent = 'New Joinee FAQs';
+          subEl.textContent = 'Probation, access, salary, holidays, laptop & relocation';
+        }
+      }
+
+      const filtered = roleFaqs.filter(f => {
+        if (!q) return true;
+        return f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q);
+      });
+
+      const wrap = document.getElementById('faqList');
+      if (!wrap) return;
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state">No FAQs match "<strong>${escapeHtml(searchQuery)}</strong>".</div>`;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(f => {
+        const isOpen = !!expandedFaqs[f.id] || (q.length > 1);
+        return `
+          <div class="card">
+            <button class="faq-header" onclick="toggleFaq('${f.id}')" aria-expanded="${isOpen}">
+              <span class="faq-q">${escapeHtml(f.q)}</span>
+              <span class="chevron ${isOpen ? 'rotated' : ''}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-a ${isOpen ? 'open' : ''}">${escapeHtml(f.a)}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     function toggleFaq(faqId) {
-      state.openFaqId = state.openFaqId === faqId ? null : faqId;
-      renderHelpdeskTab();
+      expandedFaqs[faqId] = !expandedFaqs[faqId];
+      renderFaqs();
     }
 
-    function renderHelpdeskTab() {
-      const j = getActiveJoinee();
-      const role = getEffectiveRole(j);
-      const q = state.searchQuery;
-
-      const roleFaqs = state.faqs[role] || [];
-      document.getElementById('faqTabCount').textContent = String(roleFaqs.length);
-      document.getElementById('faqSectionTitle').textContent = role === 'intern' ? 'Intern FAQs' : 'New Joinee FAQs';
-
-      const filteredFaqs = roleFaqs.filter(f =>
-        !q || (f.q + ' ' + f.a).toLowerCase().includes(q)
-      );
-
-      const faqList = document.getElementById('faqList');
-      if (!filteredFaqs.length) {
-        faqList.innerHTML = `<div class="empty-state">No FAQs match "${escapeHtml(q)}".</div>`;
-      } else {
-        faqList.innerHTML = filteredFaqs.map(f => {
-          const isOpen = state.openFaqId === f.id;
-          return `
-            <div class="card">
-              <button class="faq-header" onclick="toggleFaq('${f.id}')">
-                <span class="faq-q">${escapeHtml(f.q)}</span>
-                <span class="chevron ${isOpen ? 'rotated' : ''}">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </span>
-              </button>
-              <div class="faq-a ${isOpen ? 'open' : ''}">${escapeHtml(f.a)}</div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const desks = SITE_DATA.helpdesk.filter(d => {
-        const catOk = state.helpdeskFilter === 'all' || d.cat === state.helpdeskFilter;
-        const searchOk = !q || [d.title, d.desc, d.meta, d.email, d.ext].join(' ').toLowerCase().includes(q);
-        return catOk && searchOk;
-      });
-
-      const deskList = document.getElementById('helpdeskList');
-      if (!desks.length) {
-        deskList.innerHTML = `<div class="empty-state">No helpdesks match "${escapeHtml(q)}".</div>`;
-      } else {
-        deskList.innerHTML = desks.map(d => `
-          <div class="card card-pad">
-            <div class="info-card-head">
-              <div class="info-card-title">${escapeHtml(d.title)}</div>
-              <span class="badge ${d.badgeClass}">${escapeHtml(d.badge)}</span>
-            </div>
-            <div class="info-card-desc">${escapeHtml(d.desc)}</div>
-            <div class="info-card-meta">${escapeHtml(d.meta)}</div>
-            <div class="card-actions">
-              <button class="btn-soft" onclick="copyText('${escapeHtml(d.ext)}', 'Copied Ext. ${escapeHtml(d.ext)}')">Copy Ext. ${escapeHtml(d.ext)}</button>
-              <button class="btn-outline" onclick="copyText('${escapeHtml(d.email)}', 'Copied ${escapeHtml(d.email)}')">Copy Email</button>
-            </div>
-          </div>
-        `).join('');
-      }
+    // ==================== SEARCH & BROADCAST ====================
+    function onSearch(val) {
+      searchQuery = val;
+      document.getElementById('searchClearBtn').classList.toggle('visible', val.length > 0);
+      renderChecklist();
+      renderBuses();
+      renderTownship();
+      renderFaqs();
+      renderHelpdesk();
     }
 
-    /* ==================== NOTIFICATIONS & PHONE POPUP ==================== */
-    function updateNotifBadge() {
-      const j = getActiveJoinee();
-      const unread = j ? (j.notifications || []).filter(n => n.unread).length : 0;
-      const badge = document.getElementById('notifCountBadge');
-      if (badge) {
-        badge.textContent = String(unread);
-        badge.classList.toggle('visible', unread > 0);
-      }
+    function clearSearch() {
+      const inp = document.getElementById('searchInput');
+      inp.value = '';
+      onSearch('');
+      inp.focus();
     }
 
-    let popupTimer = null;
-    function showPhonePopup(title, body) {
-      const pop = document.getElementById('phoneNotifPopup');
-      if (!pop) return;
-      document.getElementById('phoneNotifTitle').textContent = title;
-      document.getElementById('phoneNotifBody').textContent = body;
-      pop.classList.add('visible');
-      clearTimeout(popupTimer);
-      popupTimer = setTimeout(() => pop.classList.remove('visible'), 5500);
+    function dismissBroadcast() {
+      broadcastDismissed = true;
+      document.getElementById('broadcastBanner').classList.add('hidden');
     }
 
-    function dismissPhonePopup() {
-      document.getElementById('phoneNotifPopup')?.classList.remove('visible');
-    }
-
-    function openNotifModal() {
-      dismissPhonePopup();
-      const j = getActiveJoinee();
-      if (!j) return;
-      const notifs = j.notifications || [];
-      document.getElementById('notifModalSub').textContent = `Reminders for ${j.name}`;
-
-      const body = document.getElementById('notifModalBody');
-      if (!notifs.length) {
-        body.innerHTML = `<div class="empty-state">No HR reminders yet. You're all caught up!</div>`;
-      } else {
-        body.innerHTML = notifs.map(n => `
-          <div class="notif-card ${n.unread ? 'unread' : ''}">
-            <div class="notif-card-head">
-              <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(n.title)}</strong>
-              <span style="font-size:9.5px;color:#64748B;">${escapeHtml(n.time)}</span>
-            </div>
-            <div style="font-size:11px;color:#334155;line-height:1.4;">${escapeHtml(n.body)}</div>
-          </div>
-        `).join('');
-        notifs.forEach(n => { n.unread = false; });
-        persistLocalState();
-        updateNotifBadge();
-      }
-      openOverlay('notifOverlay');
-    }
-
-    /* ==================== QR MODAL ==================== */
-    function getPersonalUrl(joinee) {
-      const base = window.location.href.split('?')[0];
-      return `${base}?token=${encodeURIComponent(joinee.token)}`;
-    }
-
-    function openQrModal(joineeId) {
-      const j = joineeId ? state.joinees.find(x => x.id === joineeId) : getActiveJoinee();
-      if (!j) return;
-      state.activeJoineeId = j.id;
-      state.portalPreviewRole = null;
-      const url = getPersonalUrl(j);
-      document.getElementById('qrOwnerText').textContent = `${j.name} · ${j.code}`;
-      document.getElementById('qrTokenBadge').textContent = `Token: ${j.token}`;
-      document.getElementById('qrUrlText').textContent = url;
-      document.getElementById('qrCodeImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}`;
-      openOverlay('qrOverlay');
-    }
-
-    function copyActiveTokenUrl() {
-      const j = getActiveJoinee();
-      if (j) copyText(getPersonalUrl(j), 'Personal link copied');
-    }
-
-    function downloadActiveQr() {
-      const j = getActiveJoinee();
-      if (!j) return;
-      const img = document.getElementById('qrCodeImg');
-      const a = document.createElement('a');
-      a.href = img.src;
-      a.download = `JSW-TNGL-QR-${j.token}.png`;
-      a.target = '_blank';
-      a.click();
-      showToast('Opened QR for download');
-    }
-
-    /* ==================== REPORT ISSUE MODAL ==================== */
-    function openReportModal(defaultCat, defaultText) {
-      const catEl = document.getElementById('reportCategory');
-      const detEl = document.getElementById('reportDetails');
-      if (defaultCat && catEl) catEl.value = defaultCat;
-      if (detEl) detEl.value = defaultText || '';
-      openOverlay('reportOverlay');
-    }
-
-    function submitReport(e) {
-      e.preventDefault();
-      const j = getActiveJoinee();
-      const cat = document.getElementById('reportCategory').value;
-      const details = document.getElementById('reportDetails').value.trim();
-      if (!details) return;
-
-      const alertObj = {
-        id: uid('al'),
-        type: cat,
-        badge: 'badge-crimson',
-        title: `${cat} Reported`,
-        body: `${j ? j.name : 'Joinee'} reported: ${details}`,
-        time: nowTimeLabel(),
-        resolved: false
-      };
-
-      state.alerts.unshift(alertObj);
-      persistLocalState();
-      closeOverlay('reportOverlay');
-      renderTeamsView();
-      showToast('Sent to Site HR');
-      pushPayloadToSheet({ action: 'reportUpdate', category: cat, details, joinee: j ? buildJoineeSheetPayload(j) : null, alert: alertObj });
-    }
-
-    /* ==================== HR TEAMS COMMAND CENTER ==================== */
-    function switchTeamsTab(tab) {
-      state.activeTeamsTab = tab;
-      ['tracker', 'alerts', 'master'].forEach(t => {
-        document.getElementById('tTab' + t.charAt(0).toUpperCase() + t.slice(1))?.classList.toggle('active', t === tab);
-      });
-      renderTeamsView();
-    }
-
-    function computeBottleneck() {
-      const counts = {};
-      state.joinees.forEach(j => {
-        const stats = getProgressStats(j, j.role);
-        if (stats.nextStep) {
-          const key = `${j.role}::${stats.nextStep.id}`;
-          if (!counts[key]) counts[key] = { title: stats.nextStep.title, step: stats.nextStep, stuck: [] };
-          counts[key].stuck.push(j);
-        }
-      });
-      const list = Object.values(counts).sort((a, b) => b.stuck.length - a.stuck.length);
-      return list[0] || null;
-    }
-
-    function renderTeamsView() {
-      const unresolvedCount = state.alerts.filter(a => !a.resolved).length;
-      document.getElementById('trackerCountPill').textContent = String(state.joinees.length);
-      document.getElementById('alertCountPill').textContent = String(unresolvedCount);
-
+    // ==================== RENDER HR MICROSOFT TEAMS COMMAND CENTER ====================
+    function renderTeamsContent() {
       const area = document.getElementById('teamsContentArea');
-      if (!area) return;
+      const openAlerts = teamsAlerts.filter(a => !a.resolved).length;
+      document.getElementById('trackerCountPill').textContent = joinees.length;
+      document.getElementById('alertCountPill').textContent = openAlerts;
 
-      if (state.activeTeamsTab === 'tracker') {
+      if (activeTeamsTab === 'tracker') {
         renderTeamsTracker(area);
-      } else if (state.activeTeamsTab === 'alerts') {
+      } else if (activeTeamsTab === 'alerts') {
         renderTeamsAlerts(area);
       } else {
         renderTeamsMaster(area);
@@ -2891,58 +2680,56 @@
     }
 
     function renderTeamsTracker(area) {
-      const total = state.joinees.length;
-      const avgPct = total
-        ? Math.round(state.joinees.reduce((acc, j) => acc + getProgressStats(j, j.role).pct, 0) / total)
-        : 0;
-      const fullyCleared = state.joinees.filter(j => getProgressStats(j, j.role).pct === 100).length;
-      const bn = computeBottleneck();
+      const total = joinees.length;
+      const evals = joinees.map(j => ({ j, ev: evaluateJoinee(j) }));
+      const clearedCount = evals.filter(x => x.ev.isCleared).length;
+      const overdueCount = evals.filter(x => x.ev.isOverdue).length;
+      const avgPct = total ? Math.round(evals.reduce((acc, x) => acc + x.ev.pct, 0) / total) : 0;
+      const topBottleneck = computeTopBottleneck();
 
-      const filtered = state.joinees.filter(j => {
-        const roleOk = state.teamsRoleFilter === 'all' || j.role === state.teamsRoleFilter;
-        const q = state.teamsSearch.toLowerCase();
-        const searchOk = !q || [j.name, j.code, j.email, j.token, j.doj].join(' ').toLowerCase().includes(q);
-        return roleOk && searchOk;
-      });
+      const bottleneckHtml = topBottleneck ? `
+        <div class="bottleneck-card">
+          <div style="min-width:0;">
+            <div class="teams-stat-label" style="color:var(--amber);">Bottleneck · ${topBottleneck.stuckJoinees.length} Stuck</div>
+            <div style="font-size:13px;font-weight:700;color:#0F172A;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${topBottleneck.shortName}</div>
+            <div style="font-size:10.5px;color:#475569;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${topBottleneck.location} · Ext. ${topBottleneck.deskExt}</div>
+          </div>
+          <button class="teams-btn-primary" style="background:var(--amber);flex-shrink:0;" onclick="openBottleneckModal()">Fix →</button>
+        </div>
+      ` : `
+        <div class="teams-stat-card" style="border-color:#A7F3D0;background:#ECFDF5;">
+          <div class="teams-stat-label" style="color:var(--emerald);">Bottleneck</div>
+          <div class="teams-stat-val" style="color:var(--emerald);font-size:14px;">None</div>
+          <div class="teams-stat-sub">All moving on schedule</div>
+        </div>
+      `;
 
       area.innerHTML = `
         <div class="teams-metrics-grid">
           <div class="teams-stat-card">
-            <div class="teams-stat-label">Active Cohort</div>
-            <div class="teams-stat-val">${total}</div>
-            <div class="teams-stat-sub">${fullyCleared} fully cleared</div>
-          </div>
-          <div class="teams-stat-card">
-            <div class="teams-stat-label">Avg Clearance</div>
+            <div class="teams-stat-label">Clearance</div>
             <div class="teams-stat-val">${avgPct}%</div>
-            <div class="teams-stat-sub">Live checklist sync</div>
+            <div class="teams-stat-sub">${clearedCount}/${total} done</div>
           </div>
-          <div class="bottleneck-card">
-            <div style="min-width:0;">
-              <div class="teams-stat-label" style="color:var(--amber);">Top Bottleneck</div>
-              <div style="font-size:12px;font-weight:700;color:#0F172A;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                ${bn ? escapeHtml(bn.title) : 'No active bottlenecks'}
-              </div>
-              <div class="teams-stat-sub">
-                ${bn ? `${bn.stuck.length} candidate${bn.stuck.length > 1 ? 's' : ''} currently waiting here` : 'All candidates progressing smoothly'}
-              </div>
-            </div>
-            ${bn ? `<button class="teams-btn-secondary" onclick="openBottleneckModal()">Resolve</button>` : ''}
+          <div class="teams-stat-card" style="cursor:pointer;" onclick="setTeamsFilter('${teamsFilter === 'overdue' ? 'all' : 'overdue'}')">
+            <div class="teams-stat-label">Overdue</div>
+            <div class="teams-stat-val" style="color:${overdueCount ? 'var(--crimson)' : 'var(--emerald)'};">${overdueCount}</div>
+            <div class="teams-stat-sub">${overdueCount ? 'Tap to filter' : 'None overdue'}</div>
           </div>
+          ${bottleneckHtml}
         </div>
 
         <div class="teams-toolbar">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <input class="field-input" style="width:185px;padding:5px 8px;font-size:11px;" type="text" placeholder="Filter name, ID, token..." value="${escapeHtml(state.teamsSearch)}" oninput="state.teamsSearch=this.value;renderTeamsView();" />
-            <select class="field-select" style="width:auto;padding:5px 8px;font-size:11px;" onchange="state.teamsRoleFilter=this.value;renderTeamsView();">
-              <option value="all" ${state.teamsRoleFilter === 'all' ? 'selected' : ''}>All Roles</option>
-              <option value="new_joinee" ${state.teamsRoleFilter === 'new_joinee' ? 'selected' : ''}>New Joinees</option>
-              <option value="intern" ${state.teamsRoleFilter === 'intern' ? 'selected' : ''}>Interns</option>
-            </select>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="filter-pill ${teamsFilter === 'all' ? 'active' : ''}" onclick="setTeamsFilter('all')">All (${total})</button>
+            <button class="filter-pill ${teamsFilter === 'new_joinee' ? 'active' : ''}" onclick="setTeamsFilter('new_joinee')">Joinees</button>
+            <button class="filter-pill ${teamsFilter === 'intern' ? 'active' : ''}" onclick="setTeamsFilter('intern')">Interns</button>
+            <button class="filter-pill ${teamsFilter === 'overdue' ? 'active' : ''}" onclick="setTeamsFilter('overdue')">Overdue (${overdueCount})</button>
+            <button class="filter-pill ${teamsFilter === 'cleared' ? 'active' : ''}" onclick="setTeamsFilter('cleared')">Cleared</button>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="teams-btn-secondary" onclick="exportTrackerCsv()">↓ Export CSV</button>
-            <button class="teams-btn-primary" onclick="openManageRosterModal()">+ Manage / Import</button>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="teamsSearchInput" class="field-input" style="width:170px;height:29px;padding:4px 8px;font-size:11px;" type="text" placeholder="Search name, ID, token..." value="${escapeHtml(teamsSearch)}" oninput="onTeamsSearch(this.value)" />
+            <button class="teams-btn-primary" onclick="openManageImportModal()">Edit / Import</button>
           </div>
         </div>
 
@@ -2953,454 +2740,610 @@
                 <th>Candidate</th>
                 <th>Role</th>
                 <th>DOJ</th>
+                <th>Docs</th>
                 <th>Progress</th>
-                <th>Next Pending Step</th>
-                <th style="text-align:right;">Actions</th>
+                <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              ${filtered.length ? filtered.map(j => {
-                const stats = getProgressStats(j, j.role);
-                const isActive = j.id === state.activeJoineeId;
-                return `
-                  <tr class="${isActive ? 'active-sync-row' : ''}" style="cursor:pointer;" onclick="selectJoineeFromTeams('${j.id}')">
-                    <td>
-                      <div style="font-weight:700;color:#0F172A;">${escapeHtml(j.name)}</div>
-                      <div style="font-size:10px;color:#64748B;">${escapeHtml(j.code)} · ${escapeHtml(j.token)}</div>
-                    </td>
-                    <td>
-                      <span class="badge ${j.role === 'intern' ? 'badge-emerald' : 'badge-blue'}">
-                        ${j.role === 'intern' ? 'Intern' : 'New Joinee'}
-                      </span>
-                    </td>
-                    <td style="white-space:nowrap;">${escapeHtml(j.doj)}</td>
-                    <td>
-                      <div class="mini-bar-wrap">
-                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${stats.pct}%;"></div></div>
-                        <span style="font-weight:700;font-size:10.5px;">${stats.pct}%</span>
-                      </div>
-                    </td>
-                    <td style="max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                      ${stats.nextStep ? escapeHtml(stats.nextStep.title) : '<span class="badge badge-emerald">Cleared</span>'}
-                    </td>
-                    <td style="text-align:right;white-space:nowrap;" onclick="event.stopPropagation()">
-                      <button class="teams-btn-secondary" style="padding:4px 7px;font-size:10px;" onclick="sendSingleNudge('${j.id}')">Nudge</button>
-                      <button class="teams-btn-secondary" style="padding:4px 7px;font-size:10px;" onclick="openQrModal('${j.id}')">QR</button>
-                      <button class="teams-btn-secondary" style="padding:4px 7px;font-size:10px;" onclick="openEditCandidateModal('${j.id}')">Edit</button>
-                    </td>
-                  </tr>
-                `;
-              }).join('') : `<tr><td colspan="6" style="text-align:center;padding:18px;color:#64748B;">No matching candidates.</td></tr>`}
-            </tbody>
+            <tbody id="teamsTrackerTbody"></tbody>
           </table>
         </div>
       `;
+
+      renderTeamsTrackerRows();
     }
 
     function renderTeamsAlerts(area) {
-      if (!state.alerts.length) {
-        area.innerHTML = `<div class="empty-state">No alerts or HR workflow logs yet.</div>`;
-        return;
-      }
-      area.innerHTML = state.alerts.map(a => `
-        <div class="teams-post-card" style="${a.resolved ? 'opacity:0.65;' : ''}">
-          <div class="teams-post-head">
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="badge ${a.badge || 'badge-teams'}">${escapeHtml(a.type)}</span>
-              <strong style="font-size:12px;color:#0F172A;">${escapeHtml(a.title)}</strong>
-            </div>
-            <span style="font-size:10px;color:#64748B;">${escapeHtml(a.time)}</span>
-          </div>
-          <div style="font-size:11.5px;color:#334155;margin-bottom:8px;">${escapeHtml(a.body)}</div>
-          <div style="display:flex;justify-content:flex-end;gap:6px;">
-            ${a.resolved
-              ? '<span class="badge badge-emerald">Resolved</span>'
-              : `<button class="teams-btn-secondary" onclick="resolveAlert('${a.id}')">Mark Resolved</button>`}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function resolveAlert(id) {
-      const a = state.alerts.find(x => x.id === id);
-      if (a) a.resolved = true;
-      persistLocalState();
-      renderTeamsView();
-      showToast('Alert marked resolved');
-    }
-
-    function renderTeamsMaster(area) {
-      const njFaqs = state.faqs.new_joinee || [];
-      const inFaqs = state.faqs.intern || [];
-
       area.innerHTML = `
-        <div class="teams-post-card">
-          <div class="teams-post-head">
-            <strong style="font-size:12px;">Live Broadcast Banner (Joinee App)</strong>
-            <span class="teams-bot-badge">Instant Push</span>
+        <div class="teams-toolbar">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;">Alerts &amp; Nudges</div>
+            <div style="font-size:10.5px;color:#64748B;">Reminders, rosters &amp; reports</div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <input id="masterBroadcastInput" class="field-input" type="text" value="${escapeHtml(state.broadcastText.replace(/<[^>]+>/g, ''))}" />
-            <button class="teams-btn-primary" onclick="updateLiveBroadcast()">Publish</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="teams-btn-secondary" onclick="markAllAlertsResolved()">Clear All</button>
+            <button class="teams-btn-secondary" onclick="clearResolvedAlerts()">Remove Cleared</button>
           </div>
         </div>
-
-        <div class="teams-post-card">
-          <div class="teams-post-head">
-            <div>
-              <strong style="font-size:12px;">Portal FAQ Manager</strong>
-              <div style="font-size:10.5px;color:#64748B;">New Joinees (${njFaqs.length}) · Interns (${inFaqs.length})</div>
+        ${teamsAlerts.length ? teamsAlerts.map(al => `
+          <div class="teams-post-card" style="border-left:4px solid ${al.resolved ? '#94A3B8' : (al.urgent ? 'var(--crimson)' : 'var(--teams)')};opacity:${al.resolved ? '0.82' : '1'};">
+            <div class="teams-post-head">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="teams-bot-badge">TNGL</span>
+                <span class="badge ${al.urgent && !al.resolved ? 'badge-crimson' : 'badge-blue'}">${escapeHtml(al.type)}</span>
+                ${al.resolved ? '<span class="badge badge-emerald">Cleared</span>' : ''}
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:10px;color:#64748B;">${escapeHtml(al.time)}</span>
+                ${!al.resolved ? `<button class="teams-btn-secondary" style="height:22px;font-size:10px;padding:0 7px;" onclick="resolveSingleAlert('${al.id}')">Clear</button>` : ''}
+                <button class="teams-btn-secondary" style="height:22px;font-size:10px;padding:0 7px;color:var(--crimson);" onclick="deleteSingleAlert('${al.id}')" title="Delete alert">Delete</button>
+              </div>
             </div>
-            <button class="teams-btn-primary" onclick="openFaqEditorModal()">+ Add FAQ</button>
+            <div style="font-size:12px;font-weight:700;color:#0F172A;margin-bottom:3px;">${escapeHtml(al.title)}</div>
+            <div style="font-size:11px;color:#334155;line-height:1.45;">${escapeHtml(al.body)}</div>
           </div>
-
-          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
-            ${['new_joinee', 'intern'].map(role =>
-              (state.faqs[role] || []).map(f => `
-                <div style="border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-                  <div style="min-width:0;">
-                    <span class="badge ${role === 'intern' ? 'badge-emerald' : 'badge-blue'}" style="margin-bottom:3px;">
-                      ${role === 'intern' ? 'Intern' : 'New Joinee'}
-                    </span>
-                    <div style="font-size:11.5px;font-weight:600;color:#0F172A;">${escapeHtml(f.q)}</div>
-                  </div>
-                  <div style="display:flex;gap:5px;flex-shrink:0;">
-                    <button class="teams-btn-secondary" style="padding:3px 7px;font-size:10px;" onclick="openFaqEditorModal('${f.id}', '${role}')">Edit</button>
-                    <button class="btn-danger-soft" style="padding:3px 7px;font-size:10px;" onclick="deleteFaq('${f.id}', '${role}')">Del</button>
-                  </div>
-                </div>
-              `).join('')
-            ).join('')}
-          </div>
-        </div>
+        `).join('') : `<div class="empty-state">No alerts right now.</div>`}
       `;
     }
 
-    function updateLiveBroadcast() {
-      const val = document.getElementById('masterBroadcastInput')?.value.trim();
-      if (!val) return;
-      state.broadcastText = `<strong>HR Update:</strong> ${escapeHtml(val)}`;
-      state.broadcastDismissed = false;
-      persistLocalState();
-      renderChecklistTab();
-      pushPayloadToSheet({ action: 'setBroadcast', broadcast: state.broadcastText });
-      showToast('Broadcast banner updated');
+    function renderTeamsMaster(area) {
+      const plainNotice = activeBroadcastHtml.replace(/<[^>]+>/g, '');
+      const masterSub = window._masterSubTab || 'broadcast';
+      const roleFilter = window._masterFaqRole || 'new_joinee';
+      const activeFaqs = SITE_DATA.faqs[roleFilter] || [];
+
+      area.innerHTML = `
+        <div class="teams-toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="filter-pill ${masterSub === 'broadcast' ? 'active' : ''}" onclick="setMasterSubTab('broadcast')">Banner</button>
+            <button class="filter-pill ${masterSub === 'faqs' ? 'active' : ''}" onclick="setMasterSubTab('faqs')">FAQs (${SITE_DATA.faqs.new_joinee.length + SITE_DATA.faqs.intern.length})</button>
+          </div>
+          ${masterSub === 'faqs' ? `<button class="teams-btn-primary" onclick="openFaqModal()">+ Add FAQ</button>` : ''}
+        </div>
+
+        ${masterSub === 'broadcast' ? `
+          <div class="teams-post-card">
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;margin-bottom:2px;">Top Banner</div>
+            <div style="font-size:10.5px;color:#64748B;margin-bottom:10px;">Shown on joinee and intern screens.</div>
+            <div class="field-group">
+              <label class="field-label" for="masterBroadcastInput">Message</label>
+              <input id="masterBroadcastInput" class="field-input" type="text" value="${escapeHtml(plainNotice)}" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="teams-btn-primary" onclick="publishBroadcastFromTeams()">Publish</button>
+              <button class="teams-btn-secondary" onclick="resetBroadcastDefault()">Reset</button>
+            </div>
+          </div>
+        ` : `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:5px;">
+              <button class="filter-pill ${roleFilter === 'new_joinee' ? 'active' : ''}" onclick="setMasterFaqRole('new_joinee')">Joinees (${SITE_DATA.faqs.new_joinee.length})</button>
+              <button class="filter-pill ${roleFilter === 'intern' ? 'active' : ''}" onclick="setMasterFaqRole('intern')">Interns (${SITE_DATA.faqs.intern.length})</button>
+            </div>
+            <span style="font-size:10.5px;color:#64748B;">Synced to mobile FAQs</span>
+          </div>
+
+          <div class="ms-list-card">
+            <table class="ms-list-table" style="min-width:520px;">
+              <thead>
+                <tr>
+                  <th style="width:38%;">Question</th>
+                  <th>Answer</th>
+                  <th style="width:110px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${activeFaqs.length ? activeFaqs.map((f, idx) => `
+                  <tr>
+                    <td style="font-weight:600;color:#0F172A;vertical-align:top;">${idx + 1}. ${escapeHtml(f.q)}</td>
+                    <td style="color:#475569;font-size:10.5px;line-height:1.4;vertical-align:top;">${escapeHtml(f.a)}</td>
+                    <td style="vertical-align:top;white-space:nowrap;">
+                      <div style="display:flex;gap:4px;">
+                        <button type="button" class="teams-btn-secondary" style="height:24px;font-size:10px;padding:0 7px;" onclick="openFaqModal('${roleFilter}', '${f.id}')">Edit</button>
+                        <button type="button" class="btn-danger-soft" style="height:24px;font-size:10px;padding:0 7px;" onclick="deleteFaqFromTeams('${roleFilter}', '${f.id}')">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="3" style="text-align:center;padding:18px;color:#64748B;">No FAQs here yet.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
     }
 
-    /* ==================== HR WORKFLOWS: ROSTER, NUDGES, BOTTLENECK ==================== */
-    function run8amGateRoster() {
-      const pendingGate = state.joinees.filter(j => {
-        const steps = SITE_DATA.checklists[j.role] || [];
-        return steps[0] && !(j.completedSteps || []).includes(steps[0].id);
-      });
-      const names = pendingGate.length
-        ? pendingGate.map(j => `${j.name} (${j.code}, DOJ ${j.doj})`).join(', ')
-        : 'All active candidates have cleared Day 1 Gate Pass.';
-
-      state.alerts.unshift({
-        id: uid('al'),
-        type: '8:00 AM Roster',
-        badge: 'badge-teams',
-        title: `Gate 1 Security Roster (${pendingGate.length} pending)`,
-        body: `Dispatched to ${SITE_DATA.securityRosterEmail}: ${names}`,
-        time: nowTimeLabel(),
-        resolved: false
-      });
-      persistLocalState();
-      renderTeamsView();
-      copyText(`JSW TNGL Gate 1 Roster:
-${names}`, '8:00 AM Gate Roster logged & copied');
+    function setMasterSubTab(sub) {
+      window._masterSubTab = sub;
+      renderTeamsContent();
     }
 
-    function sendSingleNudge(joineeId) {
-      const j = state.joinees.find(x => x.id === joineeId);
-      if (!j) return;
-      const stats = getProgressStats(j, j.role);
-      const stepName = stats.nextStep ? stats.nextStep.title : 'Final HR Sign-off';
-      const title = 'HR Clearance Reminder';
-      const body = `Hi ${j.name}, please complete "${stepName}" today to keep your TNGL onboarding on schedule.`;
+    function setMasterFaqRole(role) {
+      window._masterFaqRole = role;
+      renderTeamsContent();
+    }
 
-      j.notifications = j.notifications || [];
-      j.notifications.unshift({ id: uid('n'), title, body, time: nowTimeLabel(), unread: true });
+    function openFaqModal(role, faqId) {
+      const roleFilter = role || window._masterFaqRole || 'new_joinee';
+      const titleEl = document.getElementById('faqModalTitle');
+      const idInput = document.getElementById('editFaqId');
+      const origRoleInput = document.getElementById('editFaqOriginalRole');
+      const targetSelect = document.getElementById('modalFaqTargetRole');
+      const qInput = document.getElementById('modalFaqQuestion');
+      const aInput = document.getElementById('modalFaqAnswer');
 
-      state.alerts.unshift({
-        id: uid('al'),
-        type: 'Nudge Sent',
-        badge: 'badge-amber',
-        title: `Reminder sent to ${j.name}`,
-        body: `Pending: ${stepName} (${j.email})`,
-        time: nowTimeLabel(),
-        resolved: true
-      });
-
-      persistLocalState();
-      renderAll();
-
-      if (state.activeJoineeId === j.id) {
-        showPhonePopup(title, body);
+      if (faqId) {
+        const existing = (SITE_DATA.faqs[roleFilter] || []).find(f => f.id === faqId);
+        if (!existing) return;
+        titleEl.textContent = 'Edit FAQ';
+        idInput.value = faqId;
+        origRoleInput.value = roleFilter;
+        targetSelect.value = roleFilter;
+        targetSelect.disabled = true;
+        qInput.value = existing.q;
+        aInput.value = existing.a;
+      } else {
+        titleEl.textContent = 'Add FAQ';
+        idInput.value = '';
+        origRoleInput.value = '';
+        targetSelect.disabled = false;
+        targetSelect.value = roleFilter;
+        qInput.value = '';
+        aInput.value = '';
       }
-      showToast(`Nudge sent to ${j.name}`);
-      pushPayloadToSheet({ action: 'nudge', token: j.token, email: j.email, subject: title, body });
+      openOverlay('faqEditorOverlay');
     }
 
+    function saveFaqFromModal(e) {
+      e.preventDefault();
+      const faqId = document.getElementById('editFaqId').value;
+      const origRole = document.getElementById('editFaqOriginalRole').value;
+      const target = document.getElementById('modalFaqTargetRole').value;
+      const q = document.getElementById('modalFaqQuestion').value.trim();
+      const a = document.getElementById('modalFaqAnswer').value.trim();
+      if (!q || !a) return;
+
+      if (faqId && origRole) {
+        const item = (SITE_DATA.faqs[origRole] || []).find(f => f.id === faqId);
+        if (item) {
+          item.q = q;
+          item.a = a;
+        }
+        showToast('FAQ updated');
+      } else {
+        const stamp = Date.now();
+        if (target === 'new_joinee' || target === 'both') {
+          SITE_DATA.faqs.new_joinee.unshift({ id: 'faq_nj_' + stamp, q, a });
+        }
+        if (target === 'intern' || target === 'both') {
+          SITE_DATA.faqs.intern.unshift({ id: 'faq_in_' + stamp, q, a });
+        }
+        if (target !== 'both') window._masterFaqRole = target;
+        showToast('FAQ published');
+      }
+
+      closeOverlay('faqEditorOverlay');
+      renderAll();
+    }
+
+    function deleteFaqFromTeams(role, faqId) {
+      SITE_DATA.faqs[role] = (SITE_DATA.faqs[role] || []).filter(f => f.id !== faqId);
+      renderAll();
+      showToast('FAQ removed');
+    }
+
+    function setTeamsFilter(f) { teamsFilter = f; renderTeamsContent(); }
+    function getFilteredTeamsJoinees() {
+      const q = teamsSearch.trim().toLowerCase();
+      return joinees
+        .map(j => ({ j, ev: evaluateJoinee(j) }))
+        .filter(({ j, ev }) => {
+          if (teamsFilter === 'new_joinee' && j.role !== 'new_joinee') return false;
+          if (teamsFilter === 'intern' && j.role !== 'intern') return false;
+          if (teamsFilter === 'overdue' && !ev.isOverdue) return false;
+          if (teamsFilter === 'cleared' && !ev.isCleared) return false;
+          if (!q) return true;
+          return [j.name, j.empId, j.token, j.email, j.doj].some(v => v.toLowerCase().includes(q));
+        });
+    }
+
+    function renderTeamsTrackerRows() {
+      const tbody = document.getElementById('teamsTrackerTbody');
+      if (!tbody) return;
+      const filtered = getFilteredTeamsJoinees();
+
+      tbody.innerHTML = filtered.length ? filtered.map(({ j, ev }) => {
+        const isPhone = j.id === activeJoineeId;
+        return `
+          <tr class="${isPhone ? 'active-sync-row' : ''}">
+            <td>
+              <div style="font-weight:700;color:#0F172A;">${escapeHtml(j.name)} ${isPhone ? '<span class="badge badge-teams" style="margin-left:4px;">Phone</span>' : ''}</div>
+              <div style="font-size:10px;color:#64748B;">${escapeHtml(j.empId)} · <span style="font-family:monospace;">${escapeHtml(j.token)}</span></div>
+            </td>
+            <td><span class="badge ${j.role === 'intern' ? 'badge-blue' : 'badge-teams'}">${j.role === 'intern' ? 'Intern' : 'Joinee'}</span></td>
+            <td style="white-space:nowrap;">${escapeHtml(j.doj)}</td>
+            <td style="white-space:nowrap;"><span class="badge ${ev.docDone === ev.docTotal ? 'badge-emerald' : 'badge-amber'}">${ev.docDone}/${ev.docTotal}</span></td>
+            <td>
+              <div class="mini-bar-wrap">
+                <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${ev.pct}%;"></div></div>
+                <span style="font-size:10.5px;font-weight:600;">${ev.doneCount}/${ev.totalCount}</span>
+              </div>
+            </td>
+            <td><span class="badge ${ev.statusBadge}">${ev.statusLabel}</span></td>
+            <td>
+              <div style="display:flex;gap:4px;">
+                <button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="launchJoineePhone('${j.id}')">${isPhone ? 'Open' : 'View'}</button>
+                <button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="openEditCandidateModal('${j.id}')">Edit</button>
+                ${!ev.isCleared ? `<button class="teams-btn-secondary" style="height:25px;font-size:10px;padding:0 7px;" onclick="sendSingleNudge('${j.id}')">Nudge</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="7" style="text-align:center;padding:20px;color:#64748B;">No matches.</td></tr>`;
+    }
+
+    function onTeamsSearch(v) {
+      teamsSearch = v;
+      if (typeof renderTeamsTrackerRows === 'function') {
+        renderTeamsTrackerRows();
+      } else if (typeof renderTeamsContent === 'function') {
+        renderTeamsContent();
+      }
+    }
+
+    function publishBroadcastFromTeams() {
+      const input = document.getElementById('masterBroadcastInput');
+      const val = input ? input.value.trim() : '';
+      if (!val) return;
+
+      broadcastLockUntil = Date.now() + 7000;
+      lastBroadcastRaw = val;
+
+      const parts = val.split(':');
+      activeBroadcastHtml = parts.length > 1
+        ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
+        : `<strong>Update:</strong> ${escapeHtml(val)}`;
+      broadcastDismissed = false;
+      localStorage.setItem('tngl_broadcast_text', val);
+      renderMobileApp();
+      postToGoogleSheet({ action: 'setBroadcast', broadcast: val });
+      showToast('Banner published');
+    }
+
+    function resetBroadcastDefault() {
+      const defaultPlain = SITE_DATA.defaultBroadcast.replace(/<[^>]+>/g, '');
+      broadcastLockUntil = Date.now() + 7000;
+      lastBroadcastRaw = defaultPlain;
+
+      activeBroadcastHtml = SITE_DATA.defaultBroadcast;
+      broadcastDismissed = false;
+      localStorage.removeItem('tngl_broadcast_text');
+      renderMobileApp();
+      renderTeamsContent();
+      postToGoogleSheet({ action: 'setBroadcast', broadcast: defaultPlain });
+      showToast('Banner reset');
+    }
+
+    // ==================== 6:00 PM AUTO-NUDGE & BOTTLENECK RESOLVER ====================
     function openNudgeAuditModal() {
-      const overdue = state.joinees.map(j => {
-        const dayNum = getDaysSinceDoj(j.doj);
-        const expected = getExpectedStepsForDay(j.role, dayNum);
-        const missing = expected.filter(s => !(j.completedSteps || []).includes(s.id));
-        return { joinee: j, dayNum, missing };
-      }).filter(item => item.missing.length > 0);
+      const overdueItems = joinees
+        .map(j => ({ j, ev: evaluateJoinee(j) }))
+        .filter(x => x.ev.isOverdue && x.ev.missedSteps.length > 0);
 
       const body = document.getElementById('nudgeAuditBody');
-      if (!overdue.length) {
-        body.innerHTML = `<div class="empty-state">No overdue clearances detected for today's 6:00 PM run.</div>`;
+      if (!overdueItems.length) {
+        body.innerHTML = `
+          <div class="empty-state">No overdue candidates right now.</div>
+          <button class="teams-btn-secondary" style="width:100%;justify-content:center;margin-top:10px;" onclick="closeOverlay('nudgeAuditOverlay')">Close</button>
+        `;
       } else {
         body.innerHTML = `
           <div style="font-size:11px;color:#475569;margin-bottom:8px;">
-            Found <strong>${overdue.length}</strong> candidate${overdue.length > 1 ? 's' : ''} behind schedule:
+            <strong>${overdueItems.length} overdue</strong> · Sends phone alert &amp; email
           </div>
-          ${overdue.map(o => `
-            <div class="nudge-preview-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <strong style="font-size:11.5px;">${escapeHtml(o.joinee.name)}</strong>
-                <span class="badge badge-amber">Day ${o.dayNum} · ${o.missing.length} overdue</span>
+          ${overdueItems.map(({ j, ev }) => {
+            const visibleSteps = ev.missedSteps.slice(0, 2);
+            const extraCount = ev.missedSteps.length - visibleSteps.length;
+            return `
+              <div class="nudge-preview-box" style="padding:8px 10px;margin-bottom:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:11.5px;color:#0F172A;">${escapeHtml(j.name)} <span style="font-weight:500;color:#64748B;">(${escapeHtml(j.empId)})</span></strong>
+                  <span class="badge badge-crimson">Day ${ev.currentOnboardingDay} · ${ev.missedSteps.length} Due</span>
+                </div>
+                <div style="font-size:10px;color:#64748B;margin-top:2px;">To: ${escapeHtml(j.email || 'Not provided')}</div>
+                <div class="nudge-email-snippet" style="margin-top:5px;padding:6px 8px;">
+                  ${visibleSteps.map(ms => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 0;">
+                      <span style="font-weight:600;color:#0F172A;">${escapeHtml(ms.title)}</span>
+                      <span style="font-size:10px;color:#64748B;white-space:nowrap;">Ext. ${escapeHtml(ms.deskExt)}</span>
+                    </div>
+                  `).join('')}
+                  ${extraCount > 0 ? `<div style="font-size:10px;color:#64748B;margin-top:3px;">+${extraCount} more step(s) included in email</div>` : ''}
+                </div>
               </div>
-              <div class="nudge-email-snippet">
-                <strong>To:</strong> ${escapeHtml(o.joinee.email)}<br/>
-                <strong>Pending:</strong> ${escapeHtml(o.missing.map(m => m.title).join(', '))}
-              </div>
-            </div>
-          `).join('')}
-          <button class="teams-btn-primary" style="width:100%;justify-content:center;margin-top:6px;" onclick="executeBatchNudge()">
-            Send All ${overdue.length} Reminders Now
-          </button>
+            `;
+          }).join('')}
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn-outline" onclick="closeOverlay('nudgeAuditOverlay')">Cancel</button>
+            <button class="teams-btn-primary" style="justify-content:center;" onclick="dispatch6pmNudges(${overdueItems.length})">Send ${overdueItems.length} Nudges</button>
+          </div>
         `;
       }
       openOverlay('nudgeAuditOverlay');
     }
 
-    function executeBatchNudge() {
-      let count = 0;
-      state.joinees.forEach(j => {
-        const dayNum = getDaysSinceDoj(j.doj);
-        const expected = getExpectedStepsForDay(j.role, dayNum);
-        const missing = expected.filter(s => !(j.completedSteps || []).includes(s.id));
-        if (missing.length) {
-          count++;
-          const title = '6:00 PM Overdue Nudge';
-          const msg = `Reminder: ${missing[0].title} is overdue. Please complete it at ${missing[0].location}.`;
-          j.notifications = j.notifications || [];
-          j.notifications.unshift({ id: uid('n'), title, body: msg, time: nowTimeLabel(), unread: true });
-          if (state.activeJoineeId === j.id) showPhonePopup(title, msg);
-          pushPayloadToSheet({ action: 'nudge', token: j.token, email: j.email, subject: title, body: msg });
+    function dispatch6pmNudges(expectedCount) {
+      const overdueItems = joinees
+        .map(j => ({ j, ev: evaluateJoinee(j) }))
+        .filter(x => x.ev.isOverdue && x.ev.missedSteps.length > 0);
+
+      if (!overdueItems.length) {
+        closeOverlay('nudgeAuditOverlay');
+        showToast('No overdue candidates to nudge');
+        return;
+      }
+
+      const count = overdueItems.length;
+      const names = overdueItems.map(x => x.j.name).join(', ');
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      localEditLockUntil = Date.now() + 8000;
+
+      overdueItems.forEach(({ j, ev }) => {
+        const missedSummary = ev.missedSteps.map(ms => ms.title).join(' & ');
+        const title = ev.missedSteps.length > 1
+          ? `Overdue (${ev.missedSteps.length} steps)`
+          : `Overdue: ${ev.missedSteps[0].title}`;
+
+        const msg = ev.missedSteps
+          .map(ms => `${ms.title} → ${ms.location} (${ms.timings}) · Carry: ${ms.docs}`)
+          .join(' | ');
+
+        pushJoineeNotification(j.id, title, msg, true);
+
+        if (j.email) {
+          const emailStepsBlock = ev.missedSteps
+            .map((ms, idx) => `${idx + 1}. ${ms.title}\n   Where & When: ${ms.location} (${ms.timings})\n   Carry: ${ms.docs}\n   Ext.: ${ms.deskExt}`)
+            .join('\n\n');
+
+          sendNudgeEmailViaSheet(
+            j.email,
+            `Action Required (${ev.missedSteps.length} Overdue): ${missedSummary} — JSW Energy TNGL`,
+            `Hi ${j.name},\n\nYou are on Day ${ev.currentOnboardingDay} and have ${ev.missedSteps.length} pending step(s) from earlier days:\n\n${emailStepsBlock}\n\nYour link: ${getPersonalQrUrl(j)}\n\nSite HR · JSW Energy TNGL`
+          );
         }
+
+        syncJoineeToSheet(j, false);
       });
 
-      state.alerts.unshift({
-        id: uid('al'),
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
         type: '6:00 PM Nudge',
-        badge: 'badge-amber',
-        title: `Batch Nudge Sent (${count} candidates)`,
-        body: `Automated 6:00 PM overdue check dispatched in-app alerts & email reminders.`,
-        time: nowTimeLabel(),
-        resolved: true
+        urgent: true,
+        resolved: false,
+        time: nowTime,
+        title: `Nudges Sent to ${count}`,
+        body: `Sent reminders and emails to ${names}.`
       });
+      syncAlertsToSheet();
 
-      persistLocalState();
       closeOverlay('nudgeAuditOverlay');
+      switchTeamsTab('alerts');
       renderAll();
-      showToast(`Sent ${count} overdue reminders`);
+      showToast(`Sent ${count} nudges`);
     }
 
     function openBottleneckModal() {
-      const bn = computeBottleneck();
-      const body = document.getElementById('bottleneckModalBody');
-      if (!bn) {
-        body.innerHTML = `<div class="empty-state">No bottlenecks currently detected.</div>`;
-      } else {
-        const names = bn.stuck.map(j => j.name).join(', ');
-        body.innerHTML = `
-          <div style="margin-bottom:10px;">
-            <span class="badge badge-amber">${bn.stuck.length} Stuck</span>
-            <div style="font-size:13px;font-weight:700;margin-top:4px;">${escapeHtml(bn.title)}</div>
-            <div style="font-size:11px;color:#475569;margin-top:2px;">Desk: ${escapeHtml(bn.step.location)} (Ext. ${escapeHtml(bn.step.deskExt)})</div>
-            <div style="font-size:11px;color:#334155;margin-top:6px;"><strong>Waiting:</strong> ${escapeHtml(names)}</div>
+      const b = computeTopBottleneck();
+      if (!b) return;
+      const namesList = b.stuckJoinees.map(x => `${x.joinee.name} (${x.joinee.empId})`).join(', ');
+      const stateKey = b.key;
+      const historyMap = bottleneckActionHistory[stateKey] || {};
+
+      const renderActionBadge = (key, defaultLabel, defaultBadgeClass) => {
+        const entry = historyMap[key];
+        if (!entry) return `<span class="badge ${defaultBadgeClass}">${defaultLabel}</span>`;
+        return `<span class="badge badge-emerald">Sent ${entry.count}x</span>`;
+      };
+
+      const renderActionMeta = (key, baseDesc) => {
+        const entry = historyMap[key];
+        if (!entry) return baseDesc;
+        return `${baseDesc}<div style="margin-top:4px;font-size:10px;font-weight:600;color:var(--emerald);">Sent ${entry.lastTime} (${entry.stuckCount} stuck)</div>`;
+      };
+
+      const hasAnyHistory = Object.keys(historyMap).length > 0;
+
+      document.getElementById('bottleneckModalBody').innerHTML = `
+        <div class="nudge-preview-box" style="background:#FFFBEB;border-color:#FCD34D;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div style="font-size:12.5px;font-weight:700;color:#0F172A;">${escapeHtml(b.shortName)} · ${b.stuckJoinees.length} Stuck</div>
+            <span class="badge badge-amber">Ext. ${b.deskExt}</span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <button class="bn-action-card" onclick="nudgeBottleneckGroup()">
-              <div>
-                <div style="font-size:11.5px;font-weight:700;">Nudge All ${bn.stuck.length} Waiting Candidates</div>
-                <div style="font-size:10.5px;color:#64748B;">Push instant reminder to their Joinee App</div>
-              </div>
-              <span class="badge badge-teams">Run →</span>
-            </button>
-            <button class="bn-action-card" onclick="copyText('Hi Desk Team (Ext. ${escapeHtml(bn.step.deskExt)}), ${bn.stuck.length} candidates are awaiting ${escapeHtml(bn.title)}: ${escapeHtml(names)}.', 'Escalation note copied')">
-              <div>
-                <div style="font-size:11.5px;font-weight:700;">Copy Desk Escalation Note</div>
-                <div style="font-size:10.5px;color:#64748B;">Share with Ext. ${escapeHtml(bn.step.deskExt)} on Teams</div>
-              </div>
-              <span class="badge badge-blue">Copy</span>
-            </button>
-          </div>
-        `;
-      }
+          <div style="font-size:11px;color:#475569;margin-top:3px;">${escapeHtml(b.location)} · ${escapeHtml(b.timings)}</div>
+          <div style="font-size:10.5px;color:#334155;margin-top:4px;"><strong>Pending:</strong> ${escapeHtml(namesList)}</div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <span style="font-size:10.5px;font-weight:600;color:#64748B;">Quick actions:</span>
+          ${hasAnyHistory ? `<button type="button" onclick="resetBottleneckHistory('${stateKey}')" style="font-size:10px;font-weight:600;color:var(--crimson);text-decoration:underline;">Reset</button>` : ''}
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="bn-action-card ${historyMap.slot ? 'done' : ''}" onclick="executeBottleneckAction('slot')">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">1. Fast-Track Slot Banner &amp; Alert</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('slot', `Updates top banner and alerts ${b.stuckJoinees.length} pending.`)}</div>
+            </div>
+            ${renderActionBadge('slot', 'Run', 'badge-teams')}
+          </button>
+
+          <button class="bn-action-card ${historyMap.desk_email ? 'done' : ''}" onclick="executeBottleneckAction('desk_email')">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">2. Send List to Desk (${b.stuckJoinees.length})</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('desk_email', `Shares pending names with <strong>${escapeHtml(b.location)}</strong>.`)}</div>
+            </div>
+            ${renderActionBadge('desk_email', 'Run', 'badge-blue')}
+          </button>
+
+          <button class="bn-action-card ${historyMap.doc_nudge ? 'done' : ''}" onclick="executeBottleneckAction('doc_nudge')">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11.5px;font-weight:700;color:#0F172A;">3. Remind About Required Docs</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">${renderActionMeta('doc_nudge', `Alerts pending to bring: <em>${escapeHtml(b.docs)}</em>.`)}</div>
+            </div>
+            ${renderActionBadge('doc_nudge', 'Run', 'badge-blue')}
+          </button>
+        </div>
+
+        <button class="btn-outline" style="width:100%;margin-top:10px;" onclick="closeOverlay('bottleneckOverlay')">Close</button>
+      `;
       openOverlay('bottleneckOverlay');
     }
 
-    function nudgeBottleneckGroup() {
-      const bn = computeBottleneck();
-      if (!bn) return;
-      bn.stuck.forEach(j => sendSingleNudge(j.id));
-      closeOverlay('bottleneckOverlay');
+    function resetBottleneckHistory(stateKey) {
+      delete bottleneckActionHistory[stateKey];
+      openBottleneckModal();
+      showToast('Reset');
     }
 
-    /* ==================== ROSTER MANAGEMENT (ADD / EDIT / IMPORT / CSV) ==================== */
-    function openManageRosterModal() {
+    function executeBottleneckAction(actionType) {
+      const b = computeTopBottleneck();
+      if (!b) return;
+      const names = b.stuckJoinees.map(x => x.joinee.name).join(', ');
+      if (!bottleneckActionHistory[b.key]) bottleneckActionHistory[b.key] = {};
+      const prevCount = bottleneckActionHistory[b.key][actionType] ? bottleneckActionHistory[b.key][actionType].count : 0;
+      const nextCount = prevCount + 1;
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      bottleneckActionHistory[b.key][actionType] = {
+        count: nextCount,
+        lastTime: nowTime,
+        stuckCount: b.stuckJoinees.length
+      };
+
+      const isFollowUp = nextCount > 1;
+      const prefixTag = isFollowUp ? `#${nextCount}` : 'Sent';
+      localEditLockUntil = Date.now() + 8000;
+
+      if (actionType === 'slot') {
+        const bannerPlain = `Fast-Track Slot: ${b.shortName} at ${b.location} today 2:30 PM`;
+        broadcastLockUntil = Date.now() + 7000;
+        lastBroadcastRaw = bannerPlain;
+        activeBroadcastHtml = `<strong>Fast-Track Slot:</strong> ${escapeHtml(b.shortName)} at ${escapeHtml(b.location)} today 2:30 PM`;
+        broadcastDismissed = false;
+        localStorage.setItem('tngl_broadcast_text', bannerPlain);
+        postToGoogleSheet({ action: 'setBroadcast', broadcast: bannerPlain });
+        b.stuckJoinees.forEach(({ joinee }) => {
+          pushJoineeNotification(
+            joinee.id,
+            `Fast-Track Slot · ${b.shortName}`,
+            `${b.location} (Ext. ${b.deskExt}) today 2:30 PM. Carry: ${b.docs}.`,
+            true
+          );
+          syncJoineeToSheet(joinee, false);
+        });
+        teamsAlerts.unshift({
+          id: 'al_' + Date.now(),
+          type: `Slot ${prefixTag}`,
+          urgent: isFollowUp,
+          resolved: false,
+          time: nowTime,
+          title: `Fast-Track Slot · ${b.shortName}`,
+          body: `Updated banner & alerted ${names} (${b.location}).`
+        });
+        showToast(`Slot alert sent (${b.stuckJoinees.length})`);
+      } else if (actionType === 'desk_email') {
+        teamsAlerts.unshift({
+          id: 'al_' + Date.now(),
+          type: `Desk List ${prefixTag}`,
+          urgent: isFollowUp,
+          resolved: false,
+          time: nowTime,
+          title: `Desk List Sent · ${b.location}`,
+          body: `Shared ${b.stuckJoinees.length} pending with ${b.location} (Ext. ${b.deskExt}): ${names}.`
+        });
+        showToast(`List sent to ${b.location}`);
+      } else {
+        b.stuckJoinees.forEach(({ joinee }) => {
+          pushJoineeNotification(
+            joinee.id,
+            `Docs Needed · ${b.shortName}`,
+            `${b.location} (${b.timings}) · Carry: ${b.docs}.`,
+            true
+          );
+          syncJoineeToSheet(joinee, false);
+        });
+        teamsAlerts.unshift({
+          id: 'al_' + Date.now(),
+          type: `Doc Reminder ${prefixTag}`,
+          urgent: isFollowUp,
+          resolved: false,
+          time: nowTime,
+          title: `Doc Reminder (${b.stuckJoinees.length})`,
+          body: `Reminded ${names} to carry ${b.docs}.`
+        });
+        showToast(`Doc reminder sent (${b.stuckJoinees.length})`);
+      }
+
+      syncAlertsToSheet();
+      renderAll();
+      openBottleneckModal();
+    }
+
+    // ==================== MANAGE / EDIT / REMOVE / IMPORT JOINEES & ALERTS ====================
+    function openManageImportModal() {
       renderManageRosterList();
       openOverlay('addJoineeOverlay');
     }
 
     function renderManageRosterList() {
-      const list = document.getElementById('manageRosterList');
-      if (!list) return;
-      list.innerHTML = state.joinees.map(j => `
-        <div style="border:1px solid #E2E8F0;border-radius:8px;padding:7px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      const box = document.getElementById('manageRosterList');
+      if (!box) return;
+      if (!joinees.length) {
+        box.innerHTML = `<div class="empty-state" style="padding:12px;">No candidates yet.</div>`;
+        return;
+      }
+      box.innerHTML = joinees.map(j => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;">
           <div style="min-width:0;">
-            <div style="font-size:11.5px;font-weight:700;color:#0F172A;">${escapeHtml(j.name)} <span style="font-weight:500;color:#64748B;">(${escapeHtml(j.code)})</span></div>
+            <div style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(j.name)} <span style="font-weight:500;color:#64748B;">(${escapeHtml(j.empId)})</span></div>
             <div style="font-size:10px;color:#64748B;">${j.role === 'intern' ? 'Intern' : 'New Joinee'} · ${escapeHtml(j.doj)}</div>
           </div>
-          <div style="display:flex;gap:5px;">
-            <button class="teams-btn-secondary" style="padding:3px 7px;font-size:10px;" onclick="closeOverlay('addJoineeOverlay');openEditCandidateModal('${j.id}')">Edit</button>
-            <button class="btn-danger-soft" style="padding:3px 7px;font-size:10px;" onclick="deleteCandidateById('${j.id}')">✕</button>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="teams-btn-secondary" style="height:24px;font-size:10px;padding:0 7px;" onclick="closeOverlay('addJoineeOverlay');openEditCandidateModal('${j.id}')">Edit</button>
+            <button type="button" class="btn-danger-soft" style="height:24px;font-size:10px;padding:0 7px;" onclick="removeCandidateById('${j.id}')">Remove</button>
           </div>
         </div>
       `).join('');
     }
 
-    function addNewJoineeFromTeams(e) {
-      e.preventDefault();
-      const name = document.getElementById('newJoineeName').value.trim();
-      const email = document.getElementById('newJoineeEmail').value.trim();
-      const role = normalizeRole(document.getElementById('newJoineeRole').value);
-      const doj = document.getElementById('newJoineeDoj').value.trim();
-      if (!name || !email) return;
-
-      const newCand = {
-        id: uid('j'),
-        token: generateToken(),
-        code: (role === 'intern' ? 'INT-' : 'NJ-') + Math.floor(2050 + Math.random() * 900),
-        name,
-        email,
-        role,
-        doj,
-        completedSteps: [],
-        docsChecked: [],
-        notifications: [{
-          id: uid('n_wel'),
-          title: 'Welcome to JSW Energy TNGL',
-          body: 'Your personal onboarding checklist is ready. Start with Day 1 Gate Pass.',
-          time: nowTimeLabel(),
-          unread: true
-        }]
-      };
-
-      state.joinees.unshift(newCand);
-      state.activeJoineeId = newCand.id;
-      state.portalPreviewRole = null;
-      persistLocalState();
-      renderManageRosterList();
-      renderAll();
-      e.target.reset();
-      document.getElementById('newJoineeDoj').value = '03 Dec 2026';
-      showToast(`Added ${name} & synced`);
-      syncJoineeToSheet(newCand, 'create');
-    }
-
-    function downloadImportTemplateCsv() {
-      const csv = 'Name,Email,Role,DOJ\nVikram Rao,vikram.rao@jsw.in,new_joinee,03 Dec 2026\nNeha Gupta,neha.gupta@jsw.in,intern,04 Dec 2026\n';
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'JSW_TNGL_Import_Template.csv';
-      a.click();
-    }
-
-    function importBulkExcel() {
-      const raw = document.getElementById('bulkExcelInput').value.trim();
-      if (!raw) return;
-      const lines = raw.split(/\r?\n/).filter(Boolean);
-      let added = 0;
-
-      lines.forEach(line => {
-        const parts = line.split(/[,\t]+/).map(s => s.trim());
-        if (parts.length < 2 || parts[0].toLowerCase() === 'name') return;
-        const name = parts[0];
-        const email = parts[1];
-        const role = normalizeRole(parts[2]);
-        const doj = parts[3] || '03 Dec 2026';
-
-        const cand = {
-          id: uid('j'),
-          token: generateToken(),
-          code: (role === 'intern' ? 'INT-' : 'NJ-') + Math.floor(2100 + Math.random() * 800),
-          name,
-          email,
-          role,
-          doj,
-          completedSteps: [],
-          docsChecked: [],
-          notifications: []
-        };
-        state.joinees.unshift(cand);
-        syncJoineeToSheet(cand, 'create');
-        added++;
-      });
-
-      if (added) {
-        document.getElementById('bulkExcelInput').value = '';
-        persistLocalState();
-        renderManageRosterList();
-        renderAll();
-        showToast(`Imported ${added} candidate${added > 1 ? 's' : ''}`);
-      } else {
-        showToast('No valid rows found');
-      }
-    }
-
     function openEditCandidateModal(id) {
-      const j = state.joinees.find(x => x.id === id);
+      const j = joinees.find(x => x.id === id);
       if (!j) return;
       document.getElementById('editCandId').value = j.id;
       document.getElementById('editCandName').value = j.name;
       document.getElementById('editCandEmail').value = j.email;
       document.getElementById('editCandRole').value = j.role;
       document.getElementById('editCandDoj').value = j.doj;
-      document.getElementById('editCandidateSub').textContent = `${j.code} · ${j.token}`;
+      document.getElementById('editCandidateSub').textContent = `${j.empId} · ${j.token}`;
       openOverlay('editCandidateOverlay');
     }
 
     function saveEditedCandidate(e) {
       e.preventDefault();
       const id = document.getElementById('editCandId').value;
-      const j = state.joinees.find(x => x.id === id);
+      const j = joinees.find(x => x.id === id);
       if (!j) return;
-
-      const newRole = normalizeRole(document.getElementById('editCandRole').value);
-      if (j.role !== newRole) {
-        j.completedSteps = [];
-        j.docsChecked = [];
-      }
+      localEditLockUntil = Date.now() + 8000;
       j.name = document.getElementById('editCandName').value.trim();
       j.email = document.getElementById('editCandEmail').value.trim();
-      j.role = newRole;
-      j.doj = document.getElementById('editCandDoj').value.trim();
-      state.portalPreviewRole = null;
-
-      persistLocalState();
+      j.role = document.getElementById('editCandRole').value;
+      j.doj = formatCleanDoj(document.getElementById('editCandDoj').value.trim());
+      j.daysSinceDoj = computeDaysSinceDoj(j.doj, j.daysSinceDoj);
+      syncJoineeToSheet(j, false);
       closeOverlay('editCandidateOverlay');
       renderAll();
-      showToast('Candidate updated');
-      syncJoineeToSheet(j, 'upsert');
+      showToast(`Saved ${j.name}`);
     }
 
     function openQrFromEdit() {
@@ -3412,102 +3355,548 @@ ${names}`, '8:00 AM Gate Roster logged & copied');
     function deleteCandidateFromEdit() {
       const id = document.getElementById('editCandId').value;
       closeOverlay('editCandidateOverlay');
-      deleteCandidateById(id);
+      removeCandidateById(id);
     }
 
-    function deleteCandidateById(id) {
-      if (state.joinees.length <= 1) {
-        showToast('Keep at least 1 active candidate');
+    function removeCandidateById(id) {
+      if (joinees.length <= 1) {
+        showToast('Keep at least one record');
         return;
       }
-      const target = state.joinees.find(x => x.id === id);
-      if (!target) return;
-      state.joinees = state.joinees.filter(x => x.id !== id);
-      if (!state.deletedTokens.includes(target.token)) state.deletedTokens.push(target.token);
-      if (state.activeJoineeId === id) {
-        state.activeJoineeId = state.joinees[0].id;
-        state.portalPreviewRole = null;
+      const idx = joinees.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      localEditLockUntil = Date.now() + 8000;
+      const removed = joinees[idx];
+      joinees.splice(idx, 1);
+      deleteJoineeFromSheet(removed.token);
+      if (activeJoineeId === id) {
+        activeJoineeId = joinees[0].id;
       }
-
-      persistLocalState();
       renderManageRosterList();
       renderAll();
-      showToast(`Removed ${target.name}`);
-      pushPayloadToSheet({ action: 'delete', token: target.token });
+      showToast(`Removed ${removed.name}`);
     }
 
-    function exportTrackerCsv() {
-      const headers = ['Code', 'Token', 'Name', 'Email', 'Role', 'DOJ', 'Progress%', 'NextPendingStep'];
-      const rows = state.joinees.map(j => {
-        const stats = getProgressStats(j, j.role);
-        return [
-          j.code, j.token, j.name, j.email, j.role, j.doj, stats.pct + '%',
-          stats.nextStep ? stats.nextStep.title : 'Cleared'
-        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
-      });
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `JSW_TNGL_Onboarding_Tracker_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      showToast('Exported CSV');
-    }
-
-    /* ==================== FAQ EDITOR MODAL ==================== */
-    function openFaqEditorModal(faqId, role) {
-      const isEdit = Boolean(faqId && role);
-      document.getElementById('faqModalTitle').textContent = isEdit ? 'Edit FAQ' : 'Add FAQ';
-      document.getElementById('editFaqId').value = faqId || '';
-      document.getElementById('editFaqOriginalRole').value = role || '';
-
-      if (isEdit) {
-        const item = (state.faqs[role] || []).find(f => f.id === faqId);
-        if (!item) return;
-        document.getElementById('modalFaqTargetRole').value = role;
-        document.getElementById('modalFaqQuestion').value = item.q;
-        document.getElementById('modalFaqAnswer').value = item.a;
-      } else {
-        document.getElementById('modalFaqTargetRole').value = 'new_joinee';
-        document.getElementById('modalFaqQuestion').value = '';
-        document.getElementById('modalFaqAnswer').value = '';
-      }
-      openOverlay('faqEditorOverlay');
-    }
-
-    function saveFaqFromModal(e) {
+    function addNewJoineeFromTeams(e) {
       e.preventDefault();
-      const editId = document.getElementById('editFaqId').value;
-      const origRole = document.getElementById('editFaqOriginalRole').value;
-      const targetRole = document.getElementById('modalFaqTargetRole').value;
-      const q = document.getElementById('modalFaqQuestion').value.trim();
-      const a = document.getElementById('modalFaqAnswer').value.trim();
-      if (!q || !a) return;
+      const name = document.getElementById('newJoineeName').value.trim();
+      const email = document.getElementById('newJoineeEmail').value.trim();
+      const role = document.getElementById('newJoineeRole').value;
+      const doj = formatCleanDoj(document.getElementById('newJoineeDoj').value.trim());
+      const token = generateToken();
+      const empId = (role === 'intern' ? 'INT-' : 'GET-') + Math.floor(4200 + Math.random() * 700);
 
-      if (editId && origRole && state.faqs[origRole]) {
-        state.faqs[origRole] = state.faqs[origRole].filter(f => f.id !== editId);
+      localEditLockUntil = Date.now() + 8000;
+
+      const newJ = {
+        id: 'j_' + Date.now(),
+        token,
+        name,
+        empId,
+        email,
+        role,
+        doj,
+        daysSinceDoj: computeDaysSinceDoj(doj, 0),
+        docs: {},
+        steps: {},
+        notifications: [
+          { id: 'n_' + Date.now(), title: 'Welcome to JSW TNGL', body: 'Complete your documents before Gate 1.', time: 'Just now', unread: true, urgent: false }
+        ]
+      };
+      joinees.unshift(newJ);
+      activeJoineeId = newJ.id;
+      syncJoineeToSheet(newJ, true);
+
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: 'Welcome Sent',
+        urgent: false,
+        resolved: false,
+        time: 'Just now',
+        title: `Link Sent to ${name}`,
+        body: `Token ${token} (${empId}) sent to ${email}.`
+      });
+      syncAlertsToSheet();
+
+      closeOverlay('addJoineeOverlay');
+      e.target.reset();
+      document.getElementById('newJoineeDoj').value = '03 Dec 2026';
+      renderAll();
+      showToast(`Added ${name}`);
+    }
+
+    function downloadImportTemplateCsv() {
+      const rows = [
+        ['Name', 'Email', 'Role', 'DOJ'],
+        ['Vikram Rao', 'vikram.rao@jsw.in', 'new_joinee', '03 Dec 2026'],
+        ['Neha Joshi', 'neha.joshi@college.edu', 'intern', '03 Dec 2026']
+      ];
+
+      const csv = rows
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\r\n');
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'TNGL_Onboarding_Import_Template.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Template downloaded');
+    }
+
+    function importBulkExcel() {
+      const textarea = document.getElementById('bulkExcelInput');
+      const raw = textarea ? textarea.value.trim() : '';
+      if (!raw) {
+        showToast('Paste at least one row');
+        return;
       }
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let count = 0;
 
-      const rolesToAdd = targetRole === 'both' ? ['new_joinee', 'intern'] : [targetRole];
-      rolesToAdd.forEach(r => {
-        state.faqs[r] = state.faqs[r] || [];
-        state.faqs[r].unshift({ id: uid(`faq_${r}`), q, a });
+      localEditLockUntil = Date.now() + 8000;
+
+      lines.forEach((line, i) => {
+        const parts = line.split(/[,\t]/).map(p => p.trim().replace(/^"|"$/g, ''));
+        if (parts.length < 2 || !parts[0]) return;
+        if (i === 0 && parts[0].toLowerCase() === 'name' && parts[1].toLowerCase().includes('email')) return;
+
+        const name = parts[0];
+        const email = parts[1] || 'joinee@jsw.in';
+        const roleRaw = (parts[2] || '').toLowerCase();
+        const role = roleRaw.includes('intern') ? 'intern' : 'new_joinee';
+        const doj = formatCleanDoj(parts[3] || '03 Dec 2026');
+        const token = generateToken();
+        const empId = (role === 'intern' ? 'INT-' : 'GET-') + Math.floor(4200 + Math.random() * 700);
+        const created = {
+          id: 'j_' + Date.now() + '_' + count,
+          token,
+          name,
+          empId,
+          email,
+          role,
+          doj,
+          daysSinceDoj: computeDaysSinceDoj(doj, 0),
+          docs: {},
+          steps: {},
+          notifications: [
+            { id: 'n_' + Date.now() + '_' + count, title: 'Welcome to JSW TNGL', body: 'Your link is ready.', time: 'Just now', unread: true, urgent: false }
+          ]
+        };
+        joinees.unshift(created);
+        syncJoineeToSheet(created, true);
+        count++;
       });
 
-      persistLocalState();
-      closeOverlay('faqEditorOverlay');
+      if (!count) {
+        showToast('Format: Name, Email, intern/new_joinee, DOJ');
+        return;
+      }
+
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: 'Import',
+        urgent: false,
+        resolved: false,
+        time: 'Just now',
+        title: `Imported ${count}`,
+        body: `Added ${count} candidates and sent links.`
+      });
+      syncAlertsToSheet();
+
+      textarea.value = '';
+      closeOverlay('addJoineeOverlay');
       renderAll();
-      showToast('FAQ saved');
+      showToast(`Imported ${count}`);
     }
 
-    function deleteFaq(faqId, role) {
-      state.faqs[role] = (state.faqs[role] || []).filter(f => f.id !== faqId);
-      persistLocalState();
+    function run8amGateRoster() {
+      const names = joinees.map(j => `${j.name} (${j.empId})`).join(', ');
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: '8:00 AM Roster',
+        urgent: false,
+        resolved: false,
+        time: 'Just now',
+        title: `Gate 1 Roster Sent (${joinees.length})`,
+        body: `Sent to ${SITE_DATA.securityRosterEmail}: ${names}.`
+      });
+      syncAlertsToSheet();
+      switchTeamsTab('alerts');
       renderAll();
-      showToast('FAQ deleted');
+      showToast(`Roster sent to ${SITE_DATA.securityRosterEmail}`);
     }
 
-    /* ==================== GOOGLE SHEET CONNECTION MODAL ==================== */
+    function sendSingleNudge(id) {
+      const j = joinees.find(x => x.id === id);
+      if (!j) return;
+      const ev = evaluateJoinee(j);
+      const stepTitle = ev.nextStep ? ev.nextStep.title : 'Site Clearance';
+      const stepLoc = ev.nextStep ? `${ev.nextStep.location} (${ev.nextStep.timings})` : 'Site HR Desk';
+      const stepDocs = ev.nextStep ? ev.nextStep.docs : 'Required ID & Offer Letter';
+
+      localEditLockUntil = Date.now() + 8000;
+
+      pushJoineeNotification(
+        j.id,
+        `Reminder: ${stepTitle}`,
+        `${stepLoc} · Carry: ${stepDocs}.`,
+        true
+      );
+      sendNudgeEmailViaSheet(
+        j.email,
+        `Action Required: ${stepTitle} — JSW Energy TNGL`,
+        `Hi ${j.name},\n\nPending step: ${stepTitle}\nWhere & When: ${stepLoc}\nCarry: ${stepDocs}\n\nYour link: ${getPersonalQrUrl(j)}\n\nSite HR · JSW Energy TNGL`
+      );
+      syncJoineeToSheet(j, false);
+
+      teamsAlerts.unshift({
+        id: 'al_' + Date.now(),
+        type: 'Nudge Sent',
+        urgent: false,
+        resolved: false,
+        time: 'Just now',
+        title: `Nudged ${j.name}`,
+        body: `Sent email and alert for "${stepTitle}".`
+      });
+      syncAlertsToSheet();
+      renderAll();
+      showToast(`Nudged ${j.name}`);
+    }
+
+    function syncAlertsToSheet() {
+      localEditLockUntil = Date.now() + 8000;
+      postToGoogleSheet({ action: 'syncAlerts', alerts: teamsAlerts });
+    }
+
+    function markAllAlertsResolved() {
+      teamsAlerts.forEach(a => { a.resolved = true; });
+      syncAlertsToSheet();
+      renderTeamsContent();
+      showToast('Cleared all alerts');
+    }
+
+    function resolveSingleAlert(id) {
+      const al = teamsAlerts.find(a => a.id === id);
+      if (!al) return;
+      al.resolved = true;
+      syncAlertsToSheet();
+      renderTeamsContent();
+      showToast('Cleared');
+    }
+
+    function deleteSingleAlert(id) {
+      teamsAlerts = teamsAlerts.filter(a => a.id !== id);
+      syncAlertsToSheet();
+      renderTeamsContent();
+      showToast('Deleted');
+    }
+
+    function clearResolvedAlerts() {
+      const before = teamsAlerts.length;
+      teamsAlerts = teamsAlerts.filter(a => !a.resolved);
+      if (before === teamsAlerts.length) {
+        showToast('Nothing cleared to remove');
+        return;
+      }
+      syncAlertsToSheet();
+      renderTeamsContent();
+      showToast('Removed cleared alerts');
+    }
+
+    function openReportModal() {
+      const catSelect = document.getElementById('reportCategory');
+      const detailsArea = document.getElementById('reportDetails');
+      if (catSelect && !catSelect.value) catSelect.value = 'Shuttle Timing';
+      if (detailsArea && catSelect && catSelect.value !== 'Missed Prior Step') detailsArea.value = '';
+      openOverlay('reportOverlay');
+    }
+
+    function submitReport(e) {
+      e.preventDefault();
+      const j = getActiveJoinee();
+      const cat = document.getElementById('reportCategory').value;
+      const details = document.getElementById('reportDetails').value.trim();
+      if (!details) return;
+
+      localEditLockUntil = Date.now() + 8000;
+
+      const alertItem = {
+        id: 'al_' + Date.now(),
+        type: cat === 'Missed Prior Step' ? 'Missed Step' : 'Update',
+        urgent: true,
+        resolved: false,
+        time: 'Just now',
+        title: `${cat} · ${j.name}`,
+        body: `"${details}" (${j.token})`
+      };
+
+      teamsAlerts.unshift(alertItem);
+      postToGoogleSheet({
+        action: 'reportUpdate',
+        alert: alertItem,
+        category: cat,
+        details,
+        joinee: { token: j.token, name: j.name, empId: j.empId, role: j.role }
+      });
+
+      closeOverlay('reportOverlay');
+      renderTeamsContent();
+      showToast('Sent to HR');
+    }
+
+    // ==================== PHONE NOTIFICATIONS & REAL SCANNABLE QR ====================
+    function pushJoineeNotification(joineeId, title, body, urgent) {
+      const j = joinees.find(x => x.id === joineeId);
+      if (!j) return;
+      if (!j.notifications) j.notifications = [];
+      j.notifications.unshift({
+        id: 'n_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        title,
+        body,
+        time: 'Just now · HR',
+        unread: true,
+        urgent: !!urgent
+      });
+
+      if (joineeId === activeJoineeId) {
+        document.getElementById('phoneNotifTitle').textContent = title;
+        document.getElementById('phoneNotifBody').textContent = body;
+        const pop = document.getElementById('phoneNotifPopup');
+        pop.classList.add('visible');
+        clearTimeout(phonePopupTimer);
+        phonePopupTimer = setTimeout(() => pop.classList.remove('visible'), 6500);
+      }
+    }
+
+    function dismissPhonePopup() {
+      document.getElementById('phoneNotifPopup').classList.remove('visible');
+    }
+
+    function openNotifModal() {
+      dismissPhonePopup();
+      const j = getActiveJoinee();
+      const list = j.notifications || [];
+      document.getElementById('notifModalSub').textContent = `${j.name} · ${j.token}`;
+
+      const body = document.getElementById('notifModalBody');
+      if (!list.length) {
+        body.innerHTML = `<div class="empty-state">No reminders yet.</div>`;
+      } else {
+        body.innerHTML = list.map(n => `
+          <div class="notif-card ${n.unread ? 'unread' : ''}">
+            <div class="notif-card-head">
+              <strong style="font-size:12px;color:#0F172A;">${escapeHtml(n.title)}</strong>
+              <span class="badge ${n.urgent ? 'badge-crimson' : 'badge-blue'}">${n.unread ? 'New' : 'Read'}</span>
+            </div>
+            <div style="font-size:11.5px;color:#475569;line-height:1.45;">${escapeHtml(n.body)}</div>
+            <div style="font-size:10px;color:#94A3B8;margin-top:5px;">${escapeHtml(n.time)}</div>
+          </div>
+        `).join('') + `
+          <button class="btn-outline" style="width:100%;margin-top:4px;" onclick="markAllNotifsRead()">Mark all read</button>
+        `;
+      }
+      openOverlay('notifOverlay');
+    }
+
+    function markAllNotifsRead() {
+      const j = getActiveJoinee();
+      localEditLockUntil = Date.now() + 8000;
+      (j.notifications || []).forEach(n => { n.unread = false; });
+      syncJoineeToSheet(j, false);
+      renderMobileApp();
+      closeOverlay('notifOverlay');
+      showToast('Marked as read');
+    }
+
+    function getPersonalQrUrl(j) {
+      const isWebHosted = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const base = isWebHosted
+        ? (window.location.origin + window.location.pathname)
+        : 'https://tngl-hub.jsw.in/';
+      return `${base}?token=${encodeURIComponent(j.token)}&name=${encodeURIComponent(j.name)}&role=${encodeURIComponent(j.role)}`;
+    }
+
+    function openQrModal(optionalJoineeId) {
+      const j = optionalJoineeId ? (joinees.find(x => x.id === optionalJoineeId) || getActiveJoinee()) : getActiveJoinee();
+      activeQrJoineeId = j.id;
+      const url = getPersonalQrUrl(j);
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=0B2239&data=${encodeURIComponent(url)}`;
+
+      document.getElementById('qrTokenBadge').textContent = `Token: ${j.token}`;
+      document.getElementById('qrOwnerText').textContent = `${j.name} · ${j.role === 'intern' ? 'Intern' : 'New Joinee'}`;
+      document.getElementById('qrUrlText').textContent = url;
+      document.getElementById('qrCodeImg').src = qrApiUrl;
+      openOverlay('qrOverlay');
+    }
+
+    function copyActiveTokenUrl() {
+      copyText(document.getElementById('qrUrlText').textContent, 'Link copied');
+    }
+
+    function downloadActiveQr() {
+      const img = document.getElementById('qrCodeImg');
+      if (!img || !img.src) return;
+      const j = joinees.find(x => x.id === activeQrJoineeId) || getActiveJoinee();
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.target = '_blank';
+      a.download = `TNGL_QR_${j.token}.png`;
+      a.click();
+      showToast(`Opened QR for ${j.name}`);
+    }
+
+    function simulateQrScan() {
+      const targetId = activeQrJoineeId || activeJoineeId;
+      closeOverlay('qrOverlay');
+      isLockedByTokenUrl = true;
+      const exitBtn = document.getElementById('exitQrPreviewBtn');
+      if (exitBtn) exitBtn.style.display = 'inline-block';
+      launchJoineePhone(targetId);
+      const j = getActiveJoinee();
+      showToast(`Opened ${j.name}'s ${j.role === 'intern' ? 'Intern' : 'Joinee'} view`);
+    }
+
+    function exitSimulatedQrMode() {
+      isLockedByTokenUrl = false;
+      const exitBtn = document.getElementById('exitQrPreviewBtn');
+      if (exitBtn) exitBtn.style.display = 'none';
+      renderAll();
+      showToast('Exited QR view');
+    }
+
+    // ==================== OVERLAYS, CLIPBOARD & URL ROUTING ====================
+    function openOverlay(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeOverlay(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function dialExt(title, ext) {
+      copyText(ext, `${title} · Ext. ${ext}`);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Copied')).catch(() => fallbackCopy(text, successMsg));
+        return;
+      }
+      fallbackCopy(text, successMsg);
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied');
+      } catch (e) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function renderAll() {
+      renderMobileApp();
+      renderTeamsContent();
+    }
+
+    function parseUrlTokenOnBoot() {
+      const params = new URLSearchParams(window.location.search);
+      const tokenParam = params.get('token');
+      const nameParam = params.get('name');
+      const roleParam = params.get('role');
+      const viewParam = params.get('view');
+
+      if (viewParam === 'teams') {
+        currentViewMode = 'teams';
+        return;
+      }
+
+      if (tokenParam || roleParam) {
+        isLockedByTokenUrl = true;
+        currentViewMode = 'mobile';
+        const demoBar = document.querySelector('.demo-mode-bar');
+        if (demoBar) demoBar.classList.add('standalone-hidden');
+
+        if (tokenParam) {
+          let match = joinees.find(j => j.token.toLowerCase() === tokenParam.toLowerCase());
+          if (!match) {
+            match = {
+              id: 'j_url_' + Date.now(),
+              token: tokenParam,
+              name: nameParam || 'TNGL Joinee',
+              empId: roleParam === 'intern' ? 'INT-URL' : 'GET-URL',
+              email: '',
+              role: roleParam === 'intern' ? 'intern' : 'new_joinee',
+              doj: 'Today',
+              daysSinceDoj: 0,
+              docs: {},
+              steps: {},
+              notifications: []
+            };
+            joinees.unshift(match);
+          }
+          if (match) activeJoineeId = match.id;
+        } else if (roleParam) {
+          const matchRole = joinees.find(j => j.role === roleParam);
+          if (matchRole) activeJoineeId = matchRole.id;
+        }
+      }
+    }
+
+    // ==================== GOOGLE SHEETS LIVE SYNC HELPERS ====================
+    let isSyncingFromSheet = false;
+
+    function updateSheetButtonUi() {
+      const btn = document.getElementById('sheetSyncBtn');
+      if (!btn) return;
+      if (googleSheetUrl) {
+        btn.textContent = '● Sheet Live';
+        btn.style.background = '#0F766E';
+        btn.style.color = '#FFFFFF';
+      } else {
+        btn.textContent = 'Connect Sheet';
+        btn.style.background = 'rgba(16,185,129,0.2)';
+        btn.style.color = '#6EE7B7';
+      }
+    }
+
     function openSheetConnectModal() {
       document.getElementById('sheetWebAppInput').value = googleSheetUrl || '';
       openOverlay('sheetConnectOverlay');
@@ -3515,47 +3904,211 @@ ${names}`, '8:00 AM Gate Roster logged & copied');
 
     function saveGoogleSheetUrl(e) {
       e.preventDefault();
-      const url = document.getElementById('sheetWebAppInput').value.trim();
-      if (!url) return;
-      googleSheetUrl = url;
-      localStorage.setItem('tngl_sheet_url', url);
+      const val = document.getElementById('sheetWebAppInput').value.trim();
+      if (!val) return;
+      googleSheetUrl = val;
+      localStorage.setItem('tngl_sheet_url', val);
+      updateSheetButtonUi();
       closeOverlay('sheetConnectOverlay');
-      updateConnectivityUI();
-      forceSyncNow();
+      postToGoogleSheet({ action: 'syncAll', joinees });
+      showToast('Connected & syncing...');
     }
 
     function disconnectGoogleSheet() {
       googleSheetUrl = '';
       localStorage.removeItem('tngl_sheet_url');
+      updateSheetButtonUi();
       closeOverlay('sheetConnectOverlay');
-      updateConnectivityUI();
-      showToast('Disconnected Google Sheet');
+      showToast('Disconnected sheet');
     }
 
-    /* ==================== MASTER RENDER & INIT ==================== */
-    function renderAll() {
-      renderChecklistTab();
-      renderSiteTab();
-      renderTownshipTab();
-      renderHelpdeskTab();
-      updateNotifBadge();
-      updateConnectivityUI();
-      renderTeamsView();
+    function postToGoogleSheet(payload) {
+      if (!googleSheetUrl) return;
+      fetch(googleSheetUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
     }
 
-    window.addEventListener('online', () => {
-      updateConnectivityUI();
-      forceSyncNow(true);
+    function syncJoineeToSheet(j, sendWelcomeEmail) {
+      if (!googleSheetUrl || !j) return;
+      postToGoogleSheet({
+        action: 'upsert',
+        joinee: j,
+        sendWelcomeEmail: !!sendWelcomeEmail,
+        portalUrl: getPersonalQrUrl(j)
+      });
+    }
+
+    function deleteJoineeFromSheet(token) {
+      if (!googleSheetUrl || !token) return;
+      postToGoogleSheet({ action: 'delete', token });
+    }
+
+    function sendNudgeEmailViaSheet(email, subject, body) {
+      if (!googleSheetUrl || !email) return;
+      postToGoogleSheet({ action: 'nudge', email, subject, body });
+    }
+
+    async function loadFromGoogleSheet(silent) {
+      if (!googleSheetUrl || isSyncingFromSheet) return;
+      const activeEl = document.activeElement;
+      const isEditingInput = activeEl && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName);
+      const hasOpenOverlay = !!document.querySelector('.overlay.open');
+      if (silent && (Date.now() < localEditLockUntil || isEditingInput || hasOpenOverlay)) return;
+
+      isSyncingFromSheet = true;
+      try {
+        const cacheBustUrl = googleSheetUrl + (googleSheetUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(cacheBustUrl);
+        const data = await res.json();
+        if (silent && (Date.now() < localEditLockUntil || isEditingInput || hasOpenOverlay)) return;
+
+        let broadcastUpdated = false;
+        const canApplyRemoteBroadcast = !silent || Date.now() >= broadcastLockUntil;
+        if (canApplyRemoteBroadcast && data && typeof data.broadcast === 'string' && data.broadcast.trim()) {
+          const rawMsg = data.broadcast.trim();
+          if (rawMsg !== lastBroadcastRaw) {
+            lastBroadcastRaw = rawMsg;
+            const parts = rawMsg.split(':');
+            const formatted = parts.length > 1
+              ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
+              : `<strong>Update:</strong> ${escapeHtml(rawMsg)}`;
+            if (formatted !== activeBroadcastHtml) {
+              activeBroadcastHtml = formatted;
+              broadcastDismissed = false;
+              localStorage.setItem('tngl_broadcast_text', rawMsg);
+              broadcastUpdated = true;
+            }
+          }
+        }
+
+        let alertsUpdated = false;
+        if (data && Array.isArray(data.alerts) && (!silent || Date.now() >= localEditLockUntil)) {
+          const localById = Object.fromEntries(teamsAlerts.map(a => [a.id, a]));
+          const mergedRemoteAlerts = data.alerts.map(remoteAl => {
+            const localAl = localById[remoteAl.id];
+            return {
+              ...remoteAl,
+              resolved: localAl ? (localAl.resolved || !!remoteAl.resolved) : !!remoteAl.resolved
+            };
+          });
+          const remoteIds = new Set(mergedRemoteAlerts.map(a => a.id));
+          const localOnlyAlerts = teamsAlerts.filter(a => !remoteIds.has(a.id));
+          const combinedAlerts = [...localOnlyAlerts, ...mergedRemoteAlerts].slice(0, 60);
+
+          if (JSON.stringify(combinedAlerts) !== JSON.stringify(teamsAlerts)) {
+            teamsAlerts = combinedAlerts;
+            alertsUpdated = true;
+          }
+        }
+
+        if (data && data.ok && Array.isArray(data.joinees) && data.joinees.length > 0) {
+          const prevActiveToken = (getActiveJoinee() || {}).token;
+          const prevSnapshot = JSON.stringify(joinees.map(x => ({
+            t: x.token, d: x.docs, s: x.steps, r: x.role, n: x.name, nc: (x.notifications || []).length
+          })));
+
+          joinees = data.joinees.map((row, idx) => {
+            const existing = joinees.find(x => x.token === row.token);
+            const prevNotifs = existing ? (existing.notifications || []) : [];
+            const sheetNotifs = Array.isArray(row.notifications) ? row.notifications : [];
+            const mergedNotifs = sheetNotifs.length ? sheetNotifs : prevNotifs;
+
+            if (silent && existing && existing.id === activeJoineeId && mergedNotifs.length > prevNotifs.length) {
+              const newest = mergedNotifs[0];
+              if (newest && newest.unread) {
+                document.getElementById('phoneNotifTitle').textContent = newest.title;
+                document.getElementById('phoneNotifBody').textContent = newest.body;
+                const pop = document.getElementById('phoneNotifPopup');
+                pop.classList.add('visible');
+                clearTimeout(phonePopupTimer);
+                phonePopupTimer = setTimeout(() => pop.classList.remove('visible'), 6500);
+              }
+            }
+
+            const cleanDoj = row.doj ? formatCleanDoj(row.doj) : (existing ? existing.doj : '03 Dec 2026');
+
+            return {
+              id: existing ? existing.id : ('j_gs_' + idx + '_' + row.token),
+              token: row.token,
+              name: row.name,
+              empId: row.empId || (existing ? existing.empId : 'TNGL'),
+              email: row.email || (existing ? existing.email : ''),
+              role: row.role === 'intern' ? 'intern' : 'new_joinee',
+              doj: cleanDoj,
+              daysSinceDoj: computeDaysSinceDoj(cleanDoj, existing ? existing.daysSinceDoj : row.daysSinceDoj),
+              docs: row.docs || {},
+              steps: row.steps || {},
+              notifications: mergedNotifs
+            };
+          });
+
+          const restored = prevActiveToken && joinees.find(x => x.token.toLowerCase() === prevActiveToken.toLowerCase());
+          if (restored) {
+            activeJoineeId = restored.id;
+          } else if (!joinees.find(x => x.id === activeJoineeId)) {
+            activeJoineeId = joinees[0].id;
+          }
+
+          const nextSnapshot = JSON.stringify(joinees.map(x => ({
+            t: x.token, d: x.docs, s: x.steps, r: x.role, n: x.name, nc: (x.notifications || []).length
+          })));
+          if (!silent || prevSnapshot !== nextSnapshot || broadcastUpdated || alertsUpdated) {
+            renderAll();
+          }
+        } else if (broadcastUpdated || alertsUpdated) {
+          if (broadcastUpdated) renderMobileApp();
+          if (alertsUpdated) renderTeamsContent();
+        }
+      } catch (err) {
+        // Keep local cache safely if offline
+      } finally {
+        isSyncingFromSheet = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const savedBanner = localStorage.getItem('tngl_broadcast_text');
+      if (savedBanner && savedBanner.trim()) {
+        const cleanSaved = savedBanner.trim();
+        lastBroadcastRaw = cleanSaved;
+        const parts = cleanSaved.split(':');
+        activeBroadcastHtml = parts.length > 1
+          ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(':'))}`
+          : `<strong>Update:</strong> ${escapeHtml(cleanSaved)}`;
+      }
+      updateSheetButtonUi();
+      await loadFromGoogleSheet(false);
+      parseUrlTokenOnBoot();
+      setViewMode(currentViewMode);
+      selectPin(activePin);
+      setBusDir(activeBusDir);
+      renderAll();
+
+      setInterval(() => {
+        if (googleSheetUrl && !document.hidden) {
+          loadFromGoogleSheet(true);
+        }
+      }, 2500);
     });
 
-    window.addEventListener('offline', updateConnectivityUI);
+    window.addEventListener('online', () => {
+      updateConnectivityBadge();
+      showToast('Back online');
+    });
 
-    document.addEventListener('DOMContentLoaded', () => {
-      loadLocalState();
-      applyTokenLockFromUrl();
-      renderAll();
-      if (googleSheetUrl && navigator.onLine) {
-        forceSyncNow(true);
+    window.addEventListener('offline', () => {
+      updateConnectivityBadge();
+      showToast('Offline · saved locally');
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth < 760 && currentViewMode === 'split') {
+        setViewMode('mobile');
       }
     });
   </script>
